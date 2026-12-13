@@ -1,0 +1,60 @@
+name: collect
+
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sort uploaded files into folders
+        run: |
+          mkdir -p data/dmh data/smn
+          shopt -s nullglob
+          for f in datohorario*.txt; do mv "$f" data/smn/; done
+          for f in meteo_dmh_*.csv; do mv "$f" data/dmh/; done
+          for f in dmh_observations.csv metar_history.tgz.part-*; do mv "$f" data/; done
+
+      - name: DMH stations (Paraguay)
+        run: |
+          python3 - <<'END'
+          import datetime as dt, collect
+          collect.DMH_CSV = "dmh_live/" + dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d") + ".csv"
+          collect.add_dmh(collect.get(collect.DMH_URL))
+          END
+
+      - name: SMN hourly files (Argentina)
+        if: always()
+        run: |
+          mkdir -p data/smn
+          for i in 1 2 3; do
+            d=$(TZ=America/Argentina/Buenos_Aires date -d "$i day ago" +%Y%m%d)
+            f=data/smn/datohorario$d.txt
+            if [ -f "$f" ]; then continue; fi
+            if curl -fsS -m 60 -o /tmp/smn.txt "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario$d.txt" && grep -q FECHA /tmp/smn.txt; then cp /tmp/smn.txt "$f"; fi
+          done
+
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "meteo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "data $(date -u +%FT%RZ)"
+          git pull -q --rebase
+          git push -q
