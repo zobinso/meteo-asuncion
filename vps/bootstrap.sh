@@ -39,6 +39,7 @@ install_unit deploy   "/usr/bin/git -C /opt/meteo/repo pull -q --ff-only" 5min
 install_unit dmh      "$P $B/collect_live.py dmh" 5min
 install_unit aviation "$P $B/collect_live.py aviation" 10min
 install_unit smn      "$P $B/collect_live.py smn" 1h
+install_unit radar    "$P $B/collect_radar.py" 10min
 install_unit watchdog "$P $B/collect_live.py watchdog" 5min
 python3 -m venv /opt/meteo/venv && /opt/meteo/venv/bin/pip install -q numpy h5netcdf h5py
 chown -R meteo:meteo /opt/meteo
@@ -67,7 +68,7 @@ U
 goes_unit glm "/opt/meteo/venv/bin/python $B/collect_goes.py glm" "02,12,22,32,42,52"
 goes_unit abi "/opt/meteo/venv/bin/python $B/collect_goes.py abi" "04,14,24,34,44,54"
 systemctl daemon-reload
-for u in deploy dmh aviation smn watchdog glm abi; do systemctl enable --now meteo-$u.timer; done
+for u in deploy dmh aviation smn radar watchdog glm abi; do systemctl enable --now meteo-$u.timer; done
 ufw allow 22/tcp; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable
 cat > /etc/caddy/Caddyfile <<C
 ${DOMAIN:-:80} {
