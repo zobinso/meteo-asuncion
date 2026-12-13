@@ -1,0 +1,82 @@
+[
+ {
+  "id": "asuncion",
+  "lat": -25.26,
+  "lon": -57.58
+ },
+ {
+  "id": "villa_hayes",
+  "lat": -25.09,
+  "lon": -57.52
+ },
+ {
+  "id": "pilar",
+  "lat": -26.86,
+  "lon": -58.3
+ },
+ {
+  "id": "formosa",
+  "lat": -26.19,
+  "lon": -58.18
+ },
+ {
+  "id": "resistencia",
+  "lat": -27.45,
+  "lon": -58.99
+ },
+ {
+  "id": "corrientes",
+  "lat": -27.47,
+  "lon": -58.83
+ },
+ {
+  "id": "posadas",
+  "lat": -27.37,
+  "lon": -55.9
+ },
+ {
+  "id": "encarnacion",
+  "lat": -27.33,
+  "lon": -55.87
+ },
+ {
+  "id": "cde",
+  "lat": -25.51,
+  "lon": -54.61
+ },
+ {
+  "id": "concepcion",
+  "lat": -23.41,
+  "lon": -57.43
+ },
+ {
+  "id": "villarrica",
+  "lat": -25.75,
+  "lon": -56.43
+ },
+ {
+  "id": "filadelfia",
+  "lat": -22.35,
+  "lon": -60.03
+ },
+ {
+  "id": "estigarribia",
+  "lat": -22.03,
+  "lon": -60.63
+ },
+ {
+  "id": "saenz_pena",
+  "lat": -26.79,
+  "lon": -60.44
+ },
+ {
+  "id": "las_lomitas",
+  "lat": -24.7,
+  "lon": -60.59
+ },
+ {
+  "id": "santiago_estero",
+  "lat": -27.78,
+  "lon": -64.26
+ }
+]
