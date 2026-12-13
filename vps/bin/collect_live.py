@@ -30,8 +30,21 @@ def dmh():
     collect.ROOT = DATA
     collect.DMH_CSV = "dmh_live/" + now.strftime("%Y-%m-%d") + ".csv"
     body = collect.get(collect.DMH_URL)
-    if body: collect.add_dmh(body)
-    touch_status("dmh", bool(body))
+    note = ""
+    if body:
+        collect.add_dmh(body)
+        try:  # сколько станций живых: нет данных ≠ спокойно
+            d = json.loads(body); live = []; dead = []
+            for c, st in d["estaciones"].items():
+                f = ((st.get("ultima_observacion") or {}).get("fecha") or {}).get("utc")
+                age = (now - dt.datetime.fromisoformat(f.replace("+0000", "+00:00"))).total_seconds() / 3600 if f else 1e9
+                (live if age <= 2 else dead).append(c)
+            note = f"станций живых {len(live)} из {len(live) + len(dead)}"
+            (WWW).mkdir(parents=True, exist_ok=True)
+            (WWW / "stations_live.json").write_text(json.dumps({"updated_utc": now.isoformat(timespec="seconds"), "live": sorted(live), "dead": sorted(dead)}))
+        except Exception as e:
+            note = f"разбор не удался: {e}"
+    touch_status("dmh", bool(body), note)
 
 def aviation():
     ids = "SGAS,SGES,SARF,SARE,SARP,SARI,SGME,SGEN,SGCO"
