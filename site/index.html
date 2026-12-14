@@ -388,7 +388,7 @@ function comps(f){var nx=GRID.nx,ny=GRID.ny,seen=new Uint8Array(f.length),out=[]
   out.push({cnt:cnt,r:sy/sw,c:sx/sw})}
  return out.sort(function(a,b){return b.cnt-a.cnt})}
 function clearArrow(){if(ARR){ARR.remove();ARR=null}if(map.getSource('wxa'))map.getSource('wxa').setData(EMPTY)}
-function updateArrow(){
+function updateArrow(){clearArrow();return;
  if(Tt<.5||layer!=='rain'||!G||!map.getSource('wxa')){clearArrow();return}
  var A=new Float32Array(SFc.length),B=new Float32Array(SFc.length);sfAt(Tt,A);sfAt(Tt+1,B);
  var ca=comps(A),cb=comps(B);if(!ca.length||!cb.length||ca[0].cnt<3){clearArrow();return}
