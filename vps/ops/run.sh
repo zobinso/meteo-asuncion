@@ -1,61 +1,49 @@
 #!/bin/bash
-# v8 (includes v6, v7): Telegram feed units (token stays in /etc/meteo/env), grid check
-cat > /etc/systemd/system/meteo-tg.service <<'EOF'
-[Unit]
-Description=Clima Paraguay Telegram feed
-[Service]
-Type=oneshot
-User=meteo
-EnvironmentFile=/etc/meteo/env
-ExecStart=/usr/bin/python3 /opt/meteo/repo/vps/bin/tg_feed.py
-EOF
-cat > /etc/systemd/system/meteo-tg.timer <<'EOF'
-[Unit]
-Description=Telegram feed every 5 minutes
-[Timer]
-OnBootSec=2min
-OnUnitActiveSec=5min
-[Install]
-WantedBy=timers.target
-EOF
-mkdir -p /var/meteo/data && chown meteo:meteo /var/meteo/data 2>/dev/null
-systemctl daemon-reload
-systemctl enable --now meteo-tg.timer 2>&1 | tail -1
-echo "--- test message"
-sudo -u meteo bash -c 'set -a; . /etc/meteo/env; set +a; /usr/bin/python3 /opt/meteo/repo/vps/bin/tg_feed.py --test' 2>&1 | tail -3
-echo "--- first run"
-systemctl start meteo-tg.service 2>&1 | tail -2
-journalctl -u meteo-tg.service -n 8 --no-pager 2>&1 | tail -8
-echo "--- grid cape"
-python3 -c "import json;g=json.load(open('/var/www/meteo/grid.json'));print('cape' in g, g['updated'])"
-
-echo "--- alerts log"
-cat > /etc/systemd/system/meteo-alerts.service <<'EOF'
-[Unit]
-Description=Clima Paraguay alerts log
-[Service]
-Type=oneshot
-User=meteo
-ExecStart=/usr/bin/python3 /opt/meteo/repo/vps/bin/alerts_log.py
-EOF
-cat > /etc/systemd/system/meteo-alerts.timer <<'EOF'
-[Unit]
-Description=Alerts log every 5 minutes
-[Timer]
-OnBootSec=1min
-OnUnitActiveSec=5min
-[Install]
-WantedBy=timers.target
-EOF
-systemctl daemon-reload
-systemctl enable --now meteo-alerts.timer 2>&1 | tail -1
-systemctl start meteo-alerts.service 2>&1 | tail -2
-journalctl -u meteo-alerts.service -n 4 --no-pager 2>&1 | tail -4
-ls -la /var/www/meteo/alerts.json
-
-echo "--- climate norms (background)"
-if [ ! -f /var/www/meteo/norms.json ] && ! systemctl is-active --quiet meteo-norms.service; then
-  systemd-run --unit=meteo-norms --uid=meteo --gid=meteo /usr/bin/python3 /opt/meteo/repo/vps/bin/climate_norms.py 2>&1 | tail -1
-fi
-journalctl -u meteo-norms.service -n 5 --no-pager 2>&1 | tail -5
+# v9: archive repo data on the server (not served), audit server collectors, check Telegram channel
+echo "--- archive repo data to server"
+mkdir -p /var/meteo/archive/legacy
+chmod 750 /var/meteo/archive
+cd /opt/meteo/repo && git pull -q --ff-only 2>&1 | tail -1
+cp -au /opt/meteo/repo/data/. /var/meteo/archive/ 2>&1 | tail -2
+for f in collect.py model.py analyze_storm.py chart.py collector.js more_history.py storm_fast.py install.sh start.command README.md; do
+  [ -f /opt/meteo/repo/$f ] && cp -au /opt/meteo/repo/$f /var/meteo/archive/legacy/
+done
+cp -au /opt/meteo/repo/ЖУРНАЛ.md /var/meteo/archive/legacy/ 2>/dev/null
+cd /opt/meteo/repo/data && find . -type f -exec sha256sum {} + | sort -k2 > /tmp/repo.sha
+cd /var/meteo/archive && sha256sum -c /tmp/repo.sha 2>&1 | grep -vc ": OK" | sed 's/^/mismatch lines: /'
+echo "files in archive: $(find /var/meteo/archive -type f | wc -l), size: $(du -sh /var/meteo/archive | cut -f1)"
+ls -la /var/meteo/archive /var/meteo/archive/legacy | head -40
+echo "--- is archive web-served?"
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1/archive/metar_history.tgz.part-aa -H "Host: climaparaguay.org"
+echo "--- server own data"
+du -sh /var/meteo/data/* 2>/dev/null | head -30
+ls -lt /var/meteo/data | head -15
+echo "--- server collectors"
+systemctl list-timers --no-pager 2>/dev/null | grep -i meteo
+echo "--- telegram channel check"
+python3 - <<'PY'
+import json,urllib.request
+env={}
+for l in open('/etc/meteo/env'):
+    l=l.strip()
+    if '=' in l and not l.startswith('#'):
+        k,v=l.split('=',1); env[k]=v.strip().strip('"').strip("'")
+tok=env.get('TG_TOKEN','')
+def call(m,**kw):
+    q='&'.join(k+'='+urllib.parse.quote(str(v)) for k,v in kw.items())
+    try:
+        return json.load(urllib.request.urlopen('https://api.telegram.org/bot'+tok+'/'+m+'?'+q,timeout=20))
+    except Exception as e:
+        try: return json.loads(e.read().decode())
+        except Exception: return {'ok':False,'err':type(e).__name__}
+import urllib.parse
+for h in ['@climaparaguay','@clima_paraguay','@ClimaParaguay']:
+    r=call('getChat',chat_id=h)
+    res=r.get('result',{})
+    print(h,r.get('ok'),res.get('type'),res.get('title'),res.get('username'),r.get('description'))
+me=call('getMe').get('result',{})
+print('bot',me.get('username'))
+PY
+echo "--- norms"
 ls -la /var/www/meteo/norms.json 2>&1
+journalctl -u meteo-norms.service -n 3 --no-pager 2>&1 | tail -3
