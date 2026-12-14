@@ -1,0 +1,30 @@
+{
+ "src": "Lista oficial de la Municipalidad de Asunción (11 puntos críticos de raudales); coordenadas de OpenStreetMap. Faltan ubicar: Montevideo y 12/13 Proyectada, 21 Proyectada y Antequera, Artigas y Mburicaó, Virgen del Carmen y Sargento Marecos, Fernando de la Mora con Bartolomé de las Casas y De la Victoria.",
+ "puntos": [
+  {
+   "n": "Avda. General Santos y San Antonio",
+   "lat": -25.27815,
+   "lon": -57.60969
+  },
+  {
+   "n": "Avda. Perú y Artigas",
+   "lat": -25.2799,
+   "lon": -57.6158
+  },
+  {
+   "n": "Santa Ana y Roque Miranda",
+   "lat": -25.28493,
+   "lon": -57.57353
+  },
+  {
+   "n": "Avda. Eusebio Ayala y Boggiani",
+   "lat": -25.31887,
+   "lon": -57.56481
+  },
+  {
+   "n": "Avda. República Argentina y Caaguazú",
+   "lat": -25.32318,
+   "lon": -57.5953
+  }
+ ]
+}
