@@ -461,7 +461,8 @@ function updateArrow(){clearArrow();return;
 var FOP=-1,FTS=0;
 function frkUpd(){if(!map.getLayer('frk-img'))return;var op=0;
  if(layer==='rain'&&map.getZoom()>=8.5&&CUR){var nx=GRID.nx,c=(-57.6-GRID.lon0)/GRID.step,r=(GRID.lat0+25.3)/GRID.step,c0=Math.floor(c),r0=Math.floor(r),fx=c-c0,fy=r-r0;
-  if(c0>=0&&r0>=0&&c0<nx-1&&r0<GRID.ny-1){var a=CUR[r0*nx+c0],b=CUR[r0*nx+c0+1],d=CUR[(r0+1)*nx+c0],e=CUR[(r0+1)*nx+c0+1];var rr=(a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy;op=Math.max(0,Math.min(1,(rr-4)/20))*.9}}
+  if(c0>=0&&r0>=0&&c0<nx-1&&r0<GRID.ny-1){var a=CUR[r0*nx+c0],b=CUR[r0*nx+c0+1],d=CUR[(r0+1)*nx+c0],e=CUR[(r0+1)*nx+c0+1];var rr=(a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy;op=Math.max(0,Math.min(1,(rr-12)/25))*.9}}
+ if(layer==='rain'&&map.getZoom()>=8.5){var nS=Date.now()/1000;if(FL.some(function(x){return nS-x.t<10800&&x.lon>-57.83&&x.lon<-57.3&&x.lat>-25.48&&x.lat<-25.09}))op=Math.max(op,.7)}
  op=Math.round(op*20)/20;if(op===FOP)return;FOP=op;map.setLayoutProperty('frk-img','visibility',op>0?'visible':'none');map.setPaintProperty('frk-img','raster-opacity',op);if(op>0&&!FTS){FTS=1;toast(T('fl_zone'))}}
 function loadFlood(){fetch('/flood_risk.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(map.getSource('frk'))return;var b=j.bounds,co=[[b[0],b[3]],[b[2],b[3]],[b[2],b[1]],[b[0],b[1]]];map.addSource('frk',{type:'image',url:'/flood_risk.png?t='+encodeURIComponent(j.updated),coordinates:co});map.addLayer({id:'frk-img',type:'raster',source:'frk',layout:{visibility:'none'},paint:{'raster-opacity':0,'raster-resampling':'linear','raster-fade-duration':0}},map.getLayer('fl-bolt')?'fl-bolt':undefined);map.on('zoomend',refresh);FOP=-1;refresh()}).catch(function(){})}
 var CLD=null,CLV='';
@@ -722,7 +723,7 @@ function mkText(m){var a=[T('rk_'+m.type+'_'+m.st)];
  if(m.st==='out'){a.push(m.conf?T('mk_n',{n:m.n}):T('mk_unc'));if(m.ok>0)a.push(T('mk_part',{k:m.ok}));a.push(T('mk_since',{h:hhmm(m.t0)}));if(m.t1>m.t0+60)a.push(T('mk_last',{h:hhmm(m.t1)}))}
  else{a.push(T('mk_okc',{n:m.ok}));a.push(hhmm(m.t1))}
  return a.join(' · ')}
-function loadReports(){fetch('/api/reports').then(function(r){return r.json()}).then(function(j){RP=j.reports||[];MKS=j.marks||[];IS=j.issues||[];FL=j.floods||[];flgUpd();renderReports();if(sheetK==='feed')openSheet('feed')}).catch(function(){})}
+function loadReports(){fetch('/api/reports').then(function(r){return r.json()}).then(function(j){RP=j.reports||[];MKS=j.marks||[];IS=j.issues||[];FL=j.floods||[];flgUpd();FOP=-1;if(CUR&&map.getLayer('frk-img'))frkUpd();renderReports();if(sheetK==='feed')openSheet('feed')}).catch(function(){})}
 function zc(z){return z<5.5?1.5:z<7?.6:z<8?.3:z<9?.15:z<10?.07:z<11?.035:z<12?.016:z<13?.008:.0025}
 function flgUpd(){try{if(!map||!map.getStyle())return;var now=Date.now()/1000,f=[];
  FL.forEach(function(x){var a=now-x.t;if(a<10800)f.push({type:'Feature',properties:{a:Math.max(0,1-a/10800)},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})});
@@ -790,11 +791,12 @@ function applyLang(){
 }
 
 /* ---------- init ---------- */
-map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[-58.2,-23.6],zoom:5.2,minZoom:3.2,maxBounds:[[-88,-62],[-24,16]],attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[-58.2,-23.6],zoom:(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches?5.2:3.4),minZoom:3.2,maxBounds:[[-88,-62],[-24,16]],attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation();
 $('pl').innerHTML=PLAYI;buildLuts();
 $('cbody').addEventListener('click',function(e){var bt=e.target.closest&&e.target.closest('.sg button');if(bt){MODE=bt.getAttribute('data-m');try{localStorage.setItem('cp_mode',MODE)}catch(x){}renderCard()}});
 map.on('load',function(){
+ if(map.getZoom()<4)setTimeout(function(){map.flyTo({center:[-58.2,-23.6],zoom:5.2,duration:2800,curve:1.5})},350);
  var firstSym=null;map.getStyle().layers.some(function(l){if(l.type==='symbol'){firstSym=l.id;return true}return false});
  var gridP=fetch('/grid.json?t='+Math.floor(Date.now()/600000)).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
  gridP.then(function(g){
