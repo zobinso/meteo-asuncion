@@ -73,6 +73,7 @@ def parse(page):
         emi = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), int(h.group(1)), int(h.group(2)),
                        int(h.group(3) or 0), tzinfo=PY_TZ)
     dep = re.split(r"\s*(?:-->|Fecha:|Hora de)", dep)[0].strip()
+    dep = re.split(r"\.(?:\s|$)", dep)[0].strip()
     nd = norm(dep)
     deps = []
     for d in DEPS:
