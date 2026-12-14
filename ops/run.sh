@@ -1,9 +1,9 @@
 #!/bin/bash
-# diag: why priv repo is not updating
-echo "== priv git"; cd /opt/meteo/priv && git log --oneline -3 2>&1; git status -sb 2>&1 | head -8
-echo "== fetch"; sudo -u meteo git -C /opt/meteo/priv fetch 2>&1 | tail -3; git -C /opt/meteo/priv log --oneline -3 origin/main 2>&1
-echo "== pull as root"; git -C /opt/meteo/priv pull 2>&1 | tail -5
-echo "== deploy unit"; systemctl status meteo-deploy.service --no-pager 2>&1 | head -12
-journalctl -u meteo-deploy.service -n 15 --no-pager 2>&1 | tail -15
-echo "== slot"; sha256sum /opt/meteo/priv/vps/ops/run.sh; head -3 /opt/meteo/priv/vps/ops/run.sh
-echo "== now"; date -u
+# fix: git refused priv repo (dubious ownership) after chown; allow it, pull, run priv ops
+export HOME=/root
+git config --global --get-all safe.directory | grep -qx /opt/meteo/priv || git config --global --add safe.directory /opt/meteo/priv
+echo "safe.directory:"; git config --global --get-all safe.directory
+git -C /opt/meteo/priv pull 2>&1 | tail -3
+git -C /opt/meteo/priv log --oneline -3
+echo "== running priv ops (v33)"
+bash /opt/meteo/priv/vps/ops/run.sh 2>&1 | tail -80
