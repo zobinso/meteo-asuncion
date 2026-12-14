@@ -79,6 +79,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tabs{display:flex;gap:5px;margin-bottom:6px}
 .tabs button{flex:none;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mu);font-weight:600;font-size:11.5px}
 .tabs button.a{background:var(--ac);color:#05111b}
+.mode{display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(255,255,255,.06);margin-bottom:8px}
+.mode button{flex:1;padding:6px 0;border-radius:99px;font-weight:700;font-size:13px;color:var(--mu)}
+.mode button.a{background:var(--ac);color:#05111b}
+.lgs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:6px;font-size:11px;color:var(--mu)}
+.lgs span{display:flex;align-items:center;gap:6px}
+.lgs b{display:inline-block;width:16px;height:10px;border-radius:3px;background:rgba(255,154,31,.3);border:1.5px solid #ffa63a}
+.lgs b.o{background:rgba(255,77,79,.1);border-color:#ff4d4f}
+.stm{background:rgba(255,166,58,.96);color:#2a1500;font:700 11px 'Instrument Sans',sans-serif;padding:3px 8px;border-radius:99px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.tl.hid{display:none}
 .tl{display:flex;align-items:center;gap:10px}
 #pl{width:38px;height:38px;border-radius:50%;background:var(--ac);color:#05111b;display:grid;place-items:center;flex:none}
 #sl{flex:1;accent-color:var(--ac);min-width:0}
@@ -181,9 +190,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </div>
 <button id="rf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13a9.5 9.5 0 0 1 19 0z"/><path d="M12 13v6a2 2 0 0 1-4 0"/><path d="M12 3.5V2"/></svg><span data-i="report"></span></button>
 <div id="tb" class="glass">
+ <div class="mode" id="mode"><button data-m="now" class="a" data-i="m_now"></button><button data-m="fc" data-i="m_fc"></button></div>
  <div class="tabs" id="tabs"><button data-l="rain" class="a" data-i="l_rain"></button><button data-l="cloud" data-i="l_cloud"></button><button data-l="gust" data-i="l_gust"></button></div>
- <div class="tl"><button id="pl" aria-label="play"></button><input id="sl" type="range" min="0" max="71" step="0.01" value="0"><div id="tm"></div></div>
+ <div class="tl hid" id="tlr"><button id="pl" aria-label="play"></button><input id="sl" type="range" min="0" max="71" step="0.01" value="0"><div id="tm"></div></div>
  <div class="lg"><span id="lg0"></span><i id="lgb"></i><span id="lg1"></span></div>
+ <div class="lgs" id="lgs"><span><b></b><i id="lgst" style="flex:none;height:auto;background:none"></i></span><span><b class="o"></b><i id="lgso" style="flex:none;height:auto;background:none"></i></span></div>
 </div>
 <div id="sheet" class="glass"><div class="sh"><span id="sht"></span><button class="ib" id="shx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sb" id="shb"></div></div>
 <div id="toast"></div>
@@ -193,7 +204,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var D={
-es:{l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',m_t:'Temp.',m_r:'Lluvia',m_w:'Viento',h_t:'Condiciones',hs_t:'Temperatura (°C)',h_r:'Precipitación',hs_r:'Intensidad · Probabilidad de lluvia',h_w:'Viento',hs_w:'Velocidad (km/h) · Ráfagas',sc_r:'Escala diaria: 0–{v} mm',sc_w:'Viento máx. y ráfaga (km/h)',noal:'Sin alertas',dmh:'Aviso DMH',wal:'Viento fuerte',alerts:'Alertas',info:'Información',myloc:'Mi ubicación',near:'Cerca de',h24:'Próximas 24 horas',d7:'7 días',d16:'16 días',more:'Pronóstico extendido',less:'Ocultar',hum:'Humedad',wind:'Viento',gust:'Ráfagas',feels:'Sensación',prob:'Prob. de lluvia',srcst:'Estación {n} · hace {m} min',srcmo:'Modelo (sin estación cercana)',month:'Más allá de 16 días no existe pronóstico confiable; solo hay climatología.',load:'Cargando…',err:'No se pudo cargar el pronóstico.',nogrid:'Capas del modelo aún no disponibles.',
+es:{m_now:'Ahora',m_fc:'Pronóstico',l_storm:'Tormenta (según el modelo)',l_dmh:'Alerta oficial DMH',l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',m_t:'Temp.',m_r:'Lluvia',m_w:'Viento',h_t:'Condiciones',hs_t:'Temperatura (°C)',h_r:'Precipitación',hs_r:'Intensidad · Probabilidad de lluvia',h_w:'Viento',hs_w:'Velocidad (km/h) · Ráfagas',sc_r:'Escala diaria: 0–{v} mm',sc_w:'Viento máx. y ráfaga (km/h)',noal:'Sin alertas',dmh:'Aviso DMH',wal:'Viento fuerte',alerts:'Alertas',info:'Información',myloc:'Mi ubicación',near:'Cerca de',h24:'Próximas 24 horas',d7:'7 días',d16:'16 días',more:'Pronóstico extendido',less:'Ocultar',hum:'Humedad',wind:'Viento',gust:'Ráfagas',feels:'Sensación',prob:'Prob. de lluvia',srcst:'Estación {n} · hace {m} min',srcmo:'Modelo (sin estación cercana)',month:'Más allá de 16 días no existe pronóstico confiable; solo hay climatología.',load:'Cargando…',err:'No se pudo cargar el pronóstico.',nogrid:'Capas del modelo aún no disponibles.',
  c_clear:'Despejado',c_part:'Parcialmente nublado',c_cloud:'Nublado',c_fog:'Niebla',c_dri:'Llovizna',c_rain:'Lluvia',c_show:'Chubascos',c_snow:'Nieve',c_storm:'Tormenta',
  sent:'Gracias, reporte enviado',geo:'Activa la ubicación para enviar un reporte',wait:'Espera un minuto antes de otro reporte',serr:'No se pudo enviar',
  rk_rain_light:'Llovizna',rk_rain_heavy:'Lluvia fuerte',rk_hail:'Granizo',rk_storm:'Tormenta',rk_wind:'Viento fuerte',rk_flood:'Inundación',rk_dry:'Sin lluvia',
@@ -203,7 +214,7 @@ es:{l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',m_t:'
  i2:'Las alertas rojas solo se muestran para datos observados (estaciones de la DMH). El pronóstico del modelo no genera alertas rojas.',
  i3:'Capas de nubes, lluvia y ráfagas: modelo ECMWF IFS vía Open-Meteo (CC BY 4.0). Mapa: OpenFreeMap y OpenStreetMap. Observaciones: Dirección de Meteorología e Hidrología (DMH).',
  i4:'Los pronósticos propios todavía no se publican: primero se verifican en silencio durante meses.',st:'Estado de las fuentes de datos',upd:'Modelo actualizado',srct:'Fuentes de datos',s_dmh:'DMH · estaciones de Paraguay',s_aviation:'Aviación (METAR)',s_smn:'SMN Argentina · estaciones',s_goes_glm:'GOES · rayos (GLM)',s_goes_abi:'GOES · satélite (ABI)',s_model:'Modelo ECMWF (Open-Meteo)',s_reports:'Reportes de usuarios',act:'activa',ina:'sin datos recientes',ago:'hace {m} min',stn:'{a} de {b} estaciones',rep3:'{n} en las últimas 3 h',summ_rain:'Lluvia esperada hacia las {t}',summ_up:', hasta {v} mm',summ_none:'Sin lluvia prevista en las próximas 24 h',summ_gust:' Ráfagas de hasta {v} km/h previstas.',alb:'Alerta: viento de {k} km/h en {n}',noalb:'Sin alertas activas en esta zona',now:'Ahora',t_wind:'Viento',t_gust:'ráfagas {v} km/h',t_sun:'Sol',sunrise:'Amanecer',sunset:'Atardecer',t_feels:'Sensación térmica',f_same:'Similar a la temperatura real.',f_warm:'Se siente más cálida que la temperatura real.',f_cold:'Se siente más fría que la temperatura real.',t_uv:'Índice UV',uv0:'Bajo',uv1:'Moderado',uv2:'Alto',uv3:'Muy alto',uv4:'Extremo',t_pre:'Precipitación',p_last:'últimas 24 h',p_next:'Próximas 24 h: {v} mm',t_vis:'Visibilidad',v0:'Vista perfectamente despejada.',v1:'Buena visibilidad.',v2:'Visibilidad reducida por bruma.',v3:'Mala visibilidad.',t_pres:'Presión',plow:'Baja',phigh:'Alta',t_hum:'Humedad',dew:'El punto de rocío es {v}° ahora.',t_days:'Próximos 16 días',today:'Hoy',nr_up:'La máxima de hoy está {d}° por encima de lo normal para la fecha ({n}° en 1991-2020).',nr_dn:'La máxima de hoy está {d}° por debajo de lo normal para la fecha ({n}° en 1991-2020).',nr_eq:'La máxima de hoy es la normal para la fecha (cerca de {n}°, promedio 1991-2020).',wrec:'Viento fuerte reciente',albr:'Viento fuerte reciente: hasta {k} km/h en {n}',h_act:'Activas ahora',h_rec:'Recientes (últimas 4 horas)',h_arc:'Historial',tg_t:'Alertas y clima en Telegram',tg_b:'Avisos oficiales de la DMH, alertas de viento y el pronóstico del día, directo en tu teléfono.',tg_go:'Abrir el canal',tg_c:'Alertas en Telegram'},
-en:{l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',m_t:'Temp',m_r:'Rain',m_w:'Wind',h_t:'Conditions',hs_t:'Temperature (°C)',h_r:'Precipitation',hs_r:'Intensity · Chance of rain',h_w:'Wind',hs_w:'Speed (km/h) · Gusts',sc_r:'Daily scale: 0–{v} mm',sc_w:'Max wind and gust (km/h)',noal:'No alerts',dmh:'DMH warning',wal:'Strong wind',alerts:'Alerts',info:'About',myloc:'My location',near:'Near',h24:'Next 24 hours',d7:'7 days',d16:'16 days',more:'Extended forecast',less:'Hide',hum:'Humidity',wind:'Wind',gust:'Gusts',feels:'Feels like',prob:'Rain chance',srcst:'Station {n} · {m} min ago',srcmo:'Model (no station nearby)',month:'Beyond 16 days there is no reliable forecast, only climatology.',load:'Loading…',err:'Could not load the forecast.',nogrid:'Model layers are not available yet.',
+en:{m_now:'Now',m_fc:'Forecast',l_storm:'Storm (model-based)',l_dmh:'Official DMH warning',l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',m_t:'Temp',m_r:'Rain',m_w:'Wind',h_t:'Conditions',hs_t:'Temperature (°C)',h_r:'Precipitation',hs_r:'Intensity · Chance of rain',h_w:'Wind',hs_w:'Speed (km/h) · Gusts',sc_r:'Daily scale: 0–{v} mm',sc_w:'Max wind and gust (km/h)',noal:'No alerts',dmh:'DMH warning',wal:'Strong wind',alerts:'Alerts',info:'About',myloc:'My location',near:'Near',h24:'Next 24 hours',d7:'7 days',d16:'16 days',more:'Extended forecast',less:'Hide',hum:'Humidity',wind:'Wind',gust:'Gusts',feels:'Feels like',prob:'Rain chance',srcst:'Station {n} · {m} min ago',srcmo:'Model (no station nearby)',month:'Beyond 16 days there is no reliable forecast, only climatology.',load:'Loading…',err:'Could not load the forecast.',nogrid:'Model layers are not available yet.',
  c_clear:'Clear',c_part:'Partly cloudy',c_cloud:'Cloudy',c_fog:'Fog',c_dri:'Drizzle',c_rain:'Rain',c_show:'Showers',c_snow:'Snow',c_storm:'Thunderstorm',
  sent:'Thanks, report sent',geo:'Turn on location to send a report',wait:'Wait a minute before another report',serr:'Could not send',
  rk_rain_light:'Light rain',rk_rain_heavy:'Heavy rain',rk_hail:'Hail',rk_storm:'Storm',rk_wind:'Strong wind',rk_flood:'Flooding',rk_dry:'Dry',
@@ -274,11 +285,11 @@ function buildLuts(){
 function yOf(l){return Math.log(Math.tan(Math.PI/4+l*Math.PI/360))}
 function sm3(x){return x*x*(3-2*x)}
 function noise(w,h,cell,seed){var gw=Math.ceil(w/cell)+2,gh=Math.ceil(h/cell)+2,g=new Float32Array(gw*gh),s=seed;for(var i=0;i<g.length;i++){s=(s*1664525+1013904223)>>>0;g[i]=s/4294967296}var o=new Float32Array(w*h);for(var y=0;y<h;y++){var gy=y/cell,y0=Math.floor(gy),fy=sm3(gy-y0);for(var x=0;x<w;x++){var gx=x/cell,x0=Math.floor(gx),fx=sm3(gx-x0);var a=g[y0*gw+x0],b=g[y0*gw+x0+1],c=g[(y0+1)*gw+x0],d=g[(y0+1)*gw+x0+1];o[y*w+x]=(a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy}}return o}
-var VUP=3,VX=0,VY=0,VI,VFX,VFY,VM=null,VF=null,SFc=null,CUR=null,CUR2=null,pendR=false;
+var VUP=4,VX=0,VY=0,VI,VFX,VFY,VM=null,VF=null,SFc=null,CUR=null,CUR2=null,pendR=false;
 var EMPTY={type:'FeatureCollection',features:[]};
 var LAYS={
  cloud:{lv:[30,50,70,88],lc:['#8fb0dc','#bdd5f6','#e8f1ff','#ffffff'],c:['#cfe0f7','#cfe0f7','#dbe8fb','#eaf2ff'],fo:[.05,.06,.08,.11],lw:[.8,1.1,1.6,2.2]},
- rain:{lv:[.3,1,4,10,25,50],lc:['#a9e6ff','#7cc6ff','#5aa0ff','#ffe27a','#ffa54a','#ff6a5e'],c:['#9fe3ff','#5fb6ff','#3a7dff','#ffd23f','#ff8a1f','#ff3b30'],fo:[.34,.42,.5,.58,.64,.7],lw:[.4,.4,.4,.5,.6,.7]},
+ rain:{lv:[.3,1,2.5,6,12,25],lc:['#a5defc','#6bc2ff','#3f9bff','#2f6cf0','#2b46c8','#3a2fa0'],c:['#a5defc','#6bc2ff','#3f9bff','#2f6cf0','#2b46c8','#3a2fa0'],fo:[.42,.36,.36,.36,.36,.36],lw:[0,0,0,0,0,0]},
  gust:{lv:[40,55,70,90],lc:['#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.2,.26,.32,.38],lw:[.9,1.1,1.3,1.6]}
 };
 function initVec(){
@@ -356,8 +367,34 @@ function render(t){
   if(sv>=100){var row=Math.floor(k/nx),col=k%nx;if(row%2===0&&col%2===0&&VM[(row*VUP)*VX+col*VUP]>=.5)bolts.push({type:'Feature',properties:{sz:+(.38+.25*Math.min(1.2,sv/250)).toFixed(2)},geometry:{type:'Point',coordinates:[GRID.lon0+col*GRID.step,GRID.lat0-row*GRID.step]}})}}
  fineFrom(SFc,VF);var sp=polys(VF,100);
  map.getSource('wxs').setData(sp.length?{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:sp}}:EMPTY);
- map.getSource('wxb').setData({type:'FeatureCollection',features:bolts});
+ map.getSource('wxb').setData({type:'FeatureCollection',features:bolts});updateArrow();
 }
+var mode='now',ARR=null;
+function setMode(m){mode=m;var b=document.querySelectorAll('#mode button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-m')===m?'a':'';
+ $('tlr').className=m==='fc'?'tl':'tl hid';if(playing)togglePlay();
+ if(m==='now')setT(0);else if(Tt<1)setT(2);else refresh()}
+function sfAt(tt,out){var n=G.times.length;tt=Math.max(0,Math.min(n-1,tt));var i=Math.floor(tt),w=tt-i,j=Math.min(i+1,n-1),R1=G.rain[i],R2=G.rain[j],C1=G.cape?G.cape[i]:null,C2=G.cape?G.cape[j]:null,G1=G.gust[i],G2=G.gust[j];
+ for(var k=0;k<out.length;k++){var r=R1[k]*(1-w)+R2[k]*w,e=C1?(C1[k]*(1-w)+C2[k]*w)/40:(G1[k]*(1-w)+G2[k]*w)/90;out[k]=Math.min(r/(C1?3:10),e)*100}}
+function comps(f){var nx=GRID.nx,ny=GRID.ny,seen=new Uint8Array(f.length),out=[];
+ for(var s=0;s<f.length;s++){if(seen[s]||f[s]<100)continue;var st=[s],sx=0,sy=0,sw=0,cnt=0;seen[s]=1;
+  while(st.length){var p=st.pop(),r=Math.floor(p/nx),c=p%nx,w=f[p];sx+=c*w;sy+=r*w;sw+=w;cnt++;
+   var nb=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]];for(var q=0;q<4;q++){var rr=nb[q][0],cc=nb[q][1];if(rr<0||cc<0||rr>=ny||cc>=nx)continue;var pp=rr*nx+cc;if(!seen[pp]&&f[pp]>=100){seen[pp]=1;st.push(pp)}}}
+  out.push({cnt:cnt,r:sy/sw,c:sx/sw})}
+ return out.sort(function(a,b){return b.cnt-a.cnt})}
+function clearArrow(){if(ARR){ARR.remove();ARR=null}if(map.getSource('wxa'))map.getSource('wxa').setData(EMPTY)}
+function updateArrow(){
+ if(mode!=='fc'||layer!=='rain'||!G||!map.getSource('wxa')){clearArrow();return}
+ var A=new Float32Array(SFc.length),B=new Float32Array(SFc.length);sfAt(Tt,A);sfAt(Tt+1,B);
+ var ca=comps(A),cb=comps(B);if(!ca.length||!cb.length||ca[0].cnt<3){clearArrow();return}
+ var a=ca[0],best=null,bd=9;cb.forEach(function(x){var d=Math.hypot(x.r-a.r,x.c-a.c);if(d<bd){bd=d;best=x}});
+ if(!best||bd>4||bd<.12){clearArrow();return}
+ var lon0=GRID.lon0+a.c*GRID.step,lat0=GRID.lat0-a.r*GRID.step,lon1=GRID.lon0+best.c*GRID.step,lat1=GRID.lat0-best.r*GRID.step;
+ var dx=(lon1-lon0)*111*Math.cos(lat0*Math.PI/180),dy=(lat1-lat0)*111,km=Math.hypot(dx,dy);
+ var brg=(Math.atan2(dx,dy)*180/Math.PI+360)%360,dirs=lang==='es'?['N','NE','E','SE','S','SO','O','NO']:['N','NE','E','SE','S','SW','W','NW'],dn=dirs[Math.round(brg/45)%8];
+ map.getSource('wxa').setData({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[lon0,lat0],[lon1,lat1]]}});
+ var txt='+60 min · '+Math.round(km)+' km/h → '+dn;
+ if(!ARR){var el=document.createElement('div');el.className='stm';ARR=new maplibregl.Marker({element:el}).setLngLat([lon1,lat1]).addTo(map)}
+ ARR.getElement().textContent=txt;ARR.setLngLat([lon1,lat1])}
 function refresh(){if(pendR)return;pendR=true;requestAnimationFrame(function(){pendR=false;render(Tt)})}
 function fmtT(t){
  if(!G)return '';var n=G.times.length,i=Math.max(0,Math.min(n-1,Math.round(t)));
@@ -371,9 +408,9 @@ var PLAYI='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><
 function togglePlay(){if(!G)return;playing=!playing;$('pl').innerHTML=playing?PAUI:PLAYI;if(playing){last=performance.now();requestAnimationFrame(tick)}}
 function setLayer(l){
  layer=l;var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
- var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#9fe3ff','#ff3b30','0.3','50 mm/h'],gust:['#ffc800','#f000c8','45','100 km/h']}[l];
- $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#9fe3ff,#5fb6ff,#3a7dff,#ffd23f,#ff8a1f,#ff3b30)':l==='gust'?'linear-gradient(90deg,#ffc800,#ff8200,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
- $('lg0').textContent=g[2];$('lg1').textContent=g[3];refresh();
+ var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#a5defc','#3a2fa0','0.3','25+ mm/h'],gust:['#ffc800','#f000c8','45','100 km/h']}[l];
+ $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#a5defc,#6bc2ff,#3f9bff,#2f6cf0,#2b46c8,#3a2fa0)':l==='gust'?'linear-gradient(90deg,#ffc800,#ff8200,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
+ $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.display=l==='rain'?'flex':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');['wx-sfill','wx-sline','wx-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});refresh();
 }
 
 /* ---------- weather card ---------- */
@@ -610,11 +647,11 @@ map.on('load',function(){
   if(g){G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
   initVec();map.addSource('wxv',{type:'geojson',data:EMPTY});map.addSource('wxs',{type:'geojson',data:EMPTY});map.addSource('wxb',{type:'geojson',data:EMPTY});addBolt();
   map.addLayer({id:'wx-fill',type:'fill',source:'wxv',paint:{'fill-color':['get','c'],'fill-opacity':['get','fo']}},firstSym||undefined);
-  map.addLayer({id:'wx-sfill',type:'fill',source:'wxs',paint:{'fill-color':'#b07bff','fill-opacity':0}},firstSym||undefined);
+  map.addLayer({id:'wx-sfill',type:'fill',source:'wxs',paint:{'fill-color':'#ff9a1f','fill-opacity':.2}},firstSym||undefined);
   map.addLayer({id:'wx-line',type:'line',source:'wxv',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','lc'],'line-width':['interpolate',['linear'],['zoom'],4,['*',['get','lw'],.8],9,['*',['get','lw'],1.7]],'line-opacity':.95}},firstSym||undefined);
-  map.addLayer({id:'wx-sline',type:'line',source:'wxs',layout:{'line-join':'round'},paint:{'line-color':'#c9a2ff','line-width':0,'line-dasharray':[2,1.5]}},firstSym||undefined);
+  map.addLayer({id:'wx-sline',type:'line',source:'wxs',layout:{'line-join':'round'},paint:{'line-color':'#ffa63a','line-width':1.6}},firstSym||undefined);
   map.addLayer({id:'wx-bolt',type:'symbol',source:'wxb',layout:{'icon-image':'bolt','icon-size':['*',['get','sz'],['interpolate',['linear'],['zoom'],4,.2,8,.5]],'icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-opacity':.8}});
-  addPy(firstSym);addVec(firstSym);
+  map.addSource('wxa',{type:'geojson',data:EMPTY});map.addLayer({id:'wx-arrow',type:'line',source:'wxa',layout:{'line-cap':'round'},paint:{'line-color':'#ffd9a0','line-width':2.2,'line-dasharray':[2,2]}});addPy(firstSym);addVec(firstSym);
   if(G){$('sl').max=G.times.length-1;setT(0);setLayer('rain')}else{toast(T('nogrid'))}
   map.on('zoomend',renderReports);loadAlerts();loadNorms();setInterval(loadAlerts,120000);loadStations();loadAvisos();loadReports();setInterval(loadStations,300000);setInterval(loadAvisos,300000);setInterval(loadReports,60000);
  });
@@ -635,8 +672,8 @@ function addVec(before){
  map.addSource('me',{type:'geojson',data:{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[sel.lon,sel.lat]},properties:{}}]}});
  map.addSource('al',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('av',{type:'geojson',data:{type:'FeatureCollection',features:AVF}});
- map.addLayer({id:'av-fill',type:'fill',source:'av',paint:{'fill-color':'#ffa43a','fill-opacity':.1}},before);
- map.addLayer({id:'av-line',type:'line',source:'av',paint:{'line-color':'#ffb454','line-width':2,'line-opacity':.9,'line-dasharray':[2,1.5]}},before);
+ map.addLayer({id:'av-fill',type:'fill',source:'av',paint:{'fill-color':'#ff4d4f','fill-opacity':.08}},before);
+ map.addLayer({id:'av-line',type:'line',source:'av',paint:{'line-color':'#ff4d4f','line-width':2.5,'line-opacity':.95}},before);
  map.addLayer({id:'al-area',type:'circle',source:'al',paint:{'circle-radius':['interpolate',['exponential',2],['zoom'],3,3,12,720],'circle-color':['case',['==',['get','st'],'recent'],'rgba(255,164,58,.12)','rgba(255,90,95,.16)'],'circle-stroke-color':['case',['==',['get','st'],'recent'],'#ffa43a','#ff5a5f'],'circle-stroke-width':1.5}});
  var pz=function(a,b){return ['interpolate',['linear'],['zoom'],4,a,8,b]};
  map.addLayer({id:'st-pulse',type:'circle',source:'st',filter:['==',['get','act'],true],paint:{'circle-radius':pz(3,5.5),'circle-radius-transition':{duration:0},'circle-opacity':0,'circle-stroke-color':'#3ddc97','circle-stroke-width':1.5,'circle-stroke-opacity':.7,'circle-stroke-opacity-transition':{duration:0}}});
@@ -669,6 +706,7 @@ function placeRf(){var t=$('tb');if(!t)return;var bt=parseFloat(getComputedStyle
 $('shb').onclick=function(e){var b=e.target.closest('button[data-k]');if(b)sendReport(b.getAttribute('data-k'))};
 $('tabs').onclick=function(e){var b=e.target.closest('button');if(b)setLayer(b.getAttribute('data-l'))};
 $('pl').onclick=togglePlay;
+$('mode').onclick=function(e){var b=e.target.closest('button');if(b)setMode(b.getAttribute('data-m'))};
 $('sl').oninput=function(){if(playing)togglePlay();setT(parseFloat(this.value))};
 $('xb').onclick=function(){exp=!exp;$('card').classList.toggle('ex',exp)};
 applyLang();
