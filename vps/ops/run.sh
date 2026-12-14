@@ -1,17 +1,30 @@
 #!/bin/bash
-# v5: git safe dir, wait for pull, rebuild grid with cape, discover telegram config (no secrets printed)
-git config --system --add safe.directory /opt/meteo/repo 2>&1 | head -2
-sleep 1
-git -C /opt/meteo/repo log -1 --format=%h' '%s 2>&1 | head -2
-echo "--- units"
-systemctl list-units 'meteo*' --all --no-legend 2>&1 | awk '{print $1,$3,$4}'
-echo "--- env files"
-ls -la /etc/meteo* /opt/meteo/*.env /opt/meteo/.env 2>&1 | head -20
-echo "--- watchdog source"
-grep -rIl 'api.telegram.org' /opt/meteo/repo/vps /usr/local/bin 2>/dev/null | head
-echo "--- env var names"
-for f in /etc/meteo*/* /etc/meteo*.env /opt/meteo/.env; do [ -f "$f" ] && { echo "$f:"; sed -E 's/=.*/=<hidden>/' "$f" | head -10; }; done 2>/dev/null
-echo "--- grid"
-systemctl start meteo-grid.service 2>&1 | head -2
-sleep 2
-systemctl is-active meteo-grid.service
+# v6: Telegram feed units (token stays in /etc/meteo/env), grid check
+cat > /etc/systemd/system/meteo-tg.service <<'EOF'
+[Unit]
+Description=Clima Paraguay Telegram feed
+[Service]
+Type=oneshot
+User=meteo
+EnvironmentFile=/etc/meteo/env
+ExecStart=/usr/bin/python3 /opt/meteo/repo/vps/bin/tg_feed.py
+EOF
+cat > /etc/systemd/system/meteo-tg.timer <<'EOF'
+[Unit]
+Description=Telegram feed every 5 minutes
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+[Install]
+WantedBy=timers.target
+EOF
+mkdir -p /var/meteo/data && chown meteo:meteo /var/meteo/data 2>/dev/null
+systemctl daemon-reload
+systemctl enable --now meteo-tg.timer 2>&1 | tail -1
+echo "--- test message"
+sudo -u meteo bash -c 'set -a; . /etc/meteo/env; set +a; /usr/bin/python3 /opt/meteo/repo/vps/bin/tg_feed.py --test' 2>&1 | tail -3
+echo "--- first run"
+systemctl start meteo-tg.service 2>&1 | tail -2
+journalctl -u meteo-tg.service -n 8 --no-pager 2>&1 | tail -8
+echo "--- grid cape"
+python3 -c "import json;g=json.load(open('/var/www/meteo/grid.json'));print('cape' in g, g['updated'])"
