@@ -42,6 +42,14 @@ def dmh():
             note = f"станций живых {len(live)} из {len(live) + len(dead)}"
             (WWW).mkdir(parents=True, exist_ok=True)
             (WWW / "stations_live.json").write_text(json.dumps({"updated_utc": now.isoformat(timespec="seconds"), "live": sorted(live), "dead": sorted(dead)}))
+            rows = []  # публичный срез «погода сейчас» для сайта
+            for c in sorted(live):
+                st = d["estaciones"][c]; m = st.get("metadatos") or {}; o = st.get("ultima_observacion") or {}
+                v = lambda k: (o.get(k) or {}).get("valor")
+                rows.append({"id": c, "nombre": m.get("nombre"), "ciudad": m.get("ciudad"), "lat": m.get("latitud"), "lon": m.get("longitud"),
+                             "t": v("temperatura_aire"), "h": v("humedad_relativa"), "p": v("presion_qnh"), "wd": v("direccion_viento"), "w": v("velocidad_viento"),
+                             "utc": (o.get("fecha") or {}).get("utc")})
+            (WWW / "now.json").write_text(json.dumps({"updated_utc": now.isoformat(timespec="seconds"), "stations": rows}, ensure_ascii=False))
         except Exception as e:
             note = f"разбор не удался: {e}"
     touch_status("dmh", bool(body), note)
