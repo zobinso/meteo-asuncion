@@ -14,103 +14,102 @@
 :root{--bg:#0b1018;--glass:rgba(13,19,29,.80);--line:rgba(255,255,255,.09);--tx:#e8eef7;--mu:#8c9cb2;--ac:#5cc8ff;--red:#ff5a5f;--ok:#46d39a;--yel:#ffc857}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.35 'Instrument Sans',system-ui,sans-serif}
-body{min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,rgba(92,200,255,.08),transparent),var(--bg)}
+body{min-height:100vh;background:radial-gradient(700px 420px at 15% 0%,rgba(92,200,255,.07),transparent),radial-gradient(600px 400px at 100% 60%,rgba(70,211,154,.04),transparent),var(--bg)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 a{color:var(--ac);text-decoration:none}
-.wrap{max-width:760px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 12px 40px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.br{display:flex;align-items:center;gap:8px;font:700 17px 'Bricolage Grotesque',sans-serif;flex:1}
-.br svg{width:27px;height:16px;border-radius:2px;flex:none}
-.br span{color:var(--mu);font-weight:500}
-.lang{height:32px;width:44px;border-radius:16px;font-size:12px;font-weight:600;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line)}
 .glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-h1{font:700 24px/1.15 'Bricolage Grotesque',sans-serif;margin:4px 0 4px}
-.sub{color:var(--mu);margin:0 0 14px}
-.sum{display:flex;align-items:center;gap:10px;padding:14px 16px;font:600 15px 'Instrument Sans',sans-serif;margin-bottom:12px}
-.card{padding:4px 14px;margin-bottom:14px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row b{display:block;font-weight:600}
-.row small{display:block;color:var(--mu);font-size:12px;margin-top:1px}
-.row .t{margin-left:auto;text-align:right;flex:none}
-.dot{width:11px;height:11px;border-radius:50%;flex:none;background:#59606b}
-.dot.g{background:var(--ok);box-shadow:0 0 0 3px rgba(70,211,154,.16),0 0 12px rgba(70,211,154,.8)}
-.dot.y{background:var(--yel);box-shadow:0 0 0 3px rgba(255,200,87,.16),0 0 12px rgba(255,200,87,.7)}
-.dot.r{background:var(--red);box-shadow:0 0 0 3px rgba(255,90,95,.16),0 0 12px rgba(255,90,95,.8)}
-h2{font:700 18px 'Bricolage Grotesque',sans-serif;margin:22px 2px 8px;display:flex;align-items:center;gap:8px}
-.chips{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
-.chips button{padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mu);font-weight:600;font-size:12.5px}
-.chips button.a{background:var(--ac);color:#05111b}
-.gh{display:flex;align-items:center;gap:8px;padding:10px 2px 6px;color:var(--mu);font-weight:600;font-size:12.5px}
-.gh i{flex:1;height:1px;background:var(--line)}
-.st{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.st:last-child{border-bottom:0}
-.st .n{min-width:0;flex:1}
-.st .n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .n small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .v{text-align:right;flex:none}
-.st .v b{display:block;font-weight:600}
-.st .v small{display:block;color:var(--mu);font-size:12px}
-.note{color:var(--mu);font-size:12px;margin:10px 2px}
+.fab{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.wrap{width:min(440px,calc(100vw - 20px));margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 0 40px}
+.card{margin-bottom:10px;overflow:hidden}
+.br{display:flex;align-items:center;gap:6px;padding:9px 14px 0;font:500 11.5px 'Bricolage Grotesque',sans-serif;color:var(--mu);letter-spacing:.2px}
+.br b{color:var(--tx);font-weight:700}.br>svg{width:27px;height:16px;border-radius:2px;flex:none}
+.hd{display:flex;align-items:center;gap:6px;padding:8px 14px 12px}
+.hd h1{font:700 17px 'Bricolage Grotesque',sans-serif;margin:0;flex:1}
+.chip{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mu);padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.06);flex:none;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:#59657a;display:block}
+.chip.g{color:#fff;background:rgba(70,211,154,.18)}.chip.g i{background:var(--ok)}
+.chip.y{color:#fff;background:rgba(255,200,87,.18)}.chip.y i{background:var(--yel)}
+.chip.r{color:#fff;background:rgba(255,90,95,.22)}.chip.r i{background:var(--red)}
+.body{padding:0 14px 10px}
+.now{display:flex;align-items:center;gap:12px;padding:2px 14px 12px}
+.big{font:700 46px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-1px}
+.big small{font-size:22px;color:var(--mu);font-weight:500;letter-spacing:0}
+.cond{font-weight:600}
+.sub{color:var(--mu);font-size:12.5px}
+.sec{font:600 12px 'Instrument Sans';color:var(--mu);margin:10px 0 4px;display:flex;align-items:center;gap:6px}
+.sr2{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.sr2 .nm{flex:1;min-width:0}
+.sr2 .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr2 .nm .sub{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr2 .rt{text-align:right;flex:none}
+.sr2 .rt b{display:block;font-weight:600}
+.sr2 .rt .sub{display:block;font-size:11.5px}
+.sd{width:8px;height:8px;border-radius:50%;background:#59657a;flex:none}
+.sd.g{background:var(--ok);box-shadow:0 0 8px rgba(70,211,154,.75)}
+.sd.y{background:var(--yel);box-shadow:0 0 8px rgba(255,200,87,.7)}
+.sd.r{background:var(--red);box-shadow:0 0 8px rgba(255,90,95,.75)}
+.seg{display:flex;gap:4px;margin:2px 0 6px}.seg button{height:26px;padding:0 12px;border-radius:13px;background:rgba(255,255,255,.07);color:var(--mu);font-size:11.5px;font-weight:600}.seg button.on{background:var(--ac);color:#05111b}
+.note{color:var(--mu);font-size:11.5px;margin:0 4px 8px}
+.mt{font:700 17px 'Bricolage Grotesque',sans-serif;padding:12px 14px 2px}
+.ms{font-size:11.5px;color:var(--mu);padding:0 14px 6px}
 </style>
 </head>
 <body>
+<button class="fab glass" id="lg">EN</button>
 <div class="wrap">
-<div class="top">
-<div class="br"><svg viewBox="0 0 50 30"><rect width="50" height="10" fill="#d52b1e"/><rect y="10" width="50" height="10" fill="#fff"/><rect y="20" width="50" height="10" fill="#0038a8"/><circle cx="25" cy="15" r="4.6" fill="#fff" stroke="#8a7a30" stroke-width="1.1"/><circle cx="25" cy="15" r="1.7" fill="#f5c400"/></svg>Clima <span>Paraguay</span></div>
-<button class="lang" id="lg">EN</button>
+<div class="card glass">
+<div class="br"><svg viewBox="0 0 50 30"><rect width="50" height="10" fill="#d52b1e"/><rect y="10" width="50" height="10" fill="#fff"/><rect y="20" width="50" height="10" fill="#0038a8"/><circle cx="25" cy="15" r="4.6" fill="#fff" stroke="#8a7a30" stroke-width="1.1"/><circle cx="25" cy="15" r="1.7" fill="#f5c400"/></svg><span><b>Clima</b> Paraguay</span></div>
+<div class="hd"><h1 data-i="h1"></h1><span class="chip" id="sum"><i></i>…</span></div>
+<div class="now"><div class="big" id="big">–</div><div><div class="cond" data-i="live"></div><div class="sub" id="bigs"></div></div></div>
+<div class="body"><div class="sub"><span data-i="sub"></span> <a href="/" data-i="back"></a></div></div>
 </div>
-<h1 data-i="h1"></h1>
-<p class="sub"><span data-i="sub"></span> <a href="/" data-i="back"></a></p>
-<div class="sum glass" id="sum">…</div>
-<div class="card glass" id="list"></div>
-<h2><span data-i="stt"></span></h2>
-<div class="chips" id="chips"></div>
-<div class="card glass" id="stl"></div>
+<div class="card glass"><div class="mt" data-i="srcs"></div><div class="ms" data-i="srcs2"></div><div class="body" id="list"></div></div>
+<div class="card glass"><div class="mt" data-i="stt"></div><div class="body"><div class="seg" id="chips"></div><div id="stl"></div></div></div>
 <p class="note" data-i="legend"></p>
 <p class="note"><span data-i="log"></span> <a href="/log_head.json" data-i="head"></a> · <a href="/forecast_log.jsonl" data-i="full"></a>.</p>
 </div>
 <script>
 (function(){
-var D={es:{h1:'Estado del sistema',sub:'Fuentes de datos de Clima Paraguay, en vivo.',back:'Volver al mapa',stt:'Estaciones de la DMH',legend:'Verde: dato reciente. Amarillo: con retraso. Rojo: sin datos o con error. Gris: aún sin información. La página se actualiza sola cada minuto.',log:'Registro público de pronósticos:',head:'huella actual',full:'registro completo',ok:'Todo funciona con normalidad',warn:'Funciona con algunos retrasos',bad:'Hay fuentes con problemas',err:'No se pudo leer el estado.',nodata:'sin datos',par:'(hora de Paraguay)',upd:'actualizado',of:'de',idle:'sin transmitir ahora',live:'Estaciones de la DMH en vivo',all:'Todas',act:'Activas',nos:'Sin señal',g_act:'Activas',g_off:'Sin señal',nolast:'sin lecturas',
-src:{dmh:['Estaciones de la DMH (Paraguay)','Observaciones meteorológicas oficiales'],aviation:['Aeropuertos (METAR)','Asunción, Ciudad del Este, Formosa, Resistencia, Posadas y otros'],smn:['Estaciones del SMN (Argentina)','Datos horarios, solo como fuente interna'],radar:['Radares de Argentina','Uso interno, sus imágenes no se publican'],goes_glm:['Rayos (satélite GOES)','Detección de descargas eléctricas'],goes_abi:['Imágenes infrarrojas (satélite GOES)','Temperatura de las nubes']},
-n1:'Estaciones activas: {a} de {b}',n2:'Cuadros nuevos: {a}, errores de red: {b}'},
-en:{h1:'System status',sub:'Live status of the Clima Paraguay data sources.',back:'Back to the map',stt:'DMH stations',legend:'Green: fresh data. Yellow: delayed. Red: no data or error. Grey: no information yet. The page refreshes itself every minute.',log:'Public forecast log:',head:'current fingerprint',full:'full log',ok:'Everything is running normally',warn:'Running with some delays',bad:'Some sources have problems',err:'Could not read the status.',nodata:'no data',par:'(Paraguay time)',upd:'updated',of:'of',idle:'not transmitting now',live:'DMH stations online',all:'All',act:'Active',nos:'No signal',g_act:'Active',g_off:'No signal',nolast:'no readings',
-src:{dmh:['DMH stations (Paraguay)','Official weather observations'],aviation:['Airports (METAR)','Asunción, Ciudad del Este, Formosa, Resistencia, Posadas and others'],smn:['SMN stations (Argentina)','Hourly data, internal source only'],radar:['Argentine radars','Internal use, images are not published'],goes_glm:['Lightning (GOES satellite)','Electrical discharge detection'],goes_abi:['Infrared imagery (GOES satellite)','Cloud-top temperature']},
-n1:'Active stations: {a} of {b}',n2:'New frames: {a}, network errors: {b}'}};
+var D={es:{h1:'Estado del sistema',sub:'Fuentes de datos en vivo.',back:'Volver al mapa',srcs:'Fuentes de datos',srcs2:'Se actualiza sola cada minuto',stt:'Estaciones de la DMH',legend:'Verde: dato reciente. Amarillo: con retraso. Rojo: sin datos o con error. Gris: aún sin información.',log:'Registro público de pronósticos:',head:'huella actual',full:'registro completo',ok:'Todo funciona',warn:'Con retrasos',bad:'Hay problemas',err:'No se pudo leer el estado.',nodata:'sin datos',par:'(hora de Paraguay)',live:'estaciones activas',all:'Todas',act:'Activas',nos:'Sin señal',g_act:'Activas',g_off:'Sin señal',nolast:'sin lecturas',
+src:{dmh:['Estaciones de la DMH','Observaciones oficiales de Paraguay'],aviation:['Aeropuertos (METAR)','Asunción, Ciudad del Este, Formosa y otros'],smn:['Estaciones del SMN','Argentina, fuente interna'],radar:['Radares de Argentina','Uso interno, no se publican'],goes_glm:['Rayos (satélite GOES)','Descargas eléctricas'],goes_abi:['Infrarrojo (satélite GOES)','Temperatura de las nubes']},
+n1:'activas: {a} de {b}',n2:'cuadros nuevos: {a}, errores: {b}'},
+en:{h1:'System status',sub:'Live data sources.',back:'Back to the map',srcs:'Data sources',srcs2:'Refreshes itself every minute',stt:'DMH stations',legend:'Green: fresh data. Yellow: delayed. Red: no data or error. Grey: no information yet.',log:'Public forecast log:',head:'current fingerprint',full:'full log',ok:'All running',warn:'Delays',bad:'Problems',err:'Could not read the status.',nodata:'no data',par:'(Paraguay time)',live:'stations active',all:'All',act:'Active',nos:'No signal',g_act:'Active',g_off:'No signal',nolast:'no readings',
+src:{dmh:['DMH stations','Official observations in Paraguay'],aviation:['Airports (METAR)','Asunción, Ciudad del Este, Formosa and others'],smn:['SMN stations','Argentina, internal source'],radar:['Argentine radars','Internal use, not published'],goes_glm:['Lightning (GOES satellite)','Electrical discharges'],goes_abi:['Infrared (GOES satellite)','Cloud-top temperature']},
+n1:'active: {a} of {b}',n2:'new frames: {a}, errors: {b}'}};
 var LIM={dmh:[25,60],aviation:[25,60],smn:[120,240],radar:[25,60],goes_glm:[25,60],goes_abi:[25,60]},ORDER=['dmh','aviation','smn','radar','goes_glm','goes_abi'];
 var lang=(function(){try{var s=localStorage.getItem('cp_lang');if(s==='es'||s==='en')return s}catch(e){}return (navigator.language||'es').slice(0,2)==='en'?'en':'es'})();
 var flt='all';
 function T(k){return D[lang][k]}
-function ago(ms){var m=Math.round(ms/60000);if(m<1)return lang==='es'?'hace menos de 1 min':'less than 1 min ago';if(m<90)return lang==='es'?'hace '+m+' min':m+' min ago';var h=Math.floor(m/60);if(h<48)return lang==='es'?'hace '+h+' h':h+' h ago';var d=Math.floor(h/24);return lang==='es'?'hace '+d+' d':d+' d ago'}
+function ago(ms){var m=Math.round(ms/60000);if(m<1)return lang==='es'?'hace <1 min':'<1 min ago';if(m<90)return lang==='es'?'hace '+m+' min':m+' min ago';var h=Math.floor(m/60);if(h<48)return lang==='es'?'hace '+h+' h':h+' h ago';var d=Math.floor(h/24);return lang==='es'?'hace '+d+' d':d+' d ago'}
 function lt(s){var d=new Date(s);if(isNaN(d))return '–';return d.toLocaleString(lang==='es'?'es-PY':'en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pu(s){return s?String(s).replace(/(\+\d\d)(\d\d)$/,'$1:$2'):null}
 function note(n){if(!n)return '';var m=/(\d+)\D+(\d+)/.exec(n);if(/станц/.test(n)&&m)return T('n1').replace('{a}',m[1]).replace('{b}',m[2]);if(/кадр/.test(n)&&m)return T('n2').replace('{a}',m[1]).replace('{b}',m[2]);return /[Ѐ-ӿ]/.test(n)?'':n}
-function row(c,t,sub,right,rsub){return '<div class="row"><div class="dot '+c+'"></div><div><b>'+esc(t)+'</b><small>'+esc(sub)+'</small></div><div class="t"><b>'+esc(right)+'</b><small>'+esc(rsub)+'</small></div></div>'}
+function row(c,t,sub,right,rsub){return '<div class="sr2"><i class="sd '+c+'"></i><div class="nm"><b>'+esc(t)+'</b><span class="sub">'+esc(sub)+'</span></div><div class="rt"><b>'+esc(right)+'</b><span class="sub">'+esc(rsub)+'</span></div></div>'}
 var cache=null;
 function apply(){var e=document.querySelectorAll('[data-i]');for(var i=0;i<e.length;i++)e[i].textContent=T(e[i].getAttribute('data-i'));document.documentElement.lang=lang;document.getElementById('lg').textContent=lang==='es'?'EN':'ES';if(cache)render(cache)}
 function stRow(r){var s=r.s,cl=r.live?'g':(r.age!=null&&r.age<86400000?'y':'r');var ttl=s.nombre||s.ciudad||s.id;var sub=[s.ciudad&&s.ciudad!==ttl?s.ciudad:'',s.id].filter(Boolean).join(' · ');
 var last=r.age!=null?ago(r.age):T('nolast');var right=r.live&&s.t!=null?(+s.t).toFixed(1)+' °C':last;var rs=r.live?last:(s.utc?lt(pu(s.utc)):'');
-return '<div class="st"><div class="dot '+cl+'"></div><div class="n"><b>'+esc(ttl)+'</b><small>'+esc(sub)+'</small></div><div class="v"><b>'+esc(right)+'</b><small>'+esc(rs)+'</small></div></div>'}
+return row(cl,ttl,sub,right,rs)}
 function render(a){var st=a[0].sources||{},sl=a[1],al=a[3],nw=a[2].stations||[],now=Date.now(),h='',bad=0,warn=0;
-ORDER.forEach(function(k){var v=st[k],c='n',r=T('nodata'),rs='',s=T('src')[k],lim=LIM[k];
-if(v&&v.last_ok_utc){var age=now-new Date(v.last_ok_utc).getTime();rs=lt(v.last_ok_utc)+' '+T('par');r=ago(age);
-if(v.ok===false||age>lim[1]*60000){c='r';bad++}else if(age>lim[0]*60000){c='y';warn++}else c='g'}else{c='n';warn++}
+ORDER.forEach(function(k){var v=st[k],c='',r=T('nodata'),rs='',s=T('src')[k],lim=LIM[k];
+if(v&&v.last_ok_utc){var age=now-new Date(v.last_ok_utc).getTime();rs=lt(v.last_ok_utc);r=ago(age);
+if(v.ok===false||age>lim[1]*60000){c='r';bad++}else if(age>lim[0]*60000){c='y';warn++}else c='g'}else{c='';warn++}
 var nt=note(v&&v.note);h+=row(c,s[0],s[1]+(nt?' · '+nt:''),r,rs)});
 var live=sl.live.length,tot=live+sl.dead.length,c=live>=40?'g':live>=25?'y':'r';if(c==='r')bad++;else if(c==='y')warn++;
-h+=row(c,T('live'),(tot-live)+' '+T('idle'),live+' '+T('of')+' '+tot,T('upd')+' '+lt(sl.updated_utc));
 document.getElementById('list').innerHTML=h;
-document.getElementById('sum').innerHTML=bad?'<span class="dot r"></span>'+T('bad'):warn?'<span class="dot y"></span>'+T('warn'):'<span class="dot g"></span>'+T('ok');
+document.getElementById('big').innerHTML=live+' <small>/ '+tot+'</small>';
+document.getElementById('bigs').textContent=lt(sl.updated_utc)+' '+T('par');
+var sm=document.getElementById('sum');var k=bad?'r':warn?'y':'g';sm.className='chip '+k;sm.innerHTML='<i></i>'+T(bad?'bad':warn?'warn':'ok');
 var by={};nw.forEach(function(s){by[s.id]=s});if(al&&al.stations)al.stations.forEach(function(s){by[s.id]=s});
 var liveSet={};sl.live.forEach(function(i){liveSet[i]=1});
 var rows=sl.live.concat(sl.dead).map(function(id){var s=by[id]||{id:id};var u=pu(s.utc);var age=u?(now-new Date(u).getTime()):null;return {s:s,live:!!liveSet[id],age:age}});
 function cmp(x,y){return String(x.s.ciudad||x.s.nombre||x.s.id).localeCompare(String(y.s.ciudad||y.s.nombre||y.s.id))}
 var A=rows.filter(function(r){return r.live}).sort(cmp),O=rows.filter(function(r){return !r.live}).sort(function(x,y){return (x.age==null?9e15:x.age)-(y.age==null?9e15:y.age)||cmp(x,y)});
-document.getElementById('chips').innerHTML=[['all',T('all')+' '+rows.length],['act',T('act')+' '+A.length],['nos',T('nos')+' '+O.length]].map(function(x){return '<button data-f="'+x[0]+'"'+(flt===x[0]?' class="a"':'')+'>'+x[1]+'</button>'}).join('');
+document.getElementById('chips').innerHTML=[['all',T('all')+' '+rows.length],['act',T('act')+' '+A.length],['nos',T('nos')+' '+O.length]].map(function(x){return '<button data-f="'+x[0]+'"'+(flt===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('');
 var o='';
-if(flt!=='nos'&&A.length)o+='<div class="gh"><span class="dot g"></span>'+T('g_act')+' · '+A.length+'<i></i></div>'+A.map(stRow).join('');
-if(flt!=='act'&&O.length)o+='<div class="gh"><span class="dot r"></span>'+T('g_off')+' · '+O.length+'<i></i></div>'+O.map(stRow).join('');
+if(flt!=='nos'&&A.length)o+='<div class="sec"><i class="sd g"></i>'+T('g_act')+' · '+A.length+'</div>'+A.map(stRow).join('');
+if(flt!=='act'&&O.length)o+='<div class="sec" style="margin-top:14px"><i class="sd r"></i>'+T('g_off')+' · '+O.length+'</div>'+O.map(stRow).join('');
 document.getElementById('stl').innerHTML=o}
 function load(){var j=function(u){return fetch(u+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()})};
 Promise.all([j('/status.json'),j('/stations_live.json'),j('/now.json'),j('/stations_all.json').catch(function(){return null})]).then(function(a){cache=a;render(a)}).catch(function(){document.getElementById('sum').textContent=T('err')})}
