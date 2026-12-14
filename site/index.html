@@ -325,7 +325,7 @@ function render(t){
  map.getSource('wxv').setData({type:'FeatureCollection',features:feats});
  var R1=G.rain[i],R2=G.rain[j],C1=G.cape?G.cape[i]:null,C2=G.cape?G.cape[j]:null,G1=G.gust[i],G2=G.gust[j],nx=GRID.nx,bolts=[];
  for(k=0;k<len;k++){var r=R1[k]*(1-w)+R2[k]*w,e=C1?(C1[k]*(1-w)+C2[k]*w)/40:(G1[k]*(1-w)+G2[k]*w)/90;var sv=Math.min(r/(C1?3:10),e)*100;SFc[k]=sv;
-  if(sv>=100){var row=Math.floor(k/nx),col=k%nx;if(VM[(row*VUP)*VX+col*VUP]>=.5)bolts.push({type:'Feature',properties:{sz:+(.38+.25*Math.min(1.2,sv/250)).toFixed(2)},geometry:{type:'Point',coordinates:[GRID.lon0+col*GRID.step,GRID.lat0-row*GRID.step]}})}}
+  if(sv>=100){var row=Math.floor(k/nx),col=k%nx;if(row%2===0&&col%2===0&&VM[(row*VUP)*VX+col*VUP]>=.5)bolts.push({type:'Feature',properties:{sz:+(.38+.25*Math.min(1.2,sv/250)).toFixed(2)},geometry:{type:'Point',coordinates:[GRID.lon0+col*GRID.step,GRID.lat0-row*GRID.step]}})}}
  fineFrom(SFc,VF);var sp=polys(VF,100);
  map.getSource('wxs').setData(sp.length?{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:sp}}:EMPTY);
  map.getSource('wxb').setData({type:'FeatureCollection',features:bolts});
@@ -385,7 +385,7 @@ function computeAlert(){
 }
 function computeAlertOld(){
  var on=null;S.forEach(function(s){if(s.w==null)return;if(s.age!=null&&s.age>90)return;var kmh=s.w*3.6;if(kmh>=50&&hav(sel.lat,sel.lon,s.lat,s.lon)<100){if(!on||kmh>on.k)on={k:kmh,n:s.nombre}}});return on}
-function renderChip(){var a=computeAlert(),dm=dmhHere();$('chip').className='chip'+(a||dm?' on':'')+(a&&a.r&&!dm?' rec':'');$('chipt').textContent=dm?T('dmh'):(a?T(a.r?'wrec':'wal')+' '+Math.round(a.k)+' km/h':T('noal'))}
+function renderChip(){var a=computeAlert(),dm=dmhHere();$('chip').className='chip'+(a||dm?' on':'')+(a&&a.r&&!dm?' rec':'');$('chipt').textContent=dm?'DMH':(a?Math.round(a.k)+' km/h':T('noal'))}
 function hLabel(s){return s.slice(11,13)}
 function arrowSvg(dir,sz,col){return '<svg viewBox="0 0 10 10" width="'+sz+'" height="'+sz+'" style="transform:rotate('+Math.round((dir+180)%360)+'deg);flex:none"><path d="M5 .8L8.6 9.2L5 7.2L1.4 9.2z" fill="'+col+'"/></svg>'}
 function compass(dir,spd){
@@ -555,7 +555,7 @@ map.on('load',function(){
   map.addLayer({id:'wx-sfill',type:'fill',source:'wxs',paint:{'fill-color':'#b07bff','fill-opacity':.14}},firstSym||undefined);
   map.addLayer({id:'wx-line',type:'line',source:'wxv',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','lc'],'line-width':['interpolate',['linear'],['zoom'],4,['*',['get','lw'],.8],9,['*',['get','lw'],1.7]],'line-opacity':.95}},firstSym||undefined);
   map.addLayer({id:'wx-sline',type:'line',source:'wxs',layout:{'line-join':'round'},paint:{'line-color':'#c9a2ff','line-width':1.6,'line-dasharray':[2,1.5]}},firstSym||undefined);
-  map.addLayer({id:'wx-bolt',type:'symbol',source:'wxb',layout:{'icon-image':'bolt','icon-size':['get','sz'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+  map.addLayer({id:'wx-bolt',type:'symbol',source:'wxb',layout:{'icon-image':'bolt','icon-size':['*',['get','sz'],['interpolate',['linear'],['zoom'],4,.55,8,1.15]],'icon-allow-overlap':true,'icon-ignore-placement':true}});
   addPy(firstSym);addVec(firstSym);
   if(G){$('sl').max=G.times.length-1;setT(0);setLayer('cloud')}else{toast(T('nogrid'))}
   map.on('zoomend',renderReports);loadAlerts();setInterval(loadAlerts,120000);loadStations();loadAvisos();loadReports();setInterval(loadStations,300000);setInterval(loadAvisos,300000);setInterval(loadReports,60000);
