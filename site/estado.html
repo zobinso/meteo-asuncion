@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado del sistema | Clima Paraguay</title>
+<meta name="description" content="Estado en vivo de las fuentes de datos de Clima Paraguay: estaciones, aeropuertos, radares y satélite.">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#161616;--mu:#5d6670;--ac:#0f62fe;--bd:#dde1e6;--g:#198038;--y:#b28600;--r:#da1e28;--n:#8d8d8d}
+@media(prefers-color-scheme:dark){:root{--bg:#121619;--card:#1c2126;--tx:#f2f4f8;--mu:#a2a9b0;--ac:#78a9ff;--bd:#343a3f;--g:#42be65;--y:#f1c21b;--r:#fa4d56;--n:#6f6f6f}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}.mu{color:var(--mu)}.sm{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:12px 0}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--n)}.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}
+.row b{display:block}.row span{color:var(--mu);font-size:.85rem}.row .t{margin-left:auto;text-align:right;white-space:nowrap}
+#sum{font-weight:600}a{color:var(--ac)}
+</style>
+</head>
+<body>
+<header><h1>Estado del sistema</h1><p class="mu">Fuentes de datos de Clima Paraguay, en vivo. <a href="/">Volver al inicio</a></p></header>
+<main>
+<section class="card"><div id="sum">Cargando…</div></section>
+<section class="card" id="list"></section>
+<p class="sm mu">Verde: dato reciente. Amarillo: con retraso. Rojo: sin datos o con error. Gris: aún sin información. La página se actualiza sola cada minuto.</p>
+<p class="sm mu">Registro público de pronósticos: <a href="/log_head.json">huella actual</a> · <a href="/forecast_log.jsonl">registro completo</a>.</p>
+</main>
+<script>
+(function(){
+var S=[
+["dmh","Estaciones de la DMH (Paraguay)","Observaciones meteorológicas oficiales",25,60],
+["aviation","Aeropuertos (METAR)","Asunción, Ciudad del Este, Formosa, Resistencia, Posadas y otros",25,60],
+["smn","Estaciones del SMN (Argentina)","Datos horarios del norte argentino",120,240],
+["radar","Radares de Argentina","Uso interno, sus imágenes no se publican",25,60],
+["goes_glm","Rayos (satélite GOES)","Detección de descargas eléctricas",25,60],
+["goes_abi","Imágenes infrarrojas (satélite GOES)","Temperatura de las nubes",25,60]];
+function ago(ms){var m=Math.round(ms/60000);if(m<1)return 'hace menos de 1 min';if(m<90)return 'hace '+m+' min';var h=Math.floor(m/60);return 'hace '+h+' h '+(m%60)+' min'}
+function lt(s){var d=new Date(s);return d.toLocaleString('es-PY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
+function row(c,t,sub,right,rsub){return '<div class="row"><div class="dot '+c+'"></div><div><b>'+t+'</b><span>'+sub+'</span></div><div class="t"><b>'+right+'</b><span>'+rsub+'</span></div></div>'}
+function load(){Promise.all([fetch('/status.json?t='+Date.now()).then(function(r){return r.json()}),fetch('/stations_live.json?t='+Date.now()).then(function(r){return r.json()})]).then(function(a){
+var st=a[0].sources||{},sl=a[1],now=Date.now(),h='',bad=0,warn=0;
+S.forEach(function(s){var v=st[s[0]],c='n',r='sin datos',rs='';
+if(v&&v.last_ok_utc){var age=now-new Date(v.last_ok_utc).getTime();rs=lt(v.last_ok_utc)+' (hora de Paraguay)';r=ago(age);
+if(v.ok===false||age>s[4]*60000){c='r';bad++}else if(age>s[3]*60000){c='y';warn++}else c='g'}else{c='n';warn++}
+h+=row(c,s[1],s[2]+(v&&v.note?' · '+v.note:''),r,rs)});
+var live=sl.live.length,tot=live+sl.dead.length,c=live>=40?'g':live>=25?'y':'r';if(c==='r')bad++;else if(c==='y')warn++;
+h+=row(c,'Estaciones de la DMH en vivo',tot-live+' sin transmitir ahora',live+' de '+tot,'actualizado '+lt(sl.updated_utc));
+document.getElementById('list').innerHTML=h;
+document.getElementById('sum').innerHTML=bad?'<span style="color:var(--r)">● Hay fuentes con problemas</span>':warn?'<span style="color:var(--y)">● Funciona con algunos retrasos</span>':'<span style="color:var(--g)">● Todo funciona con normalidad</span>'
+}).catch(function(){document.getElementById('sum').textContent='No se pudo leer el estado.'})}
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
