@@ -303,7 +303,7 @@ var VUP=4,VX=0,VY=0,VI,VFX,VFY,VM=null,VF=null,SFc=null,CUR=null,CUR2=null,pendR
 var EMPTY={type:'FeatureCollection',features:[]};
 var LAYS={
  cloud:{lv:[30,50,70,88],lc:['#8fb0dc','#bdd5f6','#e8f1ff','#ffffff'],c:['#cfe0f7','#cfe0f7','#dbe8fb','#eaf2ff'],fo:[.05,.06,.08,.11],lw:[.8,1.1,1.6,2.2]},
- rain:{lv:[2.5,5,10,18,30,50],lc:['#5f84d6','#4f72cc','#4264c2','#3a58b8','#324cae','#2a40a4'],c:['#33509a','#2a42a6','#2235a8','#1a2790','#131c75','#0d1357'],fo:[.9,.9,.9,.9,.9,.9],lw:[.9,.4,.4,.4,.4,.4]},
+ rain:{lv:[4,8,14,22,35,55],lc:['#4a68c4','#3e5cc0','#3450b4','#2c44a6','#253a96','#1d2f86'],c:['#2a42a6','#2235a8','#1a2790','#131c75','#0f1763','#0a0f4a'],fo:[.9,.9,.9,.9,.9,.9],lw:[.9,.4,.4,.4,.4,.4]},
  gust:{lv:[40,55,70,90],lc:['#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.2,.26,.32,.38],lw:[.9,1.1,1.3,1.6]}
 };
 function initVec(){
@@ -437,7 +437,7 @@ var PLAYI='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><
 function togglePlay(){if(!G)return;playing=!playing;$('pl').innerHTML=playing?PAUI:PLAYI;if(playing){last=performance.now();requestAnimationFrame(tick)}else refresh()}
 function setLayer(l){
  layer=l;var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
- var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#33509a','#0d1357','2.5','50+ mm/h'],gust:['#ffc800','#f000c8','45','100 km/h']}[l];
+ var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#ffc800','#f000c8','45','100 km/h']}[l];
  $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)':l==='gust'?'linear-gradient(90deg,#ffc800,#ff8200,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
  $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility=l==='rain'?'visible':'hidden';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});refresh();
 }
@@ -629,7 +629,9 @@ var sheetK=null,tto;
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tto);tto=setTimeout(function(){t.style.display='none'},3200)}
 var REPG=[['sec_wat',['flood']],['sec_wx',['rain_light','rain_heavy','hail','storm','wind','dry']],['sec_svc',['power_out','power_ok','net_out','net_ok','sig_out','sig_ok']]];
 var DEV=(function(){try{var d=localStorage.getItem('cp_dev');if(!d||d.length<16){d=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now())+String(Math.random()).slice(2)).replace(/-/g,'');localStorage.setItem('cp_dev',d)}return d}catch(e){return ''}})();
+function geoPrime(){try{if(navigator.permissions&&navigator.geolocation)navigator.permissions.query({name:'geolocation'}).then(function(s){if(s.state==='prompt')navigator.geolocation.getCurrentPosition(function(){},function(){},{timeout:8000,maximumAge:60000})}).catch(function(){})}catch(e){}}
 function openSheet(k){
+ if(k!=='alerts'&&k!=='info')geoPrime();
  sheetK=k;var b=$('shb');
  if(k==='alerts'){$('sht').textContent=T('alerts');b.innerHTML=tgBox()+alertsHtml()}
  else if(k==='info'){$('sht').textContent=T('info');var o='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:42px;height:25px;display:block;border-radius:3px;overflow:hidden"><svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg"><rect width="50" height="10" fill="#d52b1e"/><rect y="10" width="50" height="10" fill="#fff"/><rect y="20" width="50" height="10" fill="#0038a8"/><circle cx="25" cy="15" r="4.6" fill="#fff" stroke="#8a7a30" stroke-width="1.1"/><circle cx="25" cy="15" r="1.7" fill="#f5c400"/></svg></span><div style="font:700 20px Bricolage Grotesque">Clima <span style="font-weight:500;color:var(--mu)">Paraguay</span></div></div><p>'+T('i1')+'</p><p>'+T('i2')+'</p><p>'+T('i4')+'</p>'+tgBox()+'<div class="sec">'+T('srct')+'</div><div id="srcs" class="sub">…</div><p style="margin-top:12px">'+T('i3')+'</p><p><a href="/estado.html">'+T('st')+'</a></p>';b.innerHTML=o;fillSources()}
