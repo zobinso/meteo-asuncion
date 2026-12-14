@@ -607,7 +607,7 @@ function computeAlert(){
 function computeAlertOld(){
  var on=null;S.forEach(function(s){if(s.w==null)return;if(s.age!=null&&s.age>90)return;var kmh=s.w*3.6;if(kmh>=50&&hav(sel.lat,sel.lon,s.lat,s.lon)<100){if(!on||kmh>on.k)on={k:kmh,n:s.nombre}}});return on}
 function rainLv(mm,code){var th=code>=95;return mm>=20||(code===99&&mm>=6)?4:mm>=7||(th&&mm>=3)?3:mm>=2?2:mm>=.3?1:0}
-function effP(pp,mm){pp=pp||0;mm=mm||0;var c=mm>=3?100:mm>=2?80:mm>=1?50:mm>=.5?25:mm>=.2?10:3;return Math.round(Math.min(pp,c))}
+function effP(pp,mm){pp=pp||0;mm=mm||0;var a=mm>=10?75:mm>=5?72:mm>=3?70:mm>=2?65:mm>=1?60:mm>=.5?52:mm>=.2?40:mm>=.1?25:5,b=pp>=95?78:pp>=80?58:pp>=60?38:pp>=40?27:pp>=20?15:pp>=10?10:2;return Math.round((a+b)/2)}
 function ccode(cc){return cc>=85?3:cc>=45?2:cc>=15?1:0}
 function nearFl(){var n=0,bd=1e9,sx=0,sy=0;FLR.forEach(function(x){if(x[3]>40)return;var d=hav(sel.lat,sel.lon,x[0],x[1]);if(d<=100){var w=Math.max(1,x[2]||1);n+=w;sx+=(x[1]-sel.lon)*w;sy+=(x[0]-sel.lat)*w;if(d<bd)bd=d}});if(n<5)return null;var b=(Math.atan2(sx,sy)*180/Math.PI+360)%360,K=lang==='es'?['N','NE','E','SE','S','SO','O','NO']:['N','NE','E','SE','S','SW','W','NW'];return{n:n,d:Math.round(bd),b:K[Math.round(b/45)%8]}}
 var TWF=false;
@@ -658,7 +658,7 @@ function renderCard(){
  var ob=nearStation();
  var temp=ob&&ob.t!=null?ob.t:c.temperature_2m,hum=ob&&ob.h!=null?ob.h:c.relative_humidity_2m;
  var wnd=ob&&ob.w!=null?ob.w*3.6:c.wind_speed_10m,wdir=c.wind_direction_10m;
- var ST=nowStorm(),NF=ST?null:nearFl(),DRY=!ST&&!NF&&ob&&ob.age!=null&&ob.age<=40,pr=Math.max(effP(h.precipitation_probability[i0],h.precipitation[i0]),effP(h.precipitation_probability[i0+1],h.precipitation[i0+1]));if(ST)pr=100;else{pr=Math.round(pr*.6);if(DRY)pr=Math.min(pr,10)}var wc0=ST?95:c.weather_code;if(!ST&&(wc0>=95||(DRY&&wc0>=51)))wc0=ccode(c.cloud_cover==null?50:c.cloud_cover);
+ var ST=nowStorm(),NF=ST?null:nearFl(),DRY=!ST&&!NF&&ob&&ob.age!=null&&ob.age<=40,pr=Math.max(effP(h.precipitation_probability[i0],h.precipitation[i0]),effP(h.precipitation_probability[i0+1],h.precipitation[i0+1]));if(ST)pr=100;else{if(DRY)pr=Math.min(pr,10)}var wc0=ST?95:c.weather_code;if(!ST&&(wc0>=95||(DRY&&wc0>=51)))wc0=ccode(c.cloud_cover==null?50:c.cloud_cover);
  var src=ob?T('srcst',{n:ob.nombre,m:ob.age==null?'?':Math.round(ob.age)}):T('srcmo');
  // summary
  var rk=-1;for(var k=i0;k<Math.min(nh,i0+24);k++){if(effP(h.precipitation_probability[k],h.precipitation[k])>=50){rk=k;break}}var hvk=-1,hvm=0;for(var k4=i0;k4<Math.min(nh,i0+24);k4++){var m4=h.precipitation[k4]||0;if(rainLv(m4,h.weather_code[k4])>=3&&m4>hvm){hvm=m4;hvk=k4}}
@@ -678,7 +678,7 @@ function renderCard(){
  var HV=0,EV=[];for(var e0=0;e0<dl.time.length;e0++){if(dl.sunrise[e0])EV.push([dl.sunrise[e0],1]);if(dl.sunset[e0])EV.push([dl.sunset[e0],0])}
  var WN=[],WS=[],WG=[],WM=1;for(var k3=i0;k3<i0+24&&k3<nh;k3++){WS.push(h.wind_speed_10m[k3]||0);WG.push(h.wind_gusts_10m[k3]||0);WM=Math.max(WM,h.wind_gusts_10m[k3]||0)}WM=Math.max(WM,20);if(ob&&ob.w!=null&&WS.length){WS[0]=ob.w*3.6;WG[0]=Math.max(WG[0],WS[0]);if(al&&!al.r)WG[0]=Math.max(WG[0],al.k);WM=Math.max(WM,WG[0])}
  var CH=58,yv=function(v){return (CH-3-v/WM*(CH-10)).toFixed(1)};
- for(var k2=i0;k2<i0+(MODE==='v'?0:24)&&k2<nh;k2++){var j=k2-i0,pp=h.precipitation_probability[k2]||0,mm=h.precipitation[k2]||0,wcx=h.weather_code[k2];if(k2===i0&&ST){pp=100;mm=Math.max(mm,2);wcx=95}else if(k2===i0&&(wcx>=95||(DRY&&wcx>=51)))wcx=wc0;var lv=rainLv(mm,wcx),ep=effP(pp,mm);if(j<=1&&!ST)ep=Math.round(ep*.6);if(k2===i0&&DRY)ep=Math.min(ep,10);if(lv>=3)HV=1;
+ for(var k2=i0;k2<i0+(MODE==='v'?0:24)&&k2<nh;k2++){var j=k2-i0,pp=h.precipitation_probability[k2]||0,mm=h.precipitation[k2]||0,wcx=h.weather_code[k2];if(k2===i0&&ST){pp=100;mm=Math.max(mm,2);wcx=95}else if(k2===i0&&(wcx>=95||(DRY&&wcx>=51)))wcx=wc0;var lv=rainLv(mm,wcx),ep=effP(pp,mm);if(k2===i0&&DRY)ep=Math.min(ep,10);if(lv>=3)HV=1;
   var cell='<div class="hh"><div class="tt">'+(k2===i0?T('now'):h.time[k2].slice(11,13))+'</div>';
   if(MODE==='r'){cell+='<div class="col"><i style="height:'+Math.min(100,Math.round(mm/4*100))+'%"></i></div><div class="pr'+(ep>0?' on':'')+'">'+(ep>0?ICD.replace('width="21" height="21"','width="10" height="12"')+' ':'')+ep+'%</div>'}
   else if(MODE==='w'){var a0=WS[Math.max(0,j-1)],a1=WS[j],a2=WS[Math.min(WS.length-1,j+1)],g0=WG[Math.max(0,j-1)],g1=WG[j],g2=WG[Math.min(WG.length-1,j+1)];
