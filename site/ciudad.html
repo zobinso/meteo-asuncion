@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problemas en la calle · Clima Paraguay</title>
+<style>
+:root{--bg:#161616;--bg2:#262626;--ln:#393939;--tx:#f4f4f4;--mu:#a8a8a8;--ac:#78a9ff;--ok:#42be65;--wr:#f1c21b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}h1{font-size:22px;margin:0 0 6px;font-weight:600}p.s{margin:0;color:var(--mu);max-width:720px}
+.bar{max-width:1100px;margin:12px auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button,.bar select,.bar a{background:var(--bg2);color:var(--tx);border:1px solid var(--ln);padding:8px 12px;font:inherit;text-decoration:none;cursor:pointer}
+.bar button.on{border-color:var(--ac);color:var(--ac)}.bar .sp{flex:1}
+main{max-width:1100px;margin:0 auto;padding:0 16px 40px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mu);font-weight:500;font-size:12px}
+.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--bg2)}.st.open{color:var(--wr)}.st.fixed{color:var(--ok)}
+a.m{color:var(--ac)}.em{color:var(--mu);padding:30px 0}
+</style></head><body>
+<header><h1>Problemas en la calle</h1>
+<p class="s">Reportes de vecinos hechos desde <a class="m" href="/">climaparaguay.org</a>: árboles y postes caídos, calles cortadas, semáforos rotos, desagües tapados, baches y otros. Un problema se cierra cuando 2 personas distintas confirman que ya está arreglado. Datos públicos, sin información personal.</p></header>
+<div class="bar"><button id="fo" class="on">Abiertos</button><button id="fa">Todos</button><select id="fk"><option value="">Todos los tipos</option></select><span class="sp"></span><button id="csv">Descargar CSV</button></div>
+<main><table><thead><tr><th>Tipo</th><th>Descripción</th><th>Lugar</th><th>Reportes</th><th>Primer reporte</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table><div id="em" class="em" hidden>No hay reportes con este filtro.</div></main>
+<script>
+var N={tree:'Árbol caído',pole:'Poste o cables caídos',blocked:'Calle cortada',signal:'Semáforo roto',drain:'Desagüe tapado',sinkhole:'Bache o socavón',other:'Otro problema'},S={open:'Abierto',fixed:'Arreglado',old:'Sin novedades'};
+var D=[],only=true,sel=document.getElementById('fk');
+Object.keys(N).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=N[k];sel.appendChild(o)});
+function fmt(t){try{return new Intl.DateTimeFormat('es-PY',{timeZone:'America/Asuncion',dateStyle:'short',timeStyle:'short'}).format(new Date(t*1000))}catch(e){return new Date(t*1000).toISOString()}}
+function view(){var k=sel.value,L=D.filter(function(i){return(!only||i.st==='open')&&(!k||i.k===k)}),tb=document.getElementById('tb');tb.innerHTML='';
+ L.forEach(function(i){var tr=document.createElement('tr');function c(t){var d=document.createElement('td');d.textContent=t;tr.appendChild(d);return d}
+  c(N[i.k]||i.k);c(i.c||'');var d=c('');var a=document.createElement('a');a.className='m';a.target='_blank';a.rel='noopener';a.href='https://www.google.com/maps?q='+i.lat+','+i.lon;a.textContent=i.lat.toFixed(5)+', '+i.lon.toFixed(5);d.appendChild(a);
+  c(String(i.n));c(fmt(i.t0));var s=c('');var b=document.createElement('span');b.className='st '+i.st;b.textContent=S[i.st]||i.st;s.appendChild(b);tb.appendChild(tr)});
+ document.getElementById('em').hidden=L.length>0}
+function load(){fetch('/api/issues?all=1').then(function(r){return r.json()}).then(function(j){D=j.issues||[];view()}).catch(function(){document.getElementById('em').hidden=false;document.getElementById('em').textContent='No se pudo cargar. Intenta de nuevo.'})}
+document.getElementById('fo').onclick=function(){only=true;this.className='on';document.getElementById('fa').className='';view()};
+document.getElementById('fa').onclick=function(){only=false;this.className='on';document.getElementById('fo').className='';view()};
+sel.onchange=view;
+document.getElementById('csv').onclick=function(){var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'},r=[['tipo','descripcion','lat','lon','reportes','primer_reporte_utc','estado'].join(',')];
+ D.forEach(function(i){r.push([N[i.k]||i.k,i.c,i.lat,i.lon,i.n,new Date(i.t0*1000).toISOString(),S[i.st]||i.st].map(q).join(','))});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+r.join('\n')],{type:'text/csv'}));a.download='problemas-en-la-calle.csv';a.click()};
+load();setInterval(load,120000);
+</script></body></html>
