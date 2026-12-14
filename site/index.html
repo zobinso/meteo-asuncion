@@ -2,7 +2,17 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Clima Paraguay</title>
+<title>Clima Paraguay · Pronóstico del tiempo y alertas de tormenta</title>
+<meta name="description" content="Clima Paraguay: mapa del tiempo, pronóstico por ciudad hasta 16 días, nubes, lluvia y ráfagas, y alertas de tormenta para Paraguay y el norte de Argentina. Proyecto sin fines de lucro.">
+<link rel="canonical" href="https://climaparaguay.org/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1018">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clima Paraguay"><meta property="og:locale" content="es_PY"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Clima Paraguay · Pronóstico del tiempo y alertas de tormenta"><meta property="og:description" content="Mapa del tiempo en vivo, pronóstico por ciudad y alertas de tormenta para Paraguay.">
+<meta property="og:url" content="https://climaparaguay.org/"><meta property="og:image" content="https://climaparaguay.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Clima Paraguay"><meta name="twitter:description" content="Mapa del tiempo en vivo, pronóstico y alertas de tormenta para Paraguay."><meta name="twitter:image" content="https://climaparaguay.org/og.png">
+<link rel="icon" href='data:image/svg+xml,<svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="d"><path d="M12 1C12 1 3 12 3 19a9 9 0 0 0 18 0C21 12 12 1 12 1z"/></clipPath></defs><g clip-path="url(%23d)"><rect width="24" height="13" fill="%23d52b1e"/><rect y="13" width="24" height="8" fill="%23fff"/><rect y="21" width="24" height="9" fill="%230038a8"/></g><polygon points="12,13.8 12.76,15.95 15.04,16 13.24,17.4 13.88,19.6 12,18.3 10.12,19.6 10.76,17.4 8.96,16 11.24,15.95" fill="%23f5c400" stroke="%23a67c00" stroke-width=".25"/></svg>'>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://climaparaguay.org/#site","name":"Clima Paraguay","url":"https://climaparaguay.org/","inLanguage":["es","en"]},{"@type":"WebApplication","name":"Clima Paraguay","url":"https://climaparaguay.org/","applicationCategory":"WeatherApplication","operatingSystem":"Any","inLanguage":["es","en"],"isAccessibleForFree":true,"description":"Mapa del tiempo, pronóstico por ciudad y alertas de tormenta para Paraguay y el norte de Argentina.","areaServed":{"@type":"Country","name":"Paraguay"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PYG"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.10.0/dist/maplibre-gl.css">
@@ -94,9 +104,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .maplibregl-ctrl-attrib a{color:#8c9cb2!important}
 .maplibregl-ctrl-bottom-right{display:none}
 @media (max-width:520px){#card{max-height:calc(100dvh - 170px)}.big{font-size:40px}}
+.br{display:flex;align-items:center;gap:6px;padding:9px 14px 0;font:500 11.5px 'Bricolage Grotesque',sans-serif;color:var(--mu);letter-spacing:.2px}
+.br b{color:var(--tx);font-weight:700}.br svg{width:11px;height:14px;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr2{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.sr2 span:nth-child(2){flex:1}
+.sd{width:8px;height:8px;border-radius:50%;background:#59657a;flex:none}.sd.on{background:var(--ok)}
+.rm{position:relative;font-size:16px}.rm.hv{border-color:var(--red)}
+.rm b{position:absolute;right:-5px;top:-6px;min-width:15px;height:15px;border-radius:8px;background:var(--ac);color:#05111b;font-size:10px;display:grid;place-items:center;padding:0 3px}
 </style></head><body>
+<h1 class="vh">Clima Paraguay: pronóstico del tiempo y alertas de tormenta</h1>
 <div id="map"></div>
-<div id="card" class="glass">
+<div id="card" class="glass"><div class="br"><svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="d"><path d="M12 1C12 1 3 12 3 19a9 9 0 0 0 18 0C21 12 12 1 12 1z"/></clipPath></defs><g clip-path="url(#d)"><rect width="24" height="13" fill="#d52b1e"/><rect y="13" width="24" height="8" fill="#fff"/><rect y="21" width="24" height="9" fill="#0038a8"/></g><polygon points="12,13.8 12.76,15.95 15.04,16 13.24,17.4 13.88,19.6 12,18.3 10.12,19.6 10.76,17.4 8.96,16 11.24,15.95" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/></svg><span><b>Clima</b> Paraguay</span></div>
  <div class="ch">
   <button class="pl" id="plb"><span id="plt">Asunción</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
   <button class="ib" id="locb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
@@ -133,7 +152,7 @@ es:{l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',noal:
  i1:'Clima Paraguay es un proyecto sin fines de lucro: mapa del tiempo y alertas de tormenta para Paraguay y el norte de Argentina.',
  i2:'Las alertas rojas solo se muestran para datos observados (estaciones de la DMH). El pronóstico del modelo no genera alertas rojas.',
  i3:'Capas de nubes, lluvia y ráfagas: modelo ECMWF IFS vía Open-Meteo (CC BY 4.0). Mapa: OpenFreeMap y OpenStreetMap. Observaciones: Dirección de Meteorología e Hidrología (DMH).',
- i4:'Los pronósticos propios todavía no se publican: primero se verifican en silencio durante meses.',st:'Estado de las fuentes de datos',upd:'Modelo actualizado'},
+ i4:'Los pronósticos propios todavía no se publican: primero se verifican en silencio durante meses.',st:'Estado de las fuentes de datos',upd:'Modelo actualizado',srct:'Fuentes de datos',s_dmh:'DMH · estaciones de Paraguay',s_aviation:'Aviación (METAR)',s_smn:'SMN Argentina · estaciones',s_goes_glm:'GOES · rayos (GLM)',s_goes_abi:'GOES · satélite (ABI)',s_model:'Modelo ECMWF (Open-Meteo)',s_reports:'Reportes de usuarios',act:'activa',ina:'sin datos recientes',ago:'hace {m} min',stn:'{a} de {b} estaciones',rep3:'{n} en las últimas 3 h'},
 en:{l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',noal:'No alerts',wal:'Strong wind',alerts:'Alerts',info:'About',myloc:'My location',near:'Near',h24:'Next 24 hours',d7:'7 days',d16:'16 days',more:'Extended forecast',less:'Hide',hum:'Humidity',wind:'Wind',gust:'Gusts',feels:'Feels like',prob:'Rain chance',srcst:'Station {n} · {m} min ago',srcmo:'Model (no station nearby)',month:'Beyond 16 days there is no reliable forecast, only climatology.',load:'Loading…',err:'Could not load the forecast.',nogrid:'Model layers are not available yet.',
  c_clear:'Clear',c_part:'Partly cloudy',c_cloud:'Cloudy',c_fog:'Fog',c_dri:'Drizzle',c_rain:'Rain',c_show:'Showers',c_snow:'Snow',c_storm:'Thunderstorm',
  sent:'Thanks, report sent',geo:'Turn on location to send a report',wait:'Wait a minute before another report',serr:'Could not send',
@@ -143,7 +162,7 @@ en:{l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',noal
  i1:'Clima Paraguay is a non-profit project: a weather map and storm alerts for Paraguay and northern Argentina.',
  i2:'Red alerts are shown only for observed data (DMH stations). The model forecast never raises a red alert.',
  i3:'Cloud, rain and gust layers: ECMWF IFS model via Open-Meteo (CC BY 4.0). Map: OpenFreeMap and OpenStreetMap. Observations: Dirección de Meteorología e Hidrología (DMH).',
- i4:'Our own forecasts are not published yet: they are verified silently for months first.',st:'Data source status',upd:'Model updated'}};
+ i4:'Our own forecasts are not published yet: they are verified silently for months first.',st:'Data source status',upd:'Model updated',srct:'Data sources',s_dmh:'DMH · Paraguay stations',s_aviation:'Aviation (METAR)',s_smn:'SMN Argentina · stations',s_goes_glm:'GOES · lightning (GLM)',s_goes_abi:'GOES · satellite (ABI)',s_model:'ECMWF model (Open-Meteo)',s_reports:'User reports',act:'active',ina:'no recent data',ago:'{m} min ago',stn:'{a} of {b} stations',rep3:'{n} in the last 3 h'}};
 var lang=(function(){try{var s=localStorage.getItem('cp_lang');if(s==='es'||s==='en')return s}catch(e){}return /^es/i.test(navigator.language||'')?'es':'en'})();
 function T(k,r){var s=(D[lang][k]!==undefined?D[lang][k]:k);if(r){for(var x in r)s=s.replace('{'+x+'}',r[x])}return s}
 var CITIES=[['Asunción',-25.2637,-57.5759],['Ciudad del Este',-25.5097,-54.6111],['Encarnación',-27.3306,-55.8667],['Pedro Juan Caballero',-22.5472,-55.7333],['Concepción',-23.4064,-57.4344],['Villarrica',-25.75,-56.4333],['Coronel Oviedo',-25.45,-56.44],['Caacupé',-25.3856,-57.1428],['San Lorenzo',-25.34,-57.5083],['Luque',-25.2667,-57.4833],['Pilar',-26.8667,-58.3],['Salto del Guairá',-24.05,-54.3],['Caazapá',-26.2,-56.3667],['San Juan Bautista',-26.6667,-57.15],['Paraguarí',-25.6167,-57.15],['San Pedro',-24.0833,-57.0833],['Villa Hayes',-25.0975,-57.5236],['Filadelfia',-22.35,-60.0333],['Mariscal Estigarribia',-22.0167,-60.6167],['Fuerte Olimpo',-21.0417,-57.8667],['Bahía Negra',-20.2333,-58.1667],['Formosa',-26.1775,-58.1781],['Resistencia',-27.4606,-58.9839],['Corrientes',-27.4692,-58.8306],['Posadas',-27.3671,-55.8961],['Puerto Iguazú',-25.5991,-54.5736]];
@@ -180,7 +199,7 @@ function buildLuts(){
  luts.rain=ramp([[0,60,120,255,0],[.1,70,130,255,110],[.5,40,170,255,170],[1.5,0,210,200,200],[4,60,220,90,215],[8,255,225,0,225],[15,255,130,0,235],[30,255,30,60,245],[60,230,0,200,250]],256,10);
  luts.gust=ramp([[0,255,220,0,0],[35,255,220,0,0],[45,255,200,0,140],[60,255,130,0,190],[80,255,40,40,225],[100,240,0,200,240],[140,255,255,255,250]],256,1);
  var c=new Uint8ClampedArray(256*4);
- for(var i=0;i<256;i++){var v=i/2.5;var t=Math.max(0,Math.min(1,(v-28)/48));var sm=t*t*(3-2*t);var d=(v-54)/6;var rim=Math.exp(-d*d);var a=sm*.78+rim*.2;var k=Math.min(1,.55+v/160+rim*.35);c[i*4]=170+85*k*.9;c[i*4+1]=188+67*k*.9;c[i*4+2]=215+40*k*.9;c[i*4+3]=Math.min(255,a*255)}
+ for(var i=0;i<256;i++){var v=i/2.5;var t=Math.max(0,Math.min(1,(v-25)/50));var smv=t*t*(3-2*t);var line=0;[34,58,82].forEach(function(L,j){var d=(v-L)/1.6;line=Math.max(line,Math.exp(-d*d)*(.6+.13*j))});var a2=Math.max(smv*.12,line);c[i*4]=228;c[i*4+1]=238;c[i*4+2]=255;c[i*4+3]=Math.min(255,a2*255)}
  luts.cloud=c;
 }
 function yOf(l){return Math.log(Math.tan(Math.PI/4+l*Math.PI/360))}
@@ -316,9 +335,21 @@ function openSheet(k){
  if(k==='alerts'){$('sht').textContent=T('alerts');var al=S.filter(function(s){return s.w!=null&&s.w*3.6>=50&&(s.age==null||s.age<=90)}).sort(function(a,b){return b.w-a.w});
   var o='<p>'+(al.length?T('alc'):T('noalc'))+'</p>';al.forEach(function(s){o+='<div class="al"><b>'+Math.round(s.w*3.6)+' km/h</b> · '+esc(s.nombre)+'</div>'});
   o+='<div class="al"><p style="margin:0">'+T('off')+' <a href="https://www.meteorologia.gov.py/" target="_blank" rel="noopener">meteorologia.gov.py</a></p></div>';b.innerHTML=o}
- else if(k==='info'){$('sht').textContent=T('info');var o='<p>'+T('i1')+'</p><p>'+T('i2')+'</p><p>'+T('i3')+'</p><p>'+T('i4')+'</p><p><a href="/estado.html">'+T('st')+'</a></p>';if(G)o+='<p class="sub">'+T('upd')+': '+esc(G.updated)+'</p>';b.innerHTML=o}
+ else if(k==='info'){$('sht').textContent=T('info');var o='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:30px;display:block"><svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="d"><path d="M12 1C12 1 3 12 3 19a9 9 0 0 0 18 0C21 12 12 1 12 1z"/></clipPath></defs><g clip-path="url(#d)"><rect width="24" height="13" fill="#d52b1e"/><rect y="13" width="24" height="8" fill="#fff"/><rect y="21" width="24" height="9" fill="#0038a8"/></g><polygon points="12,13.8 12.76,15.95 15.04,16 13.24,17.4 13.88,19.6 12,18.3 10.12,19.6 10.76,17.4 8.96,16 11.24,15.95" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/></svg></span><div style="font:700 20px Bricolage Grotesque">Clima <span style="font-weight:500;color:var(--mu)">Paraguay</span></div></div><p>'+T('i1')+'</p><p>'+T('i2')+'</p><p>'+T('i4')+'</p><div class="sec">'+T('srct')+'</div><div id="srcs" class="sub">…</div><p style="margin-top:12px">'+T('i3')+'</p><p><a href="/estado.html">'+T('st')+'</a></p>';b.innerHTML=o;fillSources()}
  else{$('sht').textContent=T('reptitle');var o='<p>'+T('repp')+'</p><div class="rk">';KINDS.forEach(function(x){o+='<button data-k="'+x[0]+'"><span>'+x[1]+'</span>'+T('rk_'+x[0])+'</button>'});b.innerHTML=o+'</div>'}
  $('sheet').className='glass open';
+}
+function ageMin(u){var t=Date.parse(u);return isNaN(t)?null:(Date.now()-t)/60000}
+function fillSources(){
+ var rows=[];
+ function row(n,act,det){rows.push('<div class="sr2"><i class="sd'+(act?' on':'')+'"></i><span>'+n+'</span><span class="sub">'+det+'</span></div>')}
+ fetch('/status.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){return j.sources||{}}).catch(function(){return {}}).then(function(src){
+  ['dmh','aviation','smn','goes_glm','goes_abi'].forEach(function(k){var x=src[k],m=x?ageMin(x.last_ok_utc):null,act=!!(x&&x.ok&&m!=null&&m<=45),det=act?T('ago',{m:Math.round(m)}):T('ina');
+   if(k==='dmh'&&x&&x.note){var mm=String(x.note).match(/(\d+)\D+(\d+)/);if(mm)det=T('stn',{a:mm[1],b:mm[2]})+' · '+det}
+   row(T('s_'+k),act,det)});
+  var gm=G?ageMin(G.updated):null;row(T('s_model'),gm!=null&&gm<=420,gm==null?T('ina'):T('ago',{m:Math.round(gm)}));
+  row(T('s_reports'),true,T('rep3',{n:RP.length}));
+  var e=$('srcs');if(e)e.innerHTML=rows.join('')});
 }
 function closeSheet(){sheetK=null;$('sheet').className='glass'}
 function sendReport(kind){
@@ -327,11 +358,15 @@ function sendReport(kind){
   fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:p.coords.latitude,lon:p.coords.longitude,k:kind})}).then(function(r){if(r.status===429){toast(T('wait'));return}if(!r.ok)throw 0;toast(T('sent'));closeSheet();loadReports()}).catch(function(){toast(T('serr'))});
  },function(){toast(T('geo'))},{timeout:10000,maximumAge:30000});
 }
-function loadReports(){
- fetch('/api/reports').then(function(r){return r.json()}).then(function(j){
-  rmk.forEach(function(m){m.remove()});rmk=[];var em={};KINDS.forEach(function(x){em[x[0]]=x[1]});
-  (j.reports||[]).slice(-200).forEach(function(r){var e=document.createElement('div');e.className='rm';e.innerHTML=em[r.k]||'';e.title=T('rk_'+r.k)+' · '+Math.round((Date.now()/1000-r.t)/60)+' min';rmk.push(new maplibregl.Marker({element:e}).setLngLat([r.lon,r.lat]).addTo(map))});
- }).catch(function(){})
+var RP=[];
+function loadReports(){fetch('/api/reports').then(function(r){return r.json()}).then(function(j){RP=j.reports||[];renderReports()}).catch(function(){})}
+function renderReports(){
+ rmk.forEach(function(m){m.remove()});rmk=[];
+ var z=map.getZoom(),cell=Math.max(.04,.35/Math.pow(2,Math.max(0,z-5)));
+ var em={rain_light:'&#9748;',rain_heavy:'&#9748;',hail:'&#129482;',storm:'&#9928;',wind:'&#128168;',flood:'&#127754;',dry:'&#9728;'};
+ var now=Date.now()/1000,cells={};
+ RP.forEach(function(r){var key=Math.floor(r.lat/cell)+':'+Math.floor(r.lon/cell);var c=cells[key];if(!c){c=cells[key]={n:0,top:r}}c.n++;if(r.t>c.top.t)c.top=r});
+ Object.keys(cells).forEach(function(k){var c=cells[k],r=c.top,e=document.createElement('div');e.className='rm'+(r.k==='rain_heavy'?' hv':'');e.style.opacity=Math.max(.45,1-((now-r.t)/60)/240);e.innerHTML=(em[r.k]||'')+(c.n>1?'<b>'+c.n+'</b>':'');e.title=T('rk_'+r.k)+' · '+Math.round((now-r.t)/60)+' min';rmk.push(new maplibregl.Marker({element:e}).setLngLat([r.lon,r.lat]).addTo(map))});
 }
 
 /* ---------- i18n apply ---------- */
@@ -353,12 +388,22 @@ map.on('load',function(){
   var coords=setupCanvas();
   map.addSource('wx',{type:'canvas',canvas:cv,coordinates:coords,animate:false});
   map.addLayer({id:'wx',type:'raster',source:'wx',paint:{'raster-opacity':1,'raster-fade-duration':0,'raster-resampling':'linear'}},firstSym||undefined);
-  addVec(firstSym);
+  addPy(firstSym);addVec(firstSym);
   if(G){$('sl').max=G.times.length-1;setT(0);setLayer('cloud')}else{toast(T('nogrid'))}
-  loadStations();loadReports();setInterval(loadStations,300000);setInterval(loadReports,60000);
+  map.on('zoomend',renderReports);loadStations();loadReports();setInterval(loadStations,300000);setInterval(loadReports,60000);
  });
  selectPoint(sel.lat,sel.lon,'city','Asunción',false);
 });
+function addPy(before){
+ fetch('/py.geojson').then(function(r){return r.json()}).then(function(f){
+  var ring=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0];
+  map.addSource('pyd',{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]],ring]}}});
+  map.addSource('pyb',{type:'geojson',data:f});
+  map.addLayer({id:'py-dim',type:'fill',source:'pyd',paint:{'fill-color':'#04070c','fill-opacity':.55}},before);
+  map.addLayer({id:'py-glow',type:'line',source:'pyb',paint:{'line-color':'#5cc8ff','line-width':6,'line-blur':5,'line-opacity':.35}},before);
+  map.addLayer({id:'py-line',type:'line',source:'pyb',paint:{'line-color':'#e8f4ff','line-width':1.3,'line-opacity':.85}},before);
+ }).catch(function(){})
+}
 function addVec(before){
  map.addSource('st',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('me',{type:'geojson',data:{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[sel.lon,sel.lat]},properties:{}}]}});
