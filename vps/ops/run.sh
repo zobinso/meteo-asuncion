@@ -1,59 +1,13 @@
 #!/bin/bash
-# ops: таблица бурь (METAR), журнал прогнозов (таймеры), прогресс загрузки истории
-cd /opt/meteo/repo
-mkdir -p /var/meteo/data/forecast_log /var/meteo/data/models /var/meteo/data/events /var/meteo/data/metar_history
-chown -R meteo: /var/meteo/data/forecast_log /var/meteo/data/models /var/meteo/data/events /var/meteo/data/metar_history
-echo "== таблица бурь (METAR)"
-systemctl is-active --quiet meteo-ev || systemd-run --unit=meteo-ev --uid=meteo --working-directory=/opt/meteo/repo /usr/bin/python3 vps/bin/metar_events.py
-echo "== журнал прогнозов: таймеры"
-touch /var/meteo/data/forecast_log/log.jsonl; chown meteo: /var/meteo/data/forecast_log/log.jsonl
-chattr +a /var/meteo/data/forecast_log/log.jsonl 2>&1 && echo "лог только для дозаписи (chattr +a)"
-cat > /etc/systemd/system/meteo-fclog.service <<'EOF'
-[Unit]
-Description=meteo forecast log issue
-[Service]
-Type=oneshot
-User=meteo
-WorkingDirectory=/opt/meteo/repo
-ExecStart=/usr/bin/python3 vps/bin/forecast_log.py issue
-EOF
-cat > /etc/systemd/system/meteo-fclog.timer <<'EOF'
-[Unit]
-Description=meteo forecast log hourly
-[Timer]
-OnCalendar=*-*-* *:05:00 UTC
-Persistent=true
-[Install]
-WantedBy=timers.target
-EOF
-cat > /etc/systemd/system/meteo-anchor.service <<'EOF'
-[Unit]
-Description=meteo forecast log anchor
-[Service]
-Type=oneshot
-User=meteo
-WorkingDirectory=/opt/meteo/repo
-EnvironmentFile=-/etc/meteo/env
-ExecStart=/usr/bin/python3 vps/bin/forecast_log.py anchor
-EOF
-cat > /etc/systemd/system/meteo-anchor.timer <<'EOF'
-[Unit]
-Description=meteo forecast log daily anchor
-[Timer]
-OnCalendar=*-*-* 12:10:00 UTC
-Persistent=true
-[Install]
-WantedBy=timers.target
-EOF
-systemctl daemon-reload
-systemctl enable --now meteo-fclog.timer meteo-anchor.timer 2>&1 | tail -2
-systemctl list-timers 'meteo-fclog*' 'meteo-anchor*' --no-pager | head -4
-echo "== загрузка событий"
-sleep 15
-journalctl -u meteo-ev -n 8 --no-pager 2>&1 | cut -c1-200
-ls /var/meteo/data/metar_history 2>/dev/null | wc -l
-echo "== история SMN / reanalysis"
-systemctl list-units 'meteo-bf-*' --no-pager | head -4
-du -sh /var/meteo/data/smn /var/meteo/data/reanalysis 2>&1
-echo "файлов smn: $(ls /var/meteo/data/smn | wc -l)"
-journalctl -u meteo-bf-smn -n 2 --no-pager 2>&1 | cut -c1-160
+# ops: диагностика загрузки истории SMN (останавливаю пустой перебор) + проверка METAR
+systemctl stop meteo-bf-smn 2>&1 | tail -1
+echo "== SMN: есть ли файлы за разные даты"
+for d in 20261213 20261101 20260601 20251201 20250601 20240601 20230601 20220601 20210601 20200601 20190601 20180601; do
+  curl -s -m 40 -o /tmp/smn_$d.txt -w "$d http %{http_code} %{size_download} байт | " "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario$d.txt"
+  head -c 70 /tmp/smn_$d.txt | tr '\n\r' '  '; echo
+done
+echo "== METAR: код ответа Mesonet на SGAS 1998"
+curl -s -m 60 -o /dev/null -w "http %{http_code} %{size_download}\n" "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=SGAS&data=sknt&data=metar&data=wxcodes&year1=1998&month1=1&day1=1&year2=1999&month2=1&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=no&missing=M&trace=T&direct=no&report_type=3&report_type=4"
+echo "== METAR: прогресс"
+ls /var/meteo/data/metar_history | wc -l
+journalctl -u meteo-ev -n 6 --no-pager 2>&1 | cut -c1-160
