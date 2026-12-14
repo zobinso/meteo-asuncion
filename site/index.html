@@ -659,7 +659,7 @@ function renderCard(){
   o+=cell+'</div>';
   EV.forEach(function(ev){if(ev[0].slice(0,13)===h.time[k2].slice(0,13)){var lb=T(ev[1]?'sunrise':'sunset');o+='<div class="hh sv"><div class="tt">'+ev[0].slice(11,16)+'</div>'+(MODE==='r'?'<div class="col nb">'+sunEvt(ev[1])+'</div><div class="pr">'+lb+'</div>':MODE==='w'?'<div class="wk">'+sunEvt(ev[1])+'</div><div class="wl">'+lb+'</div>':sunEvt(ev[1])+'<div class="pp">&nbsp;</div><div class="tb sm">'+lb+'</div>')+'</div>'}});
  }
- o+='</div><div class="xo">'+riverHtml()+'<div class="sec">'+T(MODE==='v'?'rv_dt':'t_days')+'</div>';
+ o+='</div><div class="xo">'+(MODE==='v'?riverHtml():'')+'<div class="sec">'+T(MODE==='v'?'rv_dt':'t_days')+'</div>';
  var mn=1e9,mx=-1e9;for(var d0=dT;d0<dl.time.length;d0++){mn=Math.min(mn,dl.temperature_2m_min[d0]);mx=Math.max(mx,dl.temperature_2m_max[d0])}
  var l=lang==='es'?'es-PY':'en-GB';
  var DI={};for(var k9=0;k9<nh;k9++){var ds9=h.time[k9].slice(0,10);if(DI[ds9]==null)DI[ds9]=k9}
