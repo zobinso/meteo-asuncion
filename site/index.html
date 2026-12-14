@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://climaparaguay.org/#site","name":"Clima Paraguay","url":"https://climaparaguay.org/","inLanguage":["es","en"]},{"@type":"WebApplication","name":"Clima Paraguay","url":"https://climaparaguay.org/","applicationCategory":"WeatherApplication","operatingSystem":"Any","inLanguage":["es","en"],"isAccessibleForFree":true,"description":"Mapa del tiempo, pronóstico por ciudad y alertas de tormenta para Paraguay y el norte de Argentina.","areaServed":{"@type":"Country","name":"Paraguay"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PYG"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.10.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <style>
 :root{--bg:#0b1018;--glass:rgba(13,19,29,.80);--line:rgba(255,255,255,.09);--tx:#e8eef7;--mu:#8c9cb2;--ac:#5cc8ff;--red:#ff5a5f;--ok:#46d39a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </div>
 <div id="sheet" class="glass"><div class="sh"><span id="sht"></span><button class="ib" id="shx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sb" id="shb"></div></div>
 <div id="toast"></div>
-<script src="https://unpkg.com/maplibre-gl@6.10.0/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
