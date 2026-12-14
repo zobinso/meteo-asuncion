@@ -598,6 +598,7 @@ function renderCard(){
  o+='<div class="sm">'+esc(sm)+'</div>';
  var al=computeAlert(),dm=dmhHere();
  o+='<div class="bn'+(al||dm?' on':'')+(al&&al.r&&!dm?' rec':'')+'">'+(dm?'&#9888; '+T('dmh')+': '+esc(dm.fenomeno)+(dm.hasta_utc?' &middot; '+T('al_until',{t:fmtL(dm.hasta_utc)}):''):(al?'&#9888; '+T(al.r?'albr':'alb',{k:Math.round(al.k),n:esc(al.n)}):T('noalb')))+'</div>';
+ if(dm&&al&&!al.r)o+='<div class="bn on">&#9888; '+T('alb',{k:Math.round(al.k),n:esc(al.n)})+'</div>';
  var adv=advTx(al,dm);if(adv)o+='<div class="adv">'+adv+'</div>';
  var ICD='<svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 2.5c3.8 5 6.5 8.2 6.5 11.7a6.5 6.5 0 0 1-13 0c0-3.5 2.7-6.7 6.5-11.7z" fill="currentColor"/></svg>',ICC='<svg viewBox="0 0 48 48" width="25" height="25"><path d="'+CL+'" fill="currentColor"/></svg>',ICW='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h16a3 3 0 1 1-3 3M3 19h8"/></svg>';
  var seg={t:ICC,r:ICD,w:ICW};
@@ -888,7 +889,7 @@ function addVec(before){
  map.addLayer({id:'me-dot',type:'circle',source:'me',paint:{'circle-radius':4,'circle-color':'#5cc8ff'}});
  map.on('click',function(e){
   var f=map.queryRenderedFeatures(e.point,{layers:['al-dot','st-dot']})[0];
-  if(f&&f.layer.id==='al-dot'){var q=f.geometry.coordinates,nm0='';S.forEach(function(s){if(Math.abs(s.lon-q[0])<.0005&&Math.abs(s.lat-q[1])<.0005)nm0=s.nombre});selectPoint(q[1],q[0],'station',nm0,false)}
+  if(f&&f.layer.id==='al-dot'){var q=f.geometry.coordinates,nm0='';var bd0=3;S.forEach(function(s){var d0=hav(q[1],q[0],s.lat,s.lon);if(d0<bd0){bd0=d0;nm0=s.nombre}});selectPoint(q[1],q[0],'station',nm0,false)}
   else if(f){selectPoint(f.properties.lat,f.properties.lon,'station',f.properties.n,false)}else{selectPoint(e.lngLat.lat,e.lngLat.lng,'point','',false)}
  });
  map.on('mouseenter','st-dot',function(){map.getCanvas().style.cursor='pointer'});
