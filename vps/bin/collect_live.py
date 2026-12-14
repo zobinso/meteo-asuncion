@@ -3,7 +3,7 @@
   collect_live.py dmh|aviation|smn|watchdog
 Данные: /var/meteo/data/..., статус: /var/www/meteo/status.json"""
 import datetime as dt, json, os, pathlib, sys, time, urllib.request, urllib.parse
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 DATA = pathlib.Path("/var/meteo/data"); WWW = pathlib.Path("/var/www/meteo")
 now = dt.datetime.now(dt.timezone.utc)
 
