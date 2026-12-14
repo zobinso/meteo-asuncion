@@ -3,7 +3,7 @@
   backfill.py smn [ГГГГММДД_с] [ГГГГММДД_по]   почасовые наблюдения SMN Аргентины (с 2018)
   backfill.py openmeteo [год_с] [год_по]       реанализ по точкам из points.json (давление, порывы, осадки)
 Данные: $METEO_DATA (по умолчанию /var/meteo/data)."""
-import os, sys, json, time, datetime as dt, urllib.request, urllib.parse, pathlib
+import os, sys, json, time, datetime as dt, urllib.request, urllib.parse, urllib.error, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
 DATA = pathlib.Path(os.environ.get("METEO_DATA", "/var/meteo/data"))
@@ -13,6 +13,10 @@ def get(url, tries=4, timeout=60):
     for i in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+            time.sleep(2 * (i + 1))
         except Exception:
             time.sleep(2 * (i + 1))
     return None
@@ -23,18 +27,19 @@ def smn(a=None, b=None):
     out = DATA / "smn"; out.mkdir(parents=True, exist_ok=True)
     days = [d0 + dt.timedelta(days=i) for i in range((d1 - d0).days + 1)]
     todo = [d for d in days if not (out / f"datohorario{d:%Y%m%d}.txt").exists()]
+    todo.reverse()  # сначала свежие
     print(f"smn: дней {len(days)}, осталось {len(todo)}", flush=True)
     def one(d):
         s = f"{d:%Y%m%d}"
         r = get(f"https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario{s}.txt")
-        if r and b"FECHA" in r[:400]:
+        if r and len(r) > 5000 and b"no existe" not in r[:300].lower():
             (out / f"datohorario{s}.txt").write_bytes(r); return 1
         return 0
     ok = 0
     with ThreadPoolExecutor(4) as ex:
         for i, r in enumerate(ex.map(one, todo), 1):
             ok += r
-            if i % 100 == 0: print(f"  {i}/{len(todo)} получено {ok}", flush=True)
+            if i % 100 == 0 or i == 1: print(f"  {i}/{len(todo)} получено {ok}", flush=True)
     print(f"smn: получено {ok} из {len(todo)}")
 
 def openmeteo(y0=None, y1=None):
