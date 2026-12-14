@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima Paraguay: el tiempo y alertas de tormenta</title>
+<meta name="description" content="El tiempo en Asunción y todo Paraguay: temperatura, lluvia, viento y alertas de tormenta con datos de estaciones meteorológicas en vivo.">
+<meta name="theme-color" content="#0f62fe">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#161616;--mu:#5d6670;--ac:#0f62fe;--ok:#198038;--wa:#b28600;--bd:#dde1e6}
+@media(prefers-color-scheme:dark){:root{--bg:#121619;--card:#1c2126;--tx:#f2f4f8;--mu:#a2a9b0;--ac:#78a9ff;--ok:#42be65;--wa:#f1c21b;--bd:#343a3f}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 2px}.tag{color:var(--mu);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.card h2{font-size:1rem;margin:0 0 8px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:3.2rem;font-weight:300;line-height:1}.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.kv{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px}.kv div{min-width:110px}.kv b{display:block;font-size:1.1rem}.kv span{color:var(--mu);font-size:.85rem}
+select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}button{cursor:pointer;color:var(--ac)}
+.al{border-left:6px solid var(--ok)}.al.warn{border-left-color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.mu{color:var(--mu)}.sm{font-size:.85rem}
+footer{color:var(--mu);font-size:.85rem}a{color:var(--ac)}
+</style>
+</head>
+<body>
+<header>
+<h1>Clima Paraguay</h1>
+<p class="tag">El clima de Paraguay, hora a hora, y avisos cuando se viene una tormenta.</p>
+</header>
+<main>
+<section class="card al" id="alertas">
+<h2>Alertas</h2>
+<div id="alertbody">Cargando…</div>
+</section>
+
+<section class="card">
+<h2>El tiempo ahora</h2>
+<div class="row"><select id="sel" aria-label="Estación"></select><button id="geo" type="button">Usar mi ubicación</button></div>
+<div id="now" style="margin-top:14px">Cargando…</div>
+</section>
+
+<section class="card">
+<h2>Todas las estaciones activas</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Estación</th><th class="n">Temp.</th><th class="n">Humedad</th><th class="n">Viento</th><th class="n">Hora</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="sm mu" id="upd"></p>
+</section>
+
+<section class="card">
+<h2>Cómo funciona</h2>
+<p>Recogemos cada pocos minutos las observaciones reales de las estaciones meteorológicas de Paraguay, además de datos de estaciones, satélites y radares de la región. Con ellos estamos verificando, en silencio y con reglas fijadas de antemano, un sistema de alertas de tormenta. Mientras no esté probado, no emitimos pronósticos propios: aquí ves lo que miden las estaciones ahora y avisos de viento fuerte ya registrado.</p>
+</section>
+</main>
+<footer>
+<p><b>Clima Paraguay es un servicio independiente y sin fines de lucro. No es un servicio oficial.</b> Para avisos y pronósticos oficiales consulte a la Dirección de Meteorología e Hidrología (DMH): <a href="https://www.meteorologia.gov.py/" rel="noopener">meteorologia.gov.py</a>. En caso de tormenta, siga siempre las indicaciones de Defensa Civil y de las autoridades.</p>
+<p>Datos: estaciones de la DMH. Los valores pueden tener retrasos o errores de medición.</p>
+</footer>
+<script>
+(function(){
+var D=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+var st=[],cur=null;
+function n(x){if(x===null||x===undefined||x==='')return null;var v=Number(x);return isNaN(v)?null:v}
+function dir(d){d=n(d);return d===null?'':D[Math.round(d/22.5)%16]}
+function kmh(w){w=n(w);return w===null?null:Math.round(w*3.6)}
+function fmt(v,u,dg){return v===null?'—':(dg!==undefined?v.toFixed(dg):v)+u}
+function tm(s){if(!s)return '—';var d=new Date(s.replace('+0000','Z'));return isNaN(d)?'—':d.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
+function name(s){return (s.nombre||s.id)+(s.ciudad&&s.ciudad!==s.nombre?' ('+s.ciudad+')':'')}
+function dist(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371}
+function near(lat,lon){var b=null,bd=1e9;st.forEach(function(s){var la=n(s.lat),lo=n(s.lon);if(la===null||lo===null)return;var k=dist(lat,lon,la,lo);if(k<bd){bd=k;b=s}});return b}
+function show(s){cur=s;if(!s){document.getElementById('now').textContent='Sin datos.';return}
+var w=kmh(s.w);
+document.getElementById('now').innerHTML='<div class="row"><div class="big">'+fmt(n(s.t),'°',1)+'</div><div><b>'+name(s)+'</b><br><span class="mu sm">Medido a las '+tm(s.utc)+' (hora de Paraguay)</span></div></div>'+
+'<div class="kv"><div><b>'+fmt(n(s.h),'%',0)+'</b><span>Humedad</span></div><div><b>'+(w===null?'—':w+' km/h '+dir(s.wd))+'</b><span>Viento</span></div><div><b>'+fmt(n(s.p),' hPa',0)+'</b><span>Presión (nivel del mar)</span></div></div>';
+document.getElementById('sel').value=s.id}
+function render(j){st=(j.stations||[]).filter(function(s){return n(s.t)!==null});
+st.sort(function(a,b){return name(a).localeCompare(name(b),'es')});
+var sel=document.getElementById('sel');sel.innerHTML=st.map(function(s){return '<option value="'+s.id+'">'+name(s)+'</option>'}).join('');
+sel.onchange=function(){show(st.filter(function(s){return s.id===sel.value})[0])};
+document.getElementById('geo').onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){show(near(p.coords.latitude,p.coords.longitude))})};
+show(near(-25.2637,-57.5759)||st[0]);
+document.getElementById('tb').innerHTML=st.map(function(s){var w=kmh(s.w);return '<tr><td>'+name(s)+'</td><td class="n">'+fmt(n(s.t),'°',1)+'</td><td class="n">'+fmt(n(s.h),'%',0)+'</td><td class="n">'+(w===null?'—':w+' km/h '+dir(s.wd))+'</td><td class="n">'+tm(s.utc)+'</td></tr>'}).join('');
+var age=Math.round((Date.now()-new Date(j.updated_utc).getTime())/60000);
+document.getElementById('upd').textContent='Estaciones activas: '+st.length+'. Datos actualizados hace '+age+' min.';
+var strong=st.filter(function(s){var w=kmh(s.w);return w!==null&&w>=50});
+var box=document.getElementById('alertas'),ab=document.getElementById('alertbody');
+if(age>40){box.className='card al warn';ab.innerHTML='<b>Los datos no se están actualizando.</b> No use esta página para decidir; consulte la <a href="https://www.meteorologia.gov.py/">DMH</a>.';return}
+if(strong.length){box.className='card al warn';ab.innerHTML='<b>Viento fuerte registrado ahora:</b><br>'+strong.map(function(s){return name(s)+': '+kmh(s.w)+' km/h '+dir(s.wd)}).join('<br>')+'<p class="sm mu">Es una medición real de la estación, no un pronóstico.</p>'}
+else{box.className='card al';ab.innerHTML='<b>Sin vientos fuertes registrados</b> en las estaciones activas. <span class="mu">Los avisos oficiales de tormenta los emite la <a href="https://www.meteorologia.gov.py/">DMH</a>; nuestro sistema de alertas todavía está en verificación.</span>'}}
+fetch('/now.json?t='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){document.getElementById('now').textContent='No se pudieron cargar los datos.';document.getElementById('alertbody').textContent='Sin datos por ahora.'});
+})();
+</script>
+</body>
+</html>
