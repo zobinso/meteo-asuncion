@@ -1,5 +1,5 @@
 #!/bin/bash
-# v7 (includes v6): Telegram feed units (token stays in /etc/meteo/env), grid check
+# v8 (includes v6, v7): Telegram feed units (token stays in /etc/meteo/env), grid check
 cat > /etc/systemd/system/meteo-tg.service <<'EOF'
 [Unit]
 Description=Clima Paraguay Telegram feed
@@ -52,3 +52,10 @@ systemctl enable --now meteo-alerts.timer 2>&1 | tail -1
 systemctl start meteo-alerts.service 2>&1 | tail -2
 journalctl -u meteo-alerts.service -n 4 --no-pager 2>&1 | tail -4
 ls -la /var/www/meteo/alerts.json
+
+echo "--- climate norms (background)"
+if [ ! -f /var/www/meteo/norms.json ] && ! systemctl is-active --quiet meteo-norms.service; then
+  systemd-run --unit=meteo-norms --uid=meteo --gid=meteo /usr/bin/python3 /opt/meteo/repo/vps/bin/climate_norms.py 2>&1 | tail -1
+fi
+journalctl -u meteo-norms.service -n 5 --no-pager 2>&1 | tail -5
+ls -la /var/www/meteo/norms.json 2>&1
