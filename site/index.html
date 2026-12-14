@@ -2,93 +2,372 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clima Paraguay: el tiempo y alertas de tormenta</title>
-<meta name="description" content="El tiempo en Asunción y todo Paraguay: temperatura, lluvia, viento y alertas de tormenta con datos de estaciones meteorológicas en vivo.">
-<meta name="theme-color" content="#0f62fe">
+<meta name="description" content="El tiempo en Asunción y todo Paraguay: mapa con nubes, lluvia y viento, estaciones meteorológicas en vivo y alertas de tormenta.">
+<meta name="theme-color" content="#f1f4f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.10.0/dist/maplibre-gl.css">
 <style>
-:root{--bg:#f4f6f9;--card:#fff;--tx:#161616;--mu:#5d6670;--ac:#0f62fe;--ok:#198038;--wa:#b28600;--bd:#dde1e6}
-@media(prefers-color-scheme:dark){:root{--bg:#121619;--card:#1c2126;--tx:#f2f4f8;--mu:#a2a9b0;--ac:#78a9ff;--ok:#42be65;--wa:#f1c21b;--bd:#343a3f}}
-*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header,main,footer{max-width:880px;margin:0 auto;padding:16px}
-h1{font-size:1.5rem;margin:8px 0 2px}.tag{color:var(--mu);margin:0 0 12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
-.card h2{font-size:1rem;margin:0 0 8px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.big{font-size:3.2rem;font-weight:300;line-height:1}.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
-.kv{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px}.kv div{min-width:110px}.kv b{display:block;font-size:1.1rem}.kv span{color:var(--mu);font-size:.85rem}
-select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}button{cursor:pointer;color:var(--ac)}
-.al{border-left:6px solid var(--ok)}.al.warn{border-left-color:var(--wa)}
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.mu{color:var(--mu)}.sm{font-size:.85rem}
-footer{color:var(--mu);font-size:.85rem}a{color:var(--ac)}
+:root{
+  --ink:#13231f; --ink-2:#4b5d58; --mist:#f1f4f0; --mist-2:#e3e9e4;
+  --river:#0e7c86; --sun:#f2b33d; --alarm:#d8402a; --dusk:#2b3a67;
+  --glass:rgba(241,244,240,.84); --line:rgba(19,35,31,.14);
+  --shadow:0 10px 30px -12px rgba(19,35,31,.45);
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --text:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--mist);color:var(--ink);font:400 15px/1.45 var(--text);-webkit-text-size-adjust:100%}
+#map{position:fixed;inset:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:var(--shadow)}
+
+.place{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:5;border-radius:999px;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 14px;max-width:calc(100vw - 96px)}
+.place select{appearance:none;-webkit-appearance:none;background:none;border:0;font:600 16px/1 var(--text);padding:10px 4px;min-width:0;max-width:48vw;text-overflow:ellipsis}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:hover{background:rgba(19,35,31,.07)}
+
+.tools{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:5;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative}
+.fab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--alarm);color:#fff;font:700 12px/20px var(--text);text-align:center;padding:0 5px}
+.fab.on{color:var(--alarm)}
+.fab.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--alarm);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+
+.wx{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;width:min(344px,calc(100vw - 24px));border-radius:26px 26px 26px 8px;padding:16px 18px 14px}
+.wx-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.temp{font:700 84px/.9 var(--display);letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.temp small{font-size:.38em;letter-spacing:0;vertical-align:top;position:relative;top:.18em;margin-left:2px;font-weight:500}
+.cond{font:600 16px/1.2 var(--text);text-align:right;padding-top:6px}
+.cond span{display:block;font-weight:400;color:var(--ink-2);font-size:13px;margin-top:4px}
+.facts{display:flex;gap:16px;margin-top:12px;font-size:13.5px;color:var(--ink-2)}
+.facts b{color:var(--ink);font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);align-items:end}
+.hour{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--ink-2)}
+.hour i{display:block;width:9px;border-radius:5px 5px 2px 2px;background:var(--river);min-height:3px;opacity:.85}
+.hour i.dry{background:var(--mist-2);opacity:1}
+.hour b{font:600 14px/1 var(--text);color:var(--ink)}
+.hour em{font-style:normal;font-size:11px}
+.hour.gust em{color:var(--alarm);font-weight:700}
+.stale{margin-top:8px;font-size:12.5px;color:var(--alarm)}
+
+.timebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;border-radius:22px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;max-width:620px}
+.seg{display:flex;background:rgba(19,35,31,.07);border-radius:999px;padding:3px;grid-column:1/-1}
+.seg button{flex:1;padding:7px 10px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--mist)}
+.play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--mist);display:grid;place-items:center}
+.play svg{width:14px;height:14px;fill:currentColor}
+input[type=range]{width:100%;accent-color:var(--river);height:28px}
+.tlabel{font:600 14px var(--text);min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+
+.sheet{position:fixed;z-index:9;right:0;top:0;bottom:0;width:min(420px,100vw);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);background:var(--mist);box-shadow:-18px 0 40px -20px rgba(19,35,31,.5);overflow:auto;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet.open{transform:none}
+.sheet h2{font:700 26px/1.1 var(--display);letter-spacing:-.02em;padding-right:44px}
+.sheet h3{font:600 15px var(--text);margin:20px 0 6px}
+.sheet p,.sheet li{color:var(--ink-2);font-size:14.5px}
+.sheet a{color:var(--river);font-weight:600}
+.x{position:absolute;top:12px;right:12px}
+.sheet ul{list-style:none;padding:0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .n{flex:1;color:var(--ink);font-weight:500}
+.row .v{color:var(--ink-2);font-size:13.5px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa6a2;flex:none}
+.dot.g{background:#2e9e5b}.dot.y{background:var(--sun)}.dot.r{background:var(--alarm)}
+.lead{font-size:16px;color:var(--ink);margin-top:10px}
+.maplibregl-ctrl-attrib{font-size:11px;background:rgba(241,244,240,.7)!important}
+.maplibregl-ctrl-bottom-right{bottom:calc(150px + env(safe-area-inset-bottom))}
+
+@media (min-width:860px){
+  .wx{bottom:96px;left:20px}
+  .place{left:20px;top:20px}
+  .tools{right:20px;top:20px}
+  .timebar{left:50%;transform:translateX(-50%);width:620px;right:auto}
+  .maplibregl-ctrl-bottom-right{bottom:0}
+}
+@media (max-width:420px){.temp{font-size:72px}.tlabel{min-width:80px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}.fab.on::after{animation:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>Clima Paraguay</h1>
-<p class="tag">El clima de Paraguay, hora a hora, y avisos cuando se viene una tormenta.</p>
-</header>
-<main>
-<section class="card al" id="alertas">
-<h2>Alertas</h2>
-<div id="alertbody">Cargando…</div>
+<div id="map" role="application" aria-label="Mapa del tiempo de Paraguay"></div>
+
+<div class="place glass">
+  <select id="city" aria-label="Elegir ciudad"></select>
+  <button class="icon-btn" id="locate" aria-label="Usar mi ubicación" title="Usar mi ubicación">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+  </button>
+</div>
+
+<div class="tools">
+  <button class="fab glass" id="btn-alerts" aria-label="Alertas" title="Alertas">
+    <svg viewBox="0 0 24 24"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 10v4.4M12 17v.1"/></svg>
+    <span class="badge" id="badge" hidden>0</span>
+  </button>
+  <button class="fab glass" id="btn-info" aria-label="Información y fuentes" title="Información y fuentes">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
+  </button>
+</div>
+
+<section class="wx glass" id="wx" aria-live="polite">
+  <div class="wx-top">
+    <div class="temp" id="t">–<small>°</small></div>
+    <div class="cond" id="cond">Cargando<span id="sub"></span></div>
+  </div>
+  <div class="facts" id="facts"></div>
+  <div class="hours" id="hours" aria-label="Próximas horas"></div>
+  <div class="stale" id="stale" hidden></div>
 </section>
 
-<section class="card">
-<h2>El tiempo ahora</h2>
-<div class="row"><select id="sel" aria-label="Estación"></select><button id="geo" type="button">Usar mi ubicación</button></div>
-<div id="now" style="margin-top:14px">Cargando…</div>
-</section>
+<div class="timebar glass" id="timebar">
+  <div class="seg" role="group" aria-label="Capa del mapa" id="seg">
+    <button data-v="cloud_cover" aria-pressed="true">Nubes</button>
+    <button data-v="precipitation" aria-pressed="false">Lluvia</button>
+    <button data-v="wind_speed_10m" aria-pressed="false">Viento</button>
+  </div>
+  <button class="play" id="play" aria-label="Reproducir pronóstico"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg></button>
+  <input type="range" id="step" min="0" max="0" value="0" aria-label="Hora del pronóstico">
+  <div class="tlabel" id="tlabel">ahora</div>
+</div>
 
-<section class="card">
-<h2>Todas las estaciones activas</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Estación</th><th class="n">Temp.</th><th class="n">Humedad</th><th class="n">Viento</th><th class="n">Hora</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="sm mu" id="upd"></p>
-</section>
+<aside class="sheet" id="sheet-alerts" role="dialog" aria-labelledby="ha" aria-modal="true">
+  <button class="icon-btn x" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <h2 id="ha">Alertas</h2>
+  <div id="alerts-body"></div>
+</aside>
 
-<section class="card">
-<h2>Cómo funciona</h2>
-<p>Recogemos cada pocos minutos las observaciones reales de las estaciones meteorológicas de Paraguay, además de datos de estaciones, satélites y radares de la región. Con ellos estamos verificando, en silencio y con reglas fijadas de antemano, un sistema de alertas de tormenta. Mientras no esté probado, no emitimos pronósticos propios: aquí ves lo que miden las estaciones ahora y avisos de viento fuerte ya registrado.</p>
-</section>
-</main>
-<footer>
-<p><b>Clima Paraguay es un servicio independiente y sin fines de lucro. No es un servicio oficial.</b> Para avisos y pronósticos oficiales consulte a la Dirección de Meteorología e Hidrología (DMH): <a href="https://www.meteorologia.gov.py/" rel="noopener">meteorologia.gov.py</a>. En caso de tormenta, siga siempre las indicaciones de Defensa Civil y de las autoridades.</p>
-<p>Datos: estaciones de la DMH. Los valores pueden tener retrasos o errores de medición.</p>
-<p><a href="/estado.html">Estado del sistema</a>: qué fuentes de datos están funcionando ahora.</p>
-</footer>
-<script>
-(function(){
-var D=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
-var st=[],cur=null;
-function n(x){if(x===null||x===undefined||x==='')return null;var v=Number(x);return isNaN(v)?null:v}
-function dir(d){d=n(d);return d===null?'':D[Math.round(d/22.5)%16]}
-function kmh(w){w=n(w);return w===null?null:Math.round(w*3.6)}
-function fmt(v,u,dg){return v===null?'—':(dg!==undefined?v.toFixed(dg):v)+u}
-function tm(s){if(!s)return '—';var d=new Date(s.replace('+0000','Z'));return isNaN(d)?'—':d.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
-function name(s){return (s.nombre||s.id)+(s.ciudad&&s.ciudad!==s.nombre?' ('+s.ciudad+')':'')}
-function dist(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371}
-function near(lat,lon){var b=null,bd=1e9;st.forEach(function(s){var la=n(s.lat),lo=n(s.lon);if(la===null||lo===null)return;var k=dist(lat,lon,la,lo);if(k<bd){bd=k;b=s}});return b}
-function show(s){cur=s;if(!s){document.getElementById('now').textContent='Sin datos.';return}
-var w=kmh(s.w);
-document.getElementById('now').innerHTML='<div class="row"><div class="big">'+fmt(n(s.t),'°',1)+'</div><div><b>'+name(s)+'</b><br><span class="mu sm">Medido a las '+tm(s.utc)+' (hora de Paraguay)</span></div></div>'+
-'<div class="kv"><div><b>'+fmt(n(s.h),'%',0)+'</b><span>Humedad</span></div><div><b>'+(w===null?'—':w+' km/h '+dir(s.wd))+'</b><span>Viento</span></div><div><b>'+fmt(n(s.p),' hPa',0)+'</b><span>Presión (nivel del mar)</span></div></div>';
-document.getElementById('sel').value=s.id}
-function render(j){st=(j.stations||[]).filter(function(s){return n(s.t)!==null});
-st.sort(function(a,b){return name(a).localeCompare(name(b),'es')});
-var sel=document.getElementById('sel');sel.innerHTML=st.map(function(s){return '<option value="'+s.id+'">'+name(s)+'</option>'}).join('');
-sel.onchange=function(){show(st.filter(function(s){return s.id===sel.value})[0])};
-document.getElementById('geo').onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){show(near(p.coords.latitude,p.coords.longitude))})};
-show(near(-25.2637,-57.5759)||st[0]);
-document.getElementById('tb').innerHTML=st.map(function(s){var w=kmh(s.w);return '<tr><td>'+name(s)+'</td><td class="n">'+fmt(n(s.t),'°',1)+'</td><td class="n">'+fmt(n(s.h),'%',0)+'</td><td class="n">'+(w===null?'—':w+' km/h '+dir(s.wd))+'</td><td class="n">'+tm(s.utc)+'</td></tr>'}).join('');
-var age=Math.round((Date.now()-new Date(j.updated_utc).getTime())/60000);
-document.getElementById('upd').textContent='Estaciones activas: '+st.length+'. Datos actualizados hace '+age+' min.';
-var strong=st.filter(function(s){var w=kmh(s.w);return w!==null&&w>=50});
-var box=document.getElementById('alertas'),ab=document.getElementById('alertbody');
-if(age>40){box.className='card al warn';ab.innerHTML='<b>Los datos no se están actualizando.</b> No use esta página para decidir; consulte la <a href="https://www.meteorologia.gov.py/">DMH</a>.';return}
-if(strong.length){box.className='card al warn';ab.innerHTML='<b>Viento fuerte registrado ahora:</b><br>'+strong.map(function(s){return name(s)+': '+kmh(s.w)+' km/h '+dir(s.wd)}).join('<br>')+'<p class="sm mu">Es una medición real de la estación, no un pronóstico.</p>'}
-else{box.className='card al';ab.innerHTML='<b>Sin vientos fuertes registrados</b> en las estaciones activas. <span class="mu">Los avisos oficiales de tormenta los emite la <a href="https://www.meteorologia.gov.py/">DMH</a>; nuestro sistema de alertas todavía está en verificación.</span>'}}
-fetch('/now.json?t='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){document.getElementById('now').textContent='No se pudieron cargar los datos.';document.getElementById('alertbody').textContent='Sin datos por ahora.'});
-})();
+<aside class="sheet" id="sheet-info" role="dialog" aria-labelledby="hi" aria-modal="true">
+  <button class="icon-btn x" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <h2 id="hi">Cómo funciona</h2>
+  <p class="lead">Las cifras de “ahora” vienen de estaciones reales. Las nubes, la lluvia y el viento del mapa son de un modelo global, y no un aviso oficial.</p>
+  <h3>Estado de las fuentes</h3>
+  <ul id="src"></ul>
+  <h3>Capa del mapa</h3>
+  <p id="model">Modelo ECMWF IFS, cargando…</p>
+  <h3>Oficial</h3>
+  <p>Los avisos de tormenta los emite la <a href="https://www.meteorologia.gov.py/" rel="noopener">Dirección de Meteorología e Hidrología (DMH)</a>. Ante una tormenta, siga siempre a la DMH y a la Secretaría de Emergencia Nacional.</p>
+  <h3>Más</h3>
+  <p><a href="/estado.html">Estado detallado del sistema</a> · <a href="/log_head.json">Registro público de pronósticos</a></p>
+  <h3>Créditos</h3>
+  <p>Estaciones: DMH. Modelo: ECMWF vía Open-Meteo. Mapa base: OpenStreetMap y CARTO. Clima Paraguay es un servicio independiente y sin fines de lucro.</p>
+</aside>
+
+<script type="module">
+import * as maplibregl from "https://unpkg.com/maplibre-gl@6.10.0/dist/maplibre-gl.mjs";
+import * as OM from "https://unpkg.com/@openmeteo/weather-map-layer@0.3.1/dist/index.mjs";
+
+var CITIES = [
+ ["Asunción",-25.2637,-57.5759],["Ciudad del Este",-25.5097,-54.6111],["Encarnación",-27.3306,-55.8667],
+ ["Pedro Juan Caballero",-22.5472,-55.7333],["Concepción",-23.4064,-57.4344],["Villarrica",-25.75,-56.4333],
+ ["Pilar",-26.8667,-58.3],["Coronel Oviedo",-25.45,-56.4333],["Caacupé",-25.3833,-57.1417],["Luque",-25.2667,-57.4833],
+ ["Salto del Guairá",-24.0667,-54.3333],["Filadelfia",-22.35,-60.0333],["Villa Hayes",-25.0917,-57.5233],
+ ["San Juan Bautista",-26.6667,-57.15],["Fuerte Olimpo",-21.0417,-57.8714],
+ ["Formosa (AR)",-26.1775,-58.1781],["Posadas (AR)",-27.3671,-55.8961],["Corrientes (AR)",-27.4692,-58.8306],["Resistencia (AR)",-27.4606,-58.9839]
+];
+var $ = function(id){return document.getElementById(id)};
+var TZ = "America/Asuncion";
+var OMBASE = "https://openmeteo.s3.amazonaws.com/data_spatial/ecmwf_ifs/latest.json";
+var state = {lat:-25.2637, lon:-57.5759, name:"Asunción", stations:[], times:[], vars:[], layer:"cloud_cover", idx:0, playing:false};
+
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function km(a,b,c,d){var r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 12742*Math.asin(Math.sqrt(h))}
+function dirTxt(d){if(d==null)return "";var n=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];return n[Math.round(d/22.5)%16]}
+function fmtT(iso,withDay){var o={hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ};if(withDay)o.weekday="short";return new Intl.DateTimeFormat("es-PY",o).format(new Date(iso))}
+
+var sel = $("city");
+CITIES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0];sel.appendChild(o)});
+var custom=document.createElement("option");custom.value="x";custom.textContent="Punto en el mapa";custom.hidden=true;sel.appendChild(custom);
+var saved = load("cp_city");
+if(saved!==null && CITIES[+saved]){state.lat=CITIES[+saved][1];state.lon=CITIES[+saved][2];state.name=CITIES[+saved][0];sel.value=saved}
+sel.addEventListener("change",function(){var c=CITIES[+sel.value];if(!c)return;save("cp_city",sel.value);setPlace(c[1],c[2],c[0],true)});
+
+var map = new maplibregl.Map({
+  container:"map",
+  center:[-58.5,-23.3], zoom:4.3, minZoom:3.5, maxZoom:10, attributionControl:{compact:true},
+  style:{version:8,sources:{
+    base:{type:"raster",tiles:["https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png","https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png"],tileSize:256,attribution:"© OpenStreetMap, © CARTO"},
+    labels:{type:"raster",tiles:["https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}@2x.png","https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}@2x.png"],tileSize:256}
+  },layers:[{id:"base",type:"raster",source:"base",paint:{"raster-saturation":-.35,"raster-contrast":-.05}},{id:"labels",type:"raster",source:"labels"}]}
+});
+maplibregl.addProtocol("om", OM.omProtocol);
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+
+var mapReady=false;
+map.on("load",function(){
+  mapReady=true;
+  map.addSource("st",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"st-dot",type:"circle",source:"st",paint:{
+    "circle-radius":["case",["get","strong"],8,4.5],
+    "circle-color":["case",["get","strong"],"#d8402a","#13231f"],
+    "circle-stroke-color":"#f1f4f0","circle-stroke-width":1.5}});
+  map.addSource("me",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"me-ring",type:"circle",source:"me",paint:{"circle-radius":13,"circle-color":"rgba(14,124,134,.15)","circle-stroke-color":"#0e7c86","circle-stroke-width":2.5}});
+  map.on("click",function(e){
+    var f=map.queryRenderedFeatures(e.point,{layers:["st-dot"]});
+    custom.hidden=false;sel.value="x";
+    if(f.length){var g=f[0].geometry.coordinates;setPlace(g[1],g[0],f[0].properties.name||"Estación",false)}
+    else setPlace(e.lngLat.lat,e.lngLat.lng,"Punto en el mapa",false);
+  });
+  map.on("mouseenter","st-dot",function(){map.getCanvas().style.cursor="pointer"});
+  map.on("mouseleave","st-dot",function(){map.getCanvas().style.cursor=""});
+  drawMe(); drawStations(); initLayers();
+  map.flyTo({center:[state.lon,state.lat],zoom:6.3,duration:2200,essential:false});
+});
+map.on("error",function(e){if(e&&e.error&&/om:|openmeteo|latest/.test(String(e.error.message||e.error.url||""))) $("model").textContent="La capa del modelo no está disponible ahora. Las estaciones y el pronóstico por hora siguen funcionando."});
+
+function drawMe(){if(!mapReady)return;map.getSource("me").setData({type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"Point",coordinates:[state.lon,state.lat]},properties:{}}]})}
+function drawStations(){
+  if(!mapReady)return;
+  map.getSource("st").setData({type:"FeatureCollection",features:state.stations.map(function(s){
+    return {type:"Feature",geometry:{type:"Point",coordinates:[s.lon,s.lat]},properties:{name:s.nombre,strong:(s.w!=null&&s.w*3.6>=50)}}})});
+}
+
+function paintLayer(){
+  if(!mapReady||!state.times.length)return;
+  var u="om://"+OMBASE+"?variable="+state.layer+"&time_step=valid_times_"+(state.idx+(state.off||0));
+  if(map.getLayer("wx"))map.removeLayer("wx");
+  if(map.getSource("wx"))map.removeSource("wx");
+  map.addSource("wx",{type:"raster",url:u,tileSize:256});
+  map.addLayer({id:"wx",type:"raster",source:"wx",paint:{"raster-opacity":.78,"raster-fade-duration":0}},"labels");
+  $("tlabel").textContent=fmtT(state.times[state.idx],true);
+}
+function initLayers(){
+  fetch(OMBASE).then(function(r){return r.json()}).then(function(j){
+    var now=Date.now(), all=j.valid_times||[], from=0;
+    for(var i=0;i<all.length;i++){if(new Date(all[i]).getTime()>=now-3600e3){from=i;break}}
+    state.all=all; state.times=all.slice(from,from+50); state.off=from;
+    state.vars=j.variables||[];
+    state.idx=0;
+    var rg=$("step"); rg.max=Math.max(0,state.times.length-1); rg.value=0;
+    document.querySelectorAll("#seg button").forEach(function(b){if(state.vars.length&&state.vars.indexOf(b.dataset.v)<0)b.hidden=true});
+    $("model").textContent="Modelo ECMWF IFS, pasada de "+fmtT(j.reference_time,true)+" (hora de Asunción). Se actualiza varias veces al día; los pasos van de hora en hora y luego cada pocas horas.";
+    paintLayer();
+  }).catch(function(){$("model").textContent="La capa del modelo no está disponible ahora. Las estaciones y el pronóstico por hora siguen funcionando.";$("timebar").style.opacity=.6});
+}
+var tmr=null;
+function sched(){clearTimeout(tmr);tmr=setTimeout(paintLayer,140)}
+$("step").addEventListener("input",function(e){state.idx=+e.target.value;$("tlabel").textContent=fmtT(state.times[state.idx],true);sched()});
+document.querySelectorAll("#seg button").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("#seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  state.layer=b.dataset.v;paintLayer()})});
+var pt=null;
+$("play").addEventListener("click",function(){
+  state.playing=!state.playing;
+  $("play").innerHTML=state.playing?'<svg viewBox="0 0 14 14"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg>':'<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>';
+  clearInterval(pt);
+  if(state.playing){pt=setInterval(function(){state.idx=(state.idx+1)%state.times.length;$("step").value=state.idx;paintLayer()},900)}
+});
+
+function setPlace(lat,lon,name,fly){
+  state.lat=lat;state.lon=lon;state.name=name;
+  drawMe(); renderNow(); renderAlerts(); loadForecast();
+  if(fly&&mapReady)map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),6.3),duration:1100});
+}
+function nearest(){
+  var best=null,bd=1e9;
+  state.stations.forEach(function(s){var d=km(state.lat,state.lon,s.lat,s.lon);if(d<bd){bd=d;best=s}});
+  return best?{s:best,d:bd}:null;
+}
+var FC=null;
+function condText(h){
+  if(!h)return ["Sin datos",""];
+  if(h.p>=0.2)return [h.p>=2.5?"Lluvia fuerte":"Lluvia",h.c+"% de nubes"];
+  if(h.c>=75)return ["Nublado",h.c+"% de nubes"];
+  if(h.c>=35)return ["Parcialmente nublado",h.c+"% de nubes"];
+  return ["Despejado",h.c+"% de nubes"];
+}
+function renderNow(){
+  var n=nearest(), o=n&&n.s, T=null;
+  if(o&&o.t!=null&&n.d<=120){T=o.t}
+  var h0=FC&&FC[0];
+  if(T==null&&h0)T=h0.t;
+  $("t").innerHTML=(T==null?"–":Math.round(T))+"<small>°</small>";
+  var c=condText(h0); $("cond").firstChild.nodeValue=c[0]; $("sub").textContent=c[1];
+  var f=[];
+  if(o&&n.d<=120){
+    if(o.h!=null)f.push("Humedad <b>"+Math.round(o.h)+"%</b>");
+    if(o.w!=null)f.push("Viento <b>"+Math.round(o.w*3.6)+" km/h "+dirTxt(o.wd)+"</b>");
+  }else if(h0){f.push("Ráfagas <b>"+Math.round(h0.g)+" km/h</b> (modelo)")}
+  $("facts").innerHTML=f.join("");
+  var age=null;
+  if(o&&o.utc){age=(Date.now()-Date.parse(/Z|[+-]\d\d:?\d\d$/.test(o.utc)?o.utc.replace(" ","T"):o.utc.replace(" ","T")+"Z"))/60000}
+  var st=$("stale");
+  if(o&&n.d<=120&&age!=null&&age>60){st.hidden=false;st.textContent="La estación "+(o.nombre||"")+" no informa desde hace "+Math.round(age/60)+" h."}else st.hidden=true;
+}
+function loadForecast(){
+  var u="https://api.open-meteo.com/v1/forecast?latitude="+state.lat.toFixed(3)+"&longitude="+state.lon.toFixed(3)+"&hourly=temperature_2m,precipitation,cloud_cover,wind_gusts_10m&forecast_days=2&timezone=UTC&models=ecmwf_ifs025";
+  fetch(u).then(function(r){return r.json()}).then(function(j){
+    var H=j.hourly,out=[],now=Date.now();
+    for(var i=0;i<H.time.length;i++){
+      var ts=Date.parse(H.time[i]+"Z"); if(ts<now-1800e3)continue;
+      out.push({ts:ts,t:H.temperature_2m[i],p:H.precipitation[i]||0,c:Math.round(H.cloud_cover[i]||0),g:H.wind_gusts_10m[i]||0});
+      if(out.length>=24)break;
+    }
+    FC=out; renderNow(); renderHours();
+  }).catch(function(){FC=null;$("hours").innerHTML="";});
+}
+function renderHours(){
+  if(!FC)return;var el=$("hours");el.innerHTML="";
+  for(var k=0;k<8;k++){
+    var h=FC[k*2]; if(!h)break;
+    var d=document.createElement("div");d.className="hour"+(h.g>=60?" gust":"");
+    var bar=Math.min(34,Math.round(h.p*9)+3);
+    d.innerHTML='<b>'+Math.round(h.t)+'°</b><i class="'+(h.p>=0.1?"":"dry")+'" style="height:'+bar+'px"></i><span>'+fmtT(h.ts).slice(0,2)+'</span><em>'+(h.g>=40?Math.round(h.g)+" km/h":"&nbsp;")+'</em>';
+    d.title=Math.round(h.t)+" °C, lluvia "+h.p.toFixed(1)+" mm, ráfagas "+Math.round(h.g)+" km/h (modelo)";
+    el.appendChild(d);
+  }
+}
+
+function renderAlerts(){
+  var strong=state.stations.filter(function(s){return s.w!=null&&s.w*3.6>=50}).map(function(s){s.dist=km(state.lat,state.lon,s.lat,s.lon);return s}).sort(function(a,b){return a.dist-b.dist});
+  var near=strong.filter(function(s){return s.dist<=150});
+  var b=$("badge"),btn=$("btn-alerts");
+  b.hidden=!near.length;b.textContent=near.length;btn.classList.toggle("on",near.length>0);
+  var html='<p class="lead">'+(near.length?"Viento fuerte registrado cerca de "+state.name+".":"Ahora no hay vientos fuertes registrados cerca de "+state.name+".")+'</p>';
+  if(near.length){html+='<ul>'+near.map(function(s){return '<li class="row"><i class="dot r"></i><span class="n">'+(s.nombre||s.ciudad||"Estación")+'</span><span class="v">'+Math.round(s.w*3.6)+' km/h · a '+Math.round(s.dist)+' km</span></li>'}).join("")+'</ul>'}
+  var far=strong.filter(function(s){return s.dist>150});
+  if(far.length){html+='<h3>En el resto del país</h3><ul>'+far.slice(0,8).map(function(s){return '<li class="row"><i class="dot y"></i><span class="n">'+(s.nombre||s.ciudad||"Estación")+'</span><span class="v">'+Math.round(s.w*3.6)+' km/h</span></li>'}).join("")+'</ul>'}
+  html+='<h3>Avisos oficiales</h3><p>Aquí solo mostramos el viento fuerte que miden las estaciones. Los avisos de tormenta los emite la <a href="https://www.meteorologia.gov.py/" rel="noopener">DMH</a>; ábralos allí.</p>';
+  $("alerts-body").innerHTML=html;
+}
+
+function loadNow(){
+  fetch("/now.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){
+    state.stations=j.stations||[];drawStations();renderNow();renderAlerts();
+  }).catch(function(){});
+}
+function loadSources(){
+  fetch("/status.json?t="+Date.now()).then(function(r){return r.json()}).then(function(s){
+    var names={dmh:"Estaciones DMH",aviation:"Aeropuertos (METAR)",smn:"Argentina (SMN)",goes_glm:"Rayos (satélite)",goes_abi:"Nubes (satélite)"};
+    var lim={smn:[120,240]},ul=$("src");ul.innerHTML="";
+    Object.keys(names).forEach(function(k){
+      var e=(s.sources&&s.sources[k])||s[k]||{},ts=e.last_ok||e.last_ok_utc,cls="",txt="sin datos";
+      if(ts){var m=(Date.now()-Date.parse(ts))/60000,l=lim[k]||[25,60];cls=(e.ok===false||m>l[1])?"r":(m>l[0]?"y":"g");txt="hace "+(m<90?Math.round(m)+" min":Math.round(m/60)+" h")}
+      ul.insertAdjacentHTML("beforeend",'<li class="row"><i class="dot '+cls+'"></i><span class="n">'+names[k]+'</span><span class="v">'+txt+'</span></li>');
+    });
+  }).catch(function(){$("src").innerHTML='<li class="row"><span class="n">No se pudo leer el estado.</span></li>'});
+}
+
+function openSheet(id){document.querySelectorAll(".sheet").forEach(function(s){s.classList.remove("open")});$(id).classList.add("open");$(id).querySelector("[data-close]").focus();if(id==="sheet-info")loadSources()}
+$("btn-alerts").addEventListener("click",function(){openSheet("sheet-alerts")});
+$("btn-info").addEventListener("click",function(){openSheet("sheet-info")});
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){b.closest(".sheet").classList.remove("open")})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".sheet").forEach(function(s){s.classList.remove("open")})});
+$("locate").addEventListener("click",function(){
+  if(!navigator.geolocation){alert("Su navegador no permite usar la ubicación.");return}
+  navigator.geolocation.getCurrentPosition(function(p){custom.hidden=false;custom.textContent="Mi ubicación";sel.value="x";setPlace(p.coords.latitude,p.coords.longitude,"Mi ubicación",true)},
+    function(){alert("No se pudo obtener la ubicación. Revise el permiso del navegador.")},{timeout:10000,maximumAge:300000});
+});
+
+loadNow();loadForecast();
+setInterval(loadNow,5*60e3);setInterval(loadForecast,30*60e3);
 </script>
 </body>
 </html>
