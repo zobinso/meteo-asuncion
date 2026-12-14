@@ -32,14 +32,14 @@ def get(url, tries=5):
 def main():
     now = dt.datetime.utcnow().replace(minute=0, second=0, microsecond=0)
     start = now.strftime("%Y-%m-%dT%H:00")
-    cloud, rain, gust = None, None, None
+    cloud, rain, gust, cape = None, None, None, None
     times = None
     for b in range(0, len(pts), BATCH):
         part = pts[b:b + BATCH]
         q = {
             "latitude": ",".join(str(a) for a, _ in part),
             "longitude": ",".join(str(o) for _, o in part),
-            "hourly": "cloud_cover,precipitation,wind_gusts_10m",
+            "hourly": "cloud_cover,precipitation,wind_gusts_10m,cape",
             "forecast_days": 4, "timezone": "UTC", "models": "ecmwf_ifs025",
             "wind_speed_unit": "kmh",
         }
@@ -56,6 +56,7 @@ def main():
             cloud = [[0] * len(pts) for _ in range(n)]
             rain = [[0] * len(pts) for _ in range(n)]
             gust = [[0] * len(pts) for _ in range(n)]
+            cape = [[0] * len(pts) for _ in range(n)]
         for k, item in enumerate(j):
             h = item["hourly"]
             for t in range(len(times)):
@@ -64,13 +65,15 @@ def main():
                 cloud[t][b + k] = int(round(c)) if c is not None else 0
                 rain[t][b + k] = min(250, int(round((p or 0) * 10)))
                 gust[t][b + k] = min(250, int(round(g or 0)))
+                cp = (h.get("cape") or [None] * 999)[idx]
+                cape[t][b + k] = min(600, int(round((cp or 0) / 10)))
         print("пакет", b // BATCH + 1, "из", (len(pts) + BATCH - 1) // BATCH, flush=True)
         time.sleep(2)
     out = {
         "updated": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
         "model": "ecmwf_ifs025", "lat0": LAT0, "lon0": LON0, "step": STEP, "ny": ny, "nx": nx,
         "times": [t + ":00Z" if len(t) == 16 else t for t in times],
-        "cloud": cloud, "rain": rain, "gust": gust,
+        "cloud": cloud, "rain": rain, "gust": gust, "cape": cape,
     }
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(out, separators=(",", ":")))
