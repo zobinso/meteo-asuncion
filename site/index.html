@@ -11,7 +11,7 @@
 <meta property="og:title" content="Clima Paraguay · Pronóstico del tiempo y alertas de tormenta"><meta property="og:description" content="Mapa del tiempo en vivo, pronóstico por ciudad y alertas de tormenta para Paraguay.">
 <meta property="og:url" content="https://climaparaguay.org/"><meta property="og:image" content="https://climaparaguay.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Clima Paraguay"><meta name="twitter:description" content="Mapa del tiempo en vivo, pronóstico y alertas de tormenta para Paraguay."><meta name="twitter:image" content="https://climaparaguay.org/og.png">
-<link rel="icon" href='data:image/svg+xml,<svg viewBox="4 0 26 31" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.2V29.5" stroke="%23d9e2ee" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="3" r="1.3" fill="%23f5c400"/><path d="M7 5 C11 2.8 15 7.2 19 5 C22 3.4 25 4.8 27 4.2 L27 8.4 C25 9 22 7.6 19 9.2 C15 11.4 11 7 7 9.2 Z" fill="%23d52b1e"/><path d="M7 9.2 C11 7 15 11.4 19 9.2 C22 7.6 25 9 27 8.4 L27 12.6 C25 13.2 22 11.8 19 13.4 C15 15.6 11 11.2 7 13.4 Z" fill="%23ffffff"/><path d="M7 13.4 C11 11.2 15 15.6 19 13.4 C22 11.8 25 13.2 27 12.6 L27 16.8 C25 17.4 22 16 19 17.6 C15 19.8 11 15.4 7 17.6 Z" fill="%230038a8"/><circle cx="17" cy="11.4" r="1.25" fill="%23f5c400" stroke="%23a67c00" stroke-width=".25"/><path d="M16.5 28.2a3.7 3.7 0 0 1-.2-7.4 5 5 0 0 1 9.4-1.4 4.1 4.1 0 0 1 1.6 8.8z" fill="%23eef5fd" stroke="%237fb4e6" stroke-width="1.1" stroke-linejoin="round"/></svg>'>
+<link rel="icon" href='data:image/svg+xml,<svg viewBox="4 2 26 21" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cc"><circle cx="10.5" cy="15.5" r="5.5"/><circle cx="16" cy="10.5" r="7.2"/><circle cx="22.5" cy="15" r="6"/><rect x="10.5" y="14" width="12" height="7"/></clipPath></defs><g clip-path="url(%23cc)"><rect y="2" width="32" height="7" fill="%23d52b1e"/><rect y="9" width="32" height="6" fill="%23fff"/><rect y="15" width="32" height="8" fill="%230038a8"/></g><polygon points="16.40,9.50 17.02,11.25 18.87,11.30 17.40,12.42 17.93,14.20 16.40,13.15 14.87,14.20 15.40,12.42 13.93,11.30 15.78,11.25" fill="%23f5c400" stroke="%23a67c00" stroke-width=".25"/></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://climaparaguay.org/#site","name":"Clima Paraguay","url":"https://climaparaguay.org/","inLanguage":["es","en"]},{"@type":"WebApplication","name":"Clima Paraguay","url":"https://climaparaguay.org/","applicationCategory":"WeatherApplication","operatingSystem":"Any","inLanguage":["es","en"],"isAccessibleForFree":true,"description":"Mapa del tiempo, pronóstico por ciudad y alertas de tormenta para Paraguay.","areaServed":{"@type":"Country","name":"Paraguay"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PYG"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #tm{font-size:12.5px;min-width:78px;text-align:right;font-variant-numeric:tabular-nums}
 .lg{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px;color:var(--mu)}
 .lg i{flex:1;height:6px;border-radius:3px;display:block}
-#rf{position:fixed;z-index:5;right:10px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px);height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;gap:8px;font-weight:600;background:var(--ac);color:#05111b;border:0;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#rf{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px);height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;gap:8px;font-weight:600;background:var(--ac);color:#05111b;border:0;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #sheet{position:fixed;z-index:8;top:0;right:0;bottom:0;width:min(400px,100vw);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-radius:18px 0 0 18px}
 #sheet.open{transform:none}
 .sh{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px;font:700 18px 'Bricolage Grotesque'}
@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .maplibregl-ctrl-bottom-right{display:none}
 @media (max-width:520px){#card{max-height:calc(100dvh - 170px)}.big{font-size:40px}}
 .br{display:flex;align-items:center;gap:6px;padding:9px 14px 0;font:500 11.5px 'Bricolage Grotesque',sans-serif;color:var(--mu);letter-spacing:.2px}
-.br b{color:var(--tx);font-weight:700}.br svg{width:11px;height:14px;flex:none}
+.br b{color:var(--tx);font-weight:700}.br svg{width:20px;height:16px;flex:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sr2{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
 .sr2 span:nth-child(2){flex:1}
@@ -141,7 +141,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </style></head><body>
 <h1 class="vh">Clima Paraguay: pronóstico del tiempo y alertas de tormenta</h1>
 <div id="map"></div>
-<div id="card" class="glass"><div class="br"><svg viewBox="4 0 26 31" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.2V29.5" stroke="#d9e2ee" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="3" r="1.3" fill="#f5c400"/><path d="M7 5 C11 2.8 15 7.2 19 5 C22 3.4 25 4.8 27 4.2 L27 8.4 C25 9 22 7.6 19 9.2 C15 11.4 11 7 7 9.2 Z" fill="#d52b1e"/><path d="M7 9.2 C11 7 15 11.4 19 9.2 C22 7.6 25 9 27 8.4 L27 12.6 C25 13.2 22 11.8 19 13.4 C15 15.6 11 11.2 7 13.4 Z" fill="#ffffff"/><path d="M7 13.4 C11 11.2 15 15.6 19 13.4 C22 11.8 25 13.2 27 12.6 L27 16.8 C25 17.4 22 16 19 17.6 C15 19.8 11 15.4 7 17.6 Z" fill="#0038a8"/><circle cx="17" cy="11.4" r="1.25" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/><path d="M16.5 28.2a3.7 3.7 0 0 1-.2-7.4 5 5 0 0 1 9.4-1.4 4.1 4.1 0 0 1 1.6 8.8z" fill="#eef5fd" stroke="#7fb4e6" stroke-width="1.1" stroke-linejoin="round"/></svg><span><b>Clima</b> Paraguay</span></div>
+<div id="card" class="glass"><div class="br"><svg viewBox="4 2 26 21" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cc"><circle cx="10.5" cy="15.5" r="5.5"/><circle cx="16" cy="10.5" r="7.2"/><circle cx="22.5" cy="15" r="6"/><rect x="10.5" y="14" width="12" height="7"/></clipPath></defs><g clip-path="url(#cc)"><rect y="2" width="32" height="7" fill="#d52b1e"/><rect y="9" width="32" height="6" fill="#fff"/><rect y="15" width="32" height="8" fill="#0038a8"/></g><polygon points="16.40,9.50 17.02,11.25 18.87,11.30 17.40,12.42 17.93,14.20 16.40,13.15 14.87,14.20 15.40,12.42 13.93,11.30 15.78,11.25" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/></svg><span><b>Clima</b> Paraguay</span></div>
  <div class="ch">
   <button class="ib" id="locb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
   <button class="pl" id="plb"><span id="plt">Asunción</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -203,7 +203,8 @@ function SV(x){return '<svg viewBox="0 0 48 48">'+x+'</svg>'}
 function cld(col,tr){return '<path transform="'+(tr||'')+'" d="'+CL+'" fill="'+col+'"/>'}
 function sunG(cx,cy,r,k){var o='<g stroke="#ffc83d" stroke-width="'+(2.6*k)+'" stroke-linecap="round">',a;for(var i=0;i<8;i++){a=i*Math.PI/4;o+='<path d="M'+(cx+Math.cos(a)*(r+4*k)).toFixed(1)+' '+(cy+Math.sin(a)*(r+4*k)).toFixed(1)+'L'+(cx+Math.cos(a)*(r+8*k)).toFixed(1)+' '+(cy+Math.sin(a)*(r+8*k)).toFixed(1)+'"/>'}return o+'</g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#ffc83d"/>'}
 function moonG(cx,cy,k){return '<path transform="translate('+cx+' '+cy+') scale('+k+')" d="M6 -14A14 14 0 1 0 14 8A11 11 0 0 1 6 -14z" fill="#dfe6f5"/>'}
-function drops(n,col,y){var o='<g stroke="'+(col||'#4fb8ff')+'" stroke-width="3" stroke-linecap="round">',xs=n===2?[19,29]:[15,24,33];xs.forEach(function(x){o+='<path d="M'+x+' '+y+'l-2.2 6"/>'});return o+'</g>'}
+function DN(c){return (c===51||c===53||c===56||c===61||c===66||c===80)?2:(c===65||c===67||c===82)?4:3}
+function drops(n,col,y,xs){var o='<g stroke="'+(col||'#4fb8ff')+'" stroke-width="3" stroke-linecap="round">';xs=xs||(n===2?[19,29]:n>=4?[13,21,29,37]:[15,24,33]);xs.forEach(function(x){o+='<path d="M'+x+' '+y+'l-2.2 6"/>'});return o+'</g>'}
 function bolt(){return '<path d="M27 29l-8 11h6l-3 8 11-12h-6l3-7z" fill="#ffc83d"/>'}
 function ic(code,day){
  var k=wk(code),s;
@@ -212,10 +213,10 @@ function ic(code,day){
  else if(k==='cloud')s=cld('#a9b8cd','translate(0 3)');
  else if(k==='fog')s='<g stroke="#a9b8cd" stroke-width="3.4" stroke-linecap="round"><path d="M10 14h26M7 22h30M11 30h28M9 38h20"/></g>';
  else if(k==='snow')s=cld('#a9b8cd','translate(0 -4)')+'<g fill="#fff"><circle cx="15" cy="40" r="2.3"/><circle cx="24" cy="44" r="2.3"/><circle cx="33" cy="40" r="2.3"/></g>';
- else if(k==='storm')s=cld('#6f7e96','translate(0 -4)')+bolt();
- else if(k==='dri')s=cld('#a9b8cd','translate(0 -3)')+drops(2,'#4fb8ff',37);
- else if(k==='show')s=(day?sunG(14,13,5,.7):moonG(14,13,.7))+cld('#8393ab','translate(3 -2)')+drops(3,'#4fb8ff',38);
- else s=cld('#7b8aa3','translate(0 -4)')+drops(3,'#4fb8ff',34);
+ else if(k==='storm')s=cld('#6f7e96','translate(0 -7)')+bolt()+drops(2,'#4fb8ff',34,code>=96?[10,14.5,34.5,39]:[13,36]);
+ else if(k==='dri')s=cld('#a9b8cd','translate(0 -3)')+drops(DN(code),'#4fb8ff',37);
+ else if(k==='show')s=(day?sunG(14,13,5,.7):moonG(14,13,.7))+cld('#8393ab','translate(3 -2)')+drops(DN(code),'#4fb8ff',38);
+ else s=cld('#7b8aa3','translate(0 -4)')+drops(DN(code),'#4fb8ff',34);
  return SV(s);
 }
 function kic(k){
@@ -436,7 +437,7 @@ function renderCard(){
  var sm;if(rk>=0){var up=0;for(var q=rk;q<Math.min(nh,rk+6);q++)up+=h.precipitation[q]||0;sm=T('summ_rain',{t:h.time[rk].slice(11,16)})+(up>=.1?T('summ_up',{v:up.toFixed(1)}):'')+'.'}else sm=T('summ_none')+'.';
  var gm=0;for(var g=i0;g<Math.min(nh,i0+24);g++)gm=Math.max(gm,h.wind_gusts_10m[g]||0);if(gm>=70)sm+=T('summ_gust',{v:Math.round(gm)});
  var o='<div class="now">'+ic(c.weather_code,c.is_day)+'<div><div class="big">'+Math.round(temp)+'°</div><div class="cond">'+condTxt(c.weather_code)+'</div></div><div style="margin-left:auto;text-align:right"><div class="sub">'+T('prob')+'</div><div style="font:700 22px Bricolage Grotesque;color:var(--ac)">'+(pr==null?'–':pr+'%')+'</div></div></div>';
- o+='<div class="sm">'+esc(sm)+'</div><div class="src">'+esc(src)+'</div>'+nrmLine(dl.temperature_2m_max[dT],dl.time[dT]);
+ o+='<div class="sm">'+esc(sm)+'</div>';
  var al=computeAlert(),dm=dmhHere();
  o+='<div class="bn'+(al||dm?' on':'')+(al&&al.r&&!dm?' rec':'')+'">'+(dm?'&#9888; '+T('dmh')+': '+esc(dm.fenomeno):(al?'&#9888; '+T(al.r?'albr':'alb',{k:Math.round(al.k),n:esc(al.n)}):T('noalb')))+'</div>';
  o+='<div class="hs">';
@@ -461,7 +462,7 @@ function renderCard(){
  o+=tile(T('t_hum'),'<div class="bv">'+(hum==null?'–':Math.round(hum))+'%</div>',T('dew',{v:Math.round(h.dew_point_2m[i0])}));
  o+=tile(T('t_pre'),'<div class="bv">'+last.toFixed(1)+' mm</div><div class="sub">'+T('p_last')+'</div>',T('p_next',{v:next.toFixed(1)}));
  o+=tile(T('t_vis'),'<div class="bv">'+(vis<10?vis.toFixed(1):Math.round(vis))+' km</div>',T('v'+vc));
- o+='</div></div>';
+ o+='</div><div class="src">'+esc(src)+'</div>'+nrmLine(dl.temperature_2m_max[dT],dl.time[dT])+'</div>';
  b.innerHTML=o;
 }
 var exp=false;
@@ -510,7 +511,7 @@ var KINDS=[['rain_light'],['rain_heavy'],['hail'],['storm'],['wind'],['flood'],[
 function openSheet(k){
  sheetK=k;var b=$('shb');
  if(k==='alerts'){$('sht').textContent=T('alerts');b.innerHTML=tgBox()+alertsHtml()}
- else if(k==='info'){$('sht').textContent=T('info');var o='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:30px;display:block"><svg viewBox="4 0 26 31" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.2V29.5" stroke="#d9e2ee" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="3" r="1.3" fill="#f5c400"/><path d="M7 5 C11 2.8 15 7.2 19 5 C22 3.4 25 4.8 27 4.2 L27 8.4 C25 9 22 7.6 19 9.2 C15 11.4 11 7 7 9.2 Z" fill="#d52b1e"/><path d="M7 9.2 C11 7 15 11.4 19 9.2 C22 7.6 25 9 27 8.4 L27 12.6 C25 13.2 22 11.8 19 13.4 C15 15.6 11 11.2 7 13.4 Z" fill="#ffffff"/><path d="M7 13.4 C11 11.2 15 15.6 19 13.4 C22 11.8 25 13.2 27 12.6 L27 16.8 C25 17.4 22 16 19 17.6 C15 19.8 11 15.4 7 17.6 Z" fill="#0038a8"/><circle cx="17" cy="11.4" r="1.25" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/><path d="M16.5 28.2a3.7 3.7 0 0 1-.2-7.4 5 5 0 0 1 9.4-1.4 4.1 4.1 0 0 1 1.6 8.8z" fill="#eef5fd" stroke="#7fb4e6" stroke-width="1.1" stroke-linejoin="round"/></svg></span><div style="font:700 20px Bricolage Grotesque">Clima <span style="font-weight:500;color:var(--mu)">Paraguay</span></div></div><p>'+T('i1')+'</p><p>'+T('i2')+'</p><p>'+T('i4')+'</p>'+tgBox()+'<div class="sec">'+T('srct')+'</div><div id="srcs" class="sub">…</div><p style="margin-top:12px">'+T('i3')+'</p><p><a href="/estado.html">'+T('st')+'</a></p>';b.innerHTML=o;fillSources()}
+ else if(k==='info'){$('sht').textContent=T('info');var o='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:38px;height:31px;display:block"><svg viewBox="4 2 26 21" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cc"><circle cx="10.5" cy="15.5" r="5.5"/><circle cx="16" cy="10.5" r="7.2"/><circle cx="22.5" cy="15" r="6"/><rect x="10.5" y="14" width="12" height="7"/></clipPath></defs><g clip-path="url(#cc)"><rect y="2" width="32" height="7" fill="#d52b1e"/><rect y="9" width="32" height="6" fill="#fff"/><rect y="15" width="32" height="8" fill="#0038a8"/></g><polygon points="16.40,9.50 17.02,11.25 18.87,11.30 17.40,12.42 17.93,14.20 16.40,13.15 14.87,14.20 15.40,12.42 13.93,11.30 15.78,11.25" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/></svg></span><div style="font:700 20px Bricolage Grotesque">Clima <span style="font-weight:500;color:var(--mu)">Paraguay</span></div></div><p>'+T('i1')+'</p><p>'+T('i2')+'</p><p>'+T('i4')+'</p>'+tgBox()+'<div class="sec">'+T('srct')+'</div><div id="srcs" class="sub">…</div><p style="margin-top:12px">'+T('i3')+'</p><p><a href="/estado.html">'+T('st')+'</a></p>';b.innerHTML=o;fillSources()}
  else{$('sht').textContent=T('reptitle');var o='<p>'+T('repp')+'</p><div class="rk">';KINDS.forEach(function(x){o+='<button data-k="'+x[0]+'"><span>'+kic(x[0])+'</span>'+T('rk_'+x[0])+'</button>'});b.innerHTML=o+'</div>'}
  $('sheet').className='glass open';
 }
@@ -551,7 +552,7 @@ function applyLang(){
 }
 
 /* ---------- init ---------- */
-map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[-58.2,-23.6],zoom:5.2,minZoom:3,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[-58.2,-23.6],zoom:5.2,minZoom:3.2,maxBounds:[[-88,-62],[-24,16]],attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation();
 $('pl').innerHTML=PLAYI;buildLuts();
 map.on('load',function(){
