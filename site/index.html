@@ -17,6 +17,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <style>
+/* LAYOUT RULES (all sheets/panels, ES and EN):
+ 1. Sheet content lives in .sb (padding 4/16/24). Nothing sets its own side margins.
+ 2. Vertical rhythm: 6px between a label and its content, 10px between text blocks, 20px before a footer note.
+ 3. .sb p overrides plain class selectors; any p with its own margin or color must be written as .sb p.cls.
+ 4. Muted notes: color var(--mu), 11.5px; footer notes get a top divider (.sb .disc).
+ 5. After any UI change check at 360px wide in ES and EN with the longest strings. */
 :root{--bg:#0b1018;--glass:rgba(13,19,29,.80);--line:rgba(255,255,255,.09);--tx:#e8eef7;--mu:#8c9cb2;--ac:#5cc8ff;--red:#ff5a5f;--ok:#46d39a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.35 'Instrument Sans',system-ui,sans-serif;overflow:hidden}
@@ -155,7 +161,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .fd{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.fd .ii svg{width:30px;height:30px;display:block}.fd b{font-size:14px}.fd .im{margin:2px 0;font-size:12px}.fd .ic{margin:2px 0;font-size:13px;word-break:break-word}
 .phb{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.08);font-weight:600;cursor:pointer;margin-bottom:8px}.phb input{display:none}#othi{width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 #drops{position:absolute;left:0;top:0;pointer-events:none}
-.disc{margin-top:14px;opacity:.75;font-size:11.5px;line-height:1.4}
+.sb .disc{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--mu);font-size:11.5px;line-height:1.45}.sb p.im{margin:6px 0;color:var(--mu)}.sb .fd p{margin:0}
 .gbt{display:flex;gap:8px}.gbt button{flex:1;padding:11px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:600}.gbt button:first-child{background:var(--ac);color:#05111b}}.hh.sv .pr,.hh.sv .tb.sm,.hh.sv .wl{font-size:10.5px;white-space:nowrap}.hh .pr{font-size:12px;color:var(--mu);font-weight:600}.hh .pr.on{color:#62c3ff}
 .hh .wk{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center}.hh .wk b{font-size:17px;font-weight:600}.hh .wk span{font-size:10.5px;color:var(--mu)}.hh .wk svg{width:30px;height:30px}.hh .wl{font-size:11px;font-weight:600;margin-top:2px}.hh .wc{display:block;margin-top:6px}
 #cbody .dr{grid-template-columns:62px 46px 34px 1fr 34px;padding:7px 0}#cbody .dr svg{width:28px;height:28px}
@@ -459,10 +465,7 @@ function updateArrow(){clearArrow();return;
  if(!ARR){var el=document.createElement('div');el.className='stm';ARR=new maplibregl.Marker({element:el}).setLngLat([lon1,lat1]).addTo(map)}
  ARR.getElement().textContent=txt;ARR.setLngLat([lon1,lat1])}
 var FOP=-1,FTS=0;
-function frkUpd(){if(!map.getLayer('frk-img'))return;var op=0;
- if(layer==='rain'&&map.getZoom()>=8.5&&CUR){var nx=GRID.nx,c=(-57.6-GRID.lon0)/GRID.step,r=(GRID.lat0+25.3)/GRID.step,c0=Math.floor(c),r0=Math.floor(r),fx=c-c0,fy=r-r0;
-  if(c0>=0&&r0>=0&&c0<nx-1&&r0<GRID.ny-1){var a=CUR[r0*nx+c0],b=CUR[r0*nx+c0+1],d=CUR[(r0+1)*nx+c0],e=CUR[(r0+1)*nx+c0+1];var rr=(a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy;op=Math.max(0,Math.min(1,(rr-12)/25))*.9}}
- if(layer==='rain'&&map.getZoom()>=8.5){var nS=Date.now()/1000;if(FL.some(function(x){return nS-x.t<10800&&x.lon>-57.83&&x.lon<-57.3&&x.lat>-25.48&&x.lat<-25.09}))op=Math.max(op,.7)}
+function frkUpd(){if(!map.getLayer('frk-img'))return;var op=0; /* modeled terrain risk is off: it does not match real flooding; only user marks (flg-glow) are shown */
  op=Math.round(op*20)/20;if(op===FOP)return;FOP=op;map.setLayoutProperty('frk-img','visibility',op>0?'visible':'none');map.setPaintProperty('frk-img','raster-opacity',op);if(op>0&&!FTS){FTS=1;toast(T('fl_zone'))}}
 function loadFlood(){fetch('/flood_risk.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(map.getSource('frk'))return;var b=j.bounds,co=[[b[0],b[3]],[b[2],b[3]],[b[2],b[1]],[b[0],b[1]]];map.addSource('frk',{type:'image',url:'/flood_risk.png?t='+encodeURIComponent(j.updated),coordinates:co});map.addLayer({id:'frk-img',type:'raster',source:'frk',layout:{visibility:'none'},paint:{'raster-opacity':0,'raster-resampling':'linear','raster-fade-duration':0}},map.getLayer('fl-bolt')?'fl-bolt':undefined);map.on('zoomend',refresh);FOP=-1;refresh()}).catch(function(){})}
 var CLD=null,CLV='';
