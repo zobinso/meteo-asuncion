@@ -76,16 +76,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .fab .bd.on{display:grid}
 .lang{height:32px;width:44px;border-radius:16px;font-size:12px;font-weight:600;display:grid;place-items:center}
 #tb{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100vw - 20px));padding:10px 12px}
-.tabs{display:flex;gap:2px;flex:1;justify-content:center;align-items:center}
-.r2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tabs{display:flex;gap:0;flex:none;justify-content:flex-start;align-items:center;margin-left:-7px}
+.r2{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
 .tabs button{flex:none;padding:4px 7px;background:none;color:var(--mu);font-weight:600;font-size:13px;border-radius:0}
 .tabs button.a{background:none;color:#fff;box-shadow:inset 0 -2px 0 var(--ac)}
 .mode{display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(255,255,255,.06);margin-bottom:8px}
 .mode button{flex:1;padding:6px 0;border-radius:99px;font-weight:700;font-size:13px;color:var(--mu)}
 .mode button.a{background:var(--ac);color:#05111b}
-.lgs{display:flex;flex-direction:column;gap:2px;flex:none;font-size:10.5px;line-height:1.25;color:var(--mu)}
-.lgs span{display:flex;align-items:center;gap:6px}
-.lgs b{display:inline-block;width:16px;height:10px;border-radius:3px;background:none;border:1.5px dashed #a9c0ff}
+.lgs{display:flex;flex-direction:row;align-items:center;gap:9px;flex:none;white-space:nowrap;font-size:10.5px;line-height:1.25;color:var(--mu)}
+.lgs span{display:flex;align-items:center;gap:4px}
+.lgs b{display:inline-block;width:13px;height:9px;border-radius:3px;background:none;border:1.5px dashed #a9c0ff}
 .lgs b.o{background:rgba(255,77,79,.1);border-color:#ff4d4f}
 .lgs b.f{background:none;border:0;width:auto;height:auto;color:#ffd84d;font-size:12px;line-height:1}
 .lgs b.f::before{content:'\26A1'}
@@ -206,7 +206,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var D={
-es:{m_now:'Ahora',m_fc:'Pronóstico',l_storm:'Tormenta · modelo',l_dmh:'Alerta DMH',l_fl:'Rayos · satélite',l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',m_t:'Temp.',m_r:'Lluvia',m_w:'Viento',h_t:'Condiciones',hs_t:'Temperatura (°C)',h_r:'Precipitación',hs_r:'Intensidad · Probabilidad de lluvia',h_w:'Viento',hs_w:'Velocidad (km/h) · Ráfagas',sc_r:'Escala diaria: 0–{v} mm',sc_w:'Viento máx. y ráfaga (km/h)',noal:'Sin alertas',dmh:'Aviso DMH',wal:'Viento fuerte',alerts:'Alertas',info:'Información',myloc:'Mi ubicación',near:'Cerca de',h24:'Próximas 24 horas',d7:'7 días',d16:'16 días',more:'Pronóstico extendido',less:'Ocultar',hum:'Humedad',wind:'Viento',gust:'Ráfagas',feels:'Sensación',prob:'Prob. de lluvia',srcst:'Estación {n} · hace {m} min',srcmo:'Modelo (sin estación cercana)',month:'Más allá de 16 días no existe pronóstico confiable; solo hay climatología.',load:'Cargando…',err:'No se pudo cargar el pronóstico.',nogrid:'Capas del modelo aún no disponibles.',
+es:{m_now:'Ahora',m_fc:'Pronóstico',l_storm:'Tormenta',l_dmh:'DMH',l_fl:'Rayos',l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',m_t:'Temp.',m_r:'Lluvia',m_w:'Viento',h_t:'Condiciones',hs_t:'Temperatura (°C)',h_r:'Precipitación',hs_r:'Intensidad · Probabilidad de lluvia',h_w:'Viento',hs_w:'Velocidad (km/h) · Ráfagas',sc_r:'Escala diaria: 0–{v} mm',sc_w:'Viento máx. y ráfaga (km/h)',noal:'Sin alertas',dmh:'Aviso DMH',wal:'Viento fuerte',alerts:'Alertas',info:'Información',myloc:'Mi ubicación',near:'Cerca de',h24:'Próximas 24 horas',d7:'7 días',d16:'16 días',more:'Pronóstico extendido',less:'Ocultar',hum:'Humedad',wind:'Viento',gust:'Ráfagas',feels:'Sensación',prob:'Prob. de lluvia',srcst:'Estación {n} · hace {m} min',srcmo:'Modelo (sin estación cercana)',month:'Más allá de 16 días no existe pronóstico confiable; solo hay climatología.',load:'Cargando…',err:'No se pudo cargar el pronóstico.',nogrid:'Capas del modelo aún no disponibles.',
  c_clear:'Despejado',c_part:'Parcialmente nublado',c_cloud:'Nublado',c_fog:'Niebla',c_dri:'Llovizna',c_rain:'Lluvia',c_show:'Chubascos',c_snow:'Nieve',c_storm:'Tormenta',
  sent:'Gracias, reporte enviado',geo:'Activa la ubicación para enviar un reporte',wait:'Espera un minuto antes de otro reporte',serr:'No se pudo enviar',
  rk_rain_light:'Llovizna',rk_rain_heavy:'Lluvia fuerte',rk_hail:'Granizo',rk_storm:'Tormenta',rk_wind:'Viento fuerte',rk_flood:'Inundación',rk_dry:'Sin lluvia',
@@ -216,7 +216,7 @@ es:{m_now:'Ahora',m_fc:'Pronóstico',l_storm:'Tormenta · modelo',l_dmh:'Alerta 
  i2:'Las alertas rojas solo se muestran para datos observados (estaciones de la DMH). El pronóstico del modelo no genera alertas rojas.',
  i3:'Capas de nubes, lluvia y ráfagas: modelo ECMWF IFS vía Open-Meteo (CC BY 4.0). Mapa: OpenFreeMap y OpenStreetMap. Observaciones: Dirección de Meteorología e Hidrología (DMH).',
  i4:'Los pronósticos propios todavía no se publican: primero se verifican en silencio durante meses.',st:'Estado de las fuentes de datos',upd:'Modelo actualizado',srct:'Fuentes de datos',s_dmh:'DMH · estaciones de Paraguay',s_aviation:'Aviación (METAR)',s_smn:'SMN Argentina · estaciones',s_goes_glm:'GOES · rayos (GLM)',s_goes_abi:'GOES · satélite (ABI)',s_model:'Modelo ECMWF (Open-Meteo)',s_reports:'Reportes de usuarios',act:'activa',ina:'sin datos recientes',ago:'hace {m} min',stn:'{a} de {b} estaciones',rep3:'{n} en las últimas 3 h',summ_rain:'Lluvia esperada hacia las {t}',summ_up:', hasta {v} mm',summ_none:'Sin lluvia prevista en las próximas 24 h',summ_gust:' Ráfagas de hasta {v} km/h previstas.',alb:'Alerta: viento de {k} km/h en {n}',noalb:'Sin alertas activas en esta zona',now:'Ahora',t_wind:'Viento',t_gust:'ráfagas {v} km/h',t_sun:'Sol',sunrise:'Amanecer',sunset:'Atardecer',t_feels:'Sensación térmica',f_same:'Similar a la temperatura real.',f_warm:'Se siente más cálida que la temperatura real.',f_cold:'Se siente más fría que la temperatura real.',t_uv:'Índice UV',uv0:'Bajo',uv1:'Moderado',uv2:'Alto',uv3:'Muy alto',uv4:'Extremo',t_pre:'Precipitación',p_last:'últimas 24 h',p_next:'Próximas 24 h: {v} mm',t_vis:'Visibilidad',v0:'Vista perfectamente despejada.',v1:'Buena visibilidad.',v2:'Visibilidad reducida por bruma.',v3:'Mala visibilidad.',t_pres:'Presión',plow:'Baja',phigh:'Alta',t_hum:'Humedad',dew:'El punto de rocío es {v}° ahora.',t_days:'Próximos 16 días',today:'Hoy',nr_up:'La máxima de hoy está {d}° por encima de lo normal para la fecha ({n}° en 1991-2020).',nr_dn:'La máxima de hoy está {d}° por debajo de lo normal para la fecha ({n}° en 1991-2020).',nr_eq:'La máxima de hoy es la normal para la fecha (cerca de {n}°, promedio 1991-2020).',wrec:'Viento fuerte reciente',albr:'Viento fuerte reciente: hasta {k} km/h en {n}',h_act:'Activas ahora',h_rec:'Recientes (últimas 4 horas)',h_arc:'Historial',tg_t:'Alertas y clima en Telegram',tg_b:'Avisos oficiales de la DMH, alertas de viento y el pronóstico del día, directo en tu teléfono.',tg_go:'Abrir el canal',tg_c:'Alertas en Telegram'},
-en:{m_now:'Now',m_fc:'Forecast',l_storm:'Storm · model',l_dmh:'DMH warning',l_fl:'Lightning · satellite',l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',m_t:'Temp',m_r:'Rain',m_w:'Wind',h_t:'Conditions',hs_t:'Temperature (°C)',h_r:'Precipitation',hs_r:'Intensity · Chance of rain',h_w:'Wind',hs_w:'Speed (km/h) · Gusts',sc_r:'Daily scale: 0–{v} mm',sc_w:'Max wind and gust (km/h)',noal:'No alerts',dmh:'DMH warning',wal:'Strong wind',alerts:'Alerts',info:'About',myloc:'My location',near:'Near',h24:'Next 24 hours',d7:'7 days',d16:'16 days',more:'Extended forecast',less:'Hide',hum:'Humidity',wind:'Wind',gust:'Gusts',feels:'Feels like',prob:'Rain chance',srcst:'Station {n} · {m} min ago',srcmo:'Model (no station nearby)',month:'Beyond 16 days there is no reliable forecast, only climatology.',load:'Loading…',err:'Could not load the forecast.',nogrid:'Model layers are not available yet.',
+en:{m_now:'Now',m_fc:'Forecast',l_storm:'Storm',l_dmh:'DMH',l_fl:'Lightning',l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',m_t:'Temp',m_r:'Rain',m_w:'Wind',h_t:'Conditions',hs_t:'Temperature (°C)',h_r:'Precipitation',hs_r:'Intensity · Chance of rain',h_w:'Wind',hs_w:'Speed (km/h) · Gusts',sc_r:'Daily scale: 0–{v} mm',sc_w:'Max wind and gust (km/h)',noal:'No alerts',dmh:'DMH warning',wal:'Strong wind',alerts:'Alerts',info:'About',myloc:'My location',near:'Near',h24:'Next 24 hours',d7:'7 days',d16:'16 days',more:'Extended forecast',less:'Hide',hum:'Humidity',wind:'Wind',gust:'Gusts',feels:'Feels like',prob:'Rain chance',srcst:'Station {n} · {m} min ago',srcmo:'Model (no station nearby)',month:'Beyond 16 days there is no reliable forecast, only climatology.',load:'Loading…',err:'Could not load the forecast.',nogrid:'Model layers are not available yet.',
  c_clear:'Clear',c_part:'Partly cloudy',c_cloud:'Cloudy',c_fog:'Fog',c_dri:'Drizzle',c_rain:'Rain',c_show:'Showers',c_snow:'Snow',c_storm:'Thunderstorm',
  sent:'Thanks, report sent',geo:'Turn on location to send a report',wait:'Wait a minute before another report',serr:'Could not send',
  rk_rain_light:'Light rain',rk_rain_heavy:'Heavy rain',rk_hail:'Hail',rk_storm:'Storm',rk_wind:'Strong wind',rk_flood:'Flooding',rk_dry:'Dry',
@@ -413,7 +413,7 @@ function setLayer(l){
  layer=l;var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
  var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#3b5fa6','#121f82','0.6','28+ mm/h'],gust:['#ffc800','#f000c8','45','100 km/h']}[l];
  $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)':l==='gust'?'linear-gradient(90deg,#ffc800,#ff8200,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
- $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.display=l==='rain'?'flex':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});refresh();
+ $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility=l==='rain'?'visible':'hidden';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});refresh();
 }
 
 /* ---------- weather card ---------- */
@@ -662,7 +662,7 @@ map.on('load',function(){
 });
 function addPy(before){
  fetch('/py.geojson').then(function(r){return r.json()}).then(function(f){
-  var ring=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0];PYR=ring;refresh();
+  var ring=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0];PYR=ring;buildMask(ring);refresh();
   map.addSource('pyd',{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]],ring]}}});
   map.addSource('pyb',{type:'geojson',data:f});
   map.addLayer({id:'py-dim',type:'fill',source:'pyd',paint:{'fill-color':'#04070c','fill-opacity':0}},before);
