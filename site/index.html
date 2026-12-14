@@ -362,6 +362,7 @@ function render(t){
  if(!G||!VM||!map.getSource('wxv'))return;var n=G.times.length;t=Math.max(0,Math.min(n-1,t));
  var i=Math.floor(t),w=t-i,j=Math.min(i+1,n-1),len=CUR.length,k;
  var fv=(layer==='rain'&&t<.6)?'visible':'none';if(fv!==FLV&&map.getLayer('fl-bolt')){FLV=fv;map.setLayoutProperty('fl-bolt','visibility',fv)}
+ var cv=(CLD&&layer==='rain'&&t<.6&&map.getLayer('cld-img'))?'sat':'mod';if(cv!==CLV){CLV=cv;if(map.getLayer('cld-img'))map.setLayoutProperty('cld-img','visibility',cv==='sat'?'visible':'none');['wx-fill','wx-line'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',cv==='sat'?'none':'visible')})}
  var A=G[layer][i],B=G[layer][j];for(k=0;k<len;k++)CUR[k]=A[k]*(1-w)+B[k]*w;
  fineFrom(CUR,VF);
  var L=LAYS[layer],feats=[];
@@ -400,6 +401,8 @@ function updateArrow(){
  var txt='+60 min · '+Math.round(km)+' km/h → '+dn;
  if(!ARR){var el=document.createElement('div');el.className='stm';ARR=new maplibregl.Marker({element:el}).setLngLat([lon1,lat1]).addTo(map)}
  ARR.getElement().textContent=txt;ARR.setLngLat([lon1,lat1])}
+var CLD=null,CLV='';
+function loadCloud(){fetch('/cloud.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var b=j.bounds,co=[[b[0],b[3]],[b[2],b[3]],[b[2],b[1]],[b[0],b[1]]],u='/cloud.png?t='+encodeURIComponent(j.t),s=map.getSource('cld');if(s)s.updateImage({url:u,coordinates:co});else{map.addSource('cld',{type:'image',url:u,coordinates:co});map.addLayer({id:'cld-img',type:'raster',source:'cld',paint:{'raster-opacity':.94,'raster-resampling':'linear','raster-fade-duration':0}},'wx-fill')}CLD=j;CLV='';refresh()}).catch(function(){})}
 function loadFlashes(){fetch('/flashes.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var f=(j.flashes||[]).filter(function(x){return x[3]<=40&&x[2]>=3}).map(function(x){return {type:'Feature',properties:{a:x[3],sz:+(.5+.1*Math.min(4,Math.log2(x[2]))).toFixed(2)},geometry:{type:'Point',coordinates:[x[1],x[0]]}}});if(map.getSource('fl'))map.getSource('fl').setData({type:'FeatureCollection',features:f})}).catch(function(){})}
 function refresh(){if(pendR)return;pendR=true;requestAnimationFrame(function(){pendR=false;render(Tt)})}
 function buildTicks(){var n=G.times.length,h='',f;try{f=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Asuncion',hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return}
@@ -662,7 +665,7 @@ map.on('load',function(){
   map.addLayer({id:'wx-bolt',type:'symbol',source:'wxb',layout:{'icon-image':'bolt','icon-size':['*',['get','sz'],['interpolate',['linear'],['zoom'],4,.2,8,.5]],'icon-allow-overlap':true,'icon-ignore-placement':true,'visibility':'none'},paint:{'icon-opacity':.8}});
   map.addSource('fl',{type:'geojson',data:EMPTY});map.addLayer({id:'fl-bolt',type:'symbol',source:'fl',layout:{'icon-image':'bolt','icon-size':.24,'icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-opacity':['interpolate',['linear'],['get','a'],0,.9,12,.5,40,.08]}});map.addSource('wxa',{type:'geojson',data:EMPTY});map.addLayer({id:'wx-arrow',type:'line',source:'wxa',layout:{'line-cap':'round'},paint:{'line-color':'#dfe8ff','line-width':2,'line-dasharray':[2,2]}});addPy(firstSym);addVec(firstSym);
   if(G){$('sl').max=G.times.length-1;buildTicks();setT(0);setLayer('rain')}else{toast(T('nogrid'))}
-  map.on('zoomend',renderReports);loadAlerts();loadNorms();setInterval(loadAlerts,120000);loadStations();loadAvisos();loadReports();setInterval(loadStations,300000);setInterval(loadAvisos,300000);setInterval(loadReports,60000);loadFlashes();setInterval(loadFlashes,60000);
+  map.on('zoomend',renderReports);loadAlerts();loadNorms();setInterval(loadAlerts,120000);loadStations();loadAvisos();loadReports();setInterval(loadStations,300000);setInterval(loadAvisos,300000);setInterval(loadReports,60000);loadFlashes();loadCloud();setInterval(loadCloud,300000);setInterval(loadFlashes,60000);
  });
  selectPoint(sel.lat,sel.lon,'city','Asunción',false);
 });
