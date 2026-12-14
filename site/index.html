@@ -204,6 +204,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .nrm{font-size:12.5px;color:#c5d0e0;margin:-6px 0 10px;line-height:1.4}
 .ch{padding:7px 8px 3px 12px}.ib{width:30px;height:30px}.pl{font-size:16px}#cbody{padding:0 12px 4px}.now{gap:8px}.now svg{width:42px;height:42px}.big{font-size:34px;letter-spacing:-.5px}.cond{font-size:13px}.sm{font-size:12.5px;margin:4px 0 0;line-height:1.35}.bn{padding:6px 10px;font-size:12px;margin:6px 0}.mh{margin:8px 0 6px}.mt{font-size:15px}.ms{font-size:11px}.sg button{width:34px;height:26px}.hh{width:42px;font-size:11.5px}.hh svg{width:22px;height:22px;margin:1px auto}.hh .tb{font-size:14.5px;margin-top:2px}.hh .pp{font-size:11px;min-height:14px;line-height:14px}.xb{padding:2px 0 6px}
 @media (max-width:520px){.big{font-size:32px}#card:not(.ex) #cbody{max-height:98px}}
+/* hourly strip: bigger rain chance, no scrollbar, peek of the next block when collapsed */
+#cbody .hs{gap:0;scrollbar-width:none;padding-bottom:0;margin-top:2px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+#cbody .hs::-webkit-scrollbar{display:none}
+#cbody .hh{width:54px}
+#cbody .hh .tt{font-size:12.5px;color:var(--mu);font-weight:600}
+#cbody .hh:first-child .tt{color:var(--tx)}
+#cbody .hh svg{width:32px;height:32px;margin:4px auto 3px}
+#cbody .hh .pp{height:21px;min-height:21px;line-height:21px;margin:0 auto;width:max-content;min-width:38px;padding:0 6px;border-radius:11px;font-size:13px;font-weight:700;color:#7fd2ff}
+#cbody .hh .pp.on{background:rgba(98,195,255,.16)}
+#cbody .hh .tb{font-size:18px;font-weight:600;margin-top:4px}
+#cbody .hh .pr{font-size:13px}
+#card:not(.ex) .xo{display:block;max-height:92px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 25%,transparent 100%);mask-image:linear-gradient(#000 25%,transparent 100%)}
+#card:not(.ex) #cbody .xo>.sec:first-child{margin:12px 0 4px}
+@media (max-width:520px){#card:not(.ex) #cbody{max-height:236px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}#card:not(.ex) .xo{display:none}#cbody .hh{width:50px}#cbody .hh svg{width:30px;height:30px}}
 </style></head><body>
 <h1 class="vh">Clima Paraguay: pronóstico del tiempo y alertas de tormenta</h1>
 <div id="map"></div>
@@ -578,7 +592,7 @@ function renderCard(){
  var rk=-1;for(var k=i0;k<Math.min(nh,i0+24);k++){if(((h.precipitation_probability[k]||0)>=50&&(h.precipitation[k]||0)>=.1)||(h.precipitation[k]||0)>=.5){rk=k;break}}
  var sm;if(rk>=0){var up=0;for(var q=rk;q<Math.min(nh,rk+6);q++)up+=h.precipitation[q]||0;sm=T('summ_rain',{t:h.time[rk].slice(11,16)})+(up>=.1?T('summ_up',{v:up.toFixed(1)}):'')+'.'}else sm=T('summ_none')+'.';
  var gm=0;for(var g=i0;g<Math.min(nh,i0+24);g++)gm=Math.max(gm,h.wind_gusts_10m[g]||0);if(gm>=70)sm+=T('summ_gust',{v:Math.round(gm)});
- var o='<div class="now">'+ic(c.weather_code,c.is_day)+'<div><div class="big">'+Math.round(temp)+'°</div><div class="cond">'+condTxt(c.weather_code)+'</div></div><div style="margin-left:auto;text-align:right"><div class="sub" style="font-size:11px;white-space:nowrap">'+T('prob')+'</div><div style="font:700 17px Bricolage Grotesque;color:var(--ac)">'+(pr==null?'–':pr+'%')+'</div></div></div>';
+ var o='<div class="now">'+ic(c.weather_code,c.is_day)+'<div><div class="big">'+Math.round(temp)+'°</div><div class="cond">'+condTxt(c.weather_code)+'</div></div><div style="margin-left:auto;text-align:right"><div class="sub" style="font-size:11px;white-space:nowrap">'+T('prob')+'</div><div style="font:700 28px/1 Bricolage Grotesque;color:var(--ac);margin-top:2px">'+(pr==null?'–':pr+'%')+'</div></div></div>';
  o+='<div class="sm">'+esc(sm)+'</div>';
  var al=computeAlert(),dm=dmhHere();
  o+='<div class="bn'+(al||dm?' on':'')+(al&&al.r&&!dm?' rec':'')+'">'+(dm?'&#9888; '+T('dmh')+': '+esc(dm.fenomeno)+(dm.hasta_utc?' &middot; '+T('al_until',{t:fmtL(dm.hasta_utc)}):''):(al?'&#9888; '+T(al.r?'albr':'alb',{k:Math.round(al.k),n:esc(al.n)}):T('noalb')))+'</div>';
@@ -594,7 +608,7 @@ function renderCard(){
   if(MODE==='r'){cell+='<div class="col"><i style="height:'+Math.min(100,Math.round(mm/4*100))+'%"></i></div><div class="pr'+(pp>0?' on':'')+'">'+(pp>0?ICD.replace('width="21" height="21"','width="10" height="12"')+' ':'')+pp+'%</div>'}
   else if(MODE==='w'){var a0=WS[Math.max(0,j-1)],a1=WS[j],a2=WS[Math.min(WS.length-1,j+1)],g0=WG[Math.max(0,j-1)],g1=WG[j],g2=WG[Math.min(WG.length-1,j+1)];
    cell+='<div class="wk"><b>'+Math.round(WS[j])+'</b><span>km/h</span></div><svg class="wc" viewBox="0 0 46 '+CH+'" width="46" height="'+CH+'"><path d="M0 '+yv((g0+g1)/2)+'L23 '+yv(g1)+'L46 '+yv((g1+g2)/2)+'V'+CH+'H0z" fill="rgba(110,210,130,.32)"/><path d="M0 '+yv((a0+a1)/2)+'L23 '+yv(a1)+'L46 '+yv((a1+a2)/2)+'" fill="none" stroke="#5fd0c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
-  else{var rw=pp>=20&&(mm>=.1||pp>=40);cell+=ic(h.weather_code[k2],h.is_day[k2])+'<div class="pp">'+(rw?pp+'%':'&nbsp;')+'</div><div class="tb">'+Math.round(h.temperature_2m[k2])+'°</div>'}
+  else{var rw=pp>=20&&(mm>=.1||pp>=40);cell+=ic(h.weather_code[k2],h.is_day[k2])+'<div class="pp'+(rw?' on':'')+'">'+(rw?pp+'%':'')+'</div><div class="tb">'+Math.round(h.temperature_2m[k2])+'°</div>'}
   o+=cell+'</div>';
   EV.forEach(function(ev){if(ev[0].slice(0,13)===h.time[k2].slice(0,13)){var lb=T(ev[1]?'sunrise':'sunset');o+='<div class="hh sv"><div class="tt">'+ev[0].slice(11,16)+'</div>'+(MODE==='r'?'<div class="col nb">'+sunEvt(ev[1])+'</div><div class="pr">'+lb+'</div>':MODE==='w'?'<div class="wk">'+sunEvt(ev[1])+'</div><div class="wl">'+lb+'</div>':sunEvt(ev[1])+'<div class="pp">&nbsp;</div><div class="tb sm">'+lb+'</div>')+'</div>'}});
  }
