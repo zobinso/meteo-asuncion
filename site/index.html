@@ -136,6 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .sunr{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}.sunr b{display:block;font:700 20px 'Bricolage Grotesque'}
 .ib{width:30px;height:30px}.ib svg{width:16px;height:16px}.bn:not(.on){display:none}.xo>.bn.on{margin-top:2px}.rk span svg{width:34px;height:34px;display:block}.rm svg{width:19px;height:19px;display:block}.rm{font-size:0}.now svg{width:72px;height:72px}.dr svg{width:26px;height:26px}.hh svg{width:30px;height:30px}.sunsv{width:100%;height:auto;display:block;margin:2px 0 0}
 .tgb{display:flex;gap:12px;align-items:center;margin:12px 0;padding:12px;border-radius:14px;background:rgba(92,200,255,.12);color:#e8eef7;text-decoration:none;font-size:13px;flex-wrap:wrap}.tgb svg{flex:none;color:#5cc8ff}.tgb span{flex:1;min-width:150px}.tgb i{font-style:normal;font-weight:700;color:#5cc8ff}
+.rw{width:0;height:0}.rm{transform-origin:center}.chip.rec{background:rgba(255,164,58,.2);color:#ffc27a}.chip.rec i{background:#ffa43a}.bn.on.rec{background:rgba(255,164,58,.22)}.al.active{border-left:3px solid #ff5a5f;padding-left:9px}.al.recent{border-left:3px solid #ffa43a;padding-left:9px}.al.archived{opacity:.55}.mu2{color:var(--mu);font-size:12px}.br{padding:12px 16px 0}.ch{padding:8px 12px 10px 14px;border-bottom:1px solid rgba(255,255,255,.07)}#cbody{padding:12px 16px 8px}.now{padding:0 0 4px}.sm{margin:10px 0 2px;line-height:1.4}.src{margin:4px 0 12px}.hs{border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:2px}
 </style></head><body>
 <h1 class="vh">Clima Paraguay: pronóstico del tiempo y alertas de tormenta</h1>
 <div id="map"></div>
@@ -177,7 +178,7 @@ es:{l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',report:'¿Qué ves?',noal:
  i1:'Clima Paraguay es un proyecto sin fines de lucro: mapa del tiempo y alertas de tormenta para Paraguay.',
  i2:'Las alertas rojas solo se muestran para datos observados (estaciones de la DMH). El pronóstico del modelo no genera alertas rojas.',
  i3:'Capas de nubes, lluvia y ráfagas: modelo ECMWF IFS vía Open-Meteo (CC BY 4.0). Mapa: OpenFreeMap y OpenStreetMap. Observaciones: Dirección de Meteorología e Hidrología (DMH).',
- i4:'Los pronósticos propios todavía no se publican: primero se verifican en silencio durante meses.',st:'Estado de las fuentes de datos',upd:'Modelo actualizado',srct:'Fuentes de datos',s_dmh:'DMH · estaciones de Paraguay',s_aviation:'Aviación (METAR)',s_smn:'SMN Argentina · estaciones',s_goes_glm:'GOES · rayos (GLM)',s_goes_abi:'GOES · satélite (ABI)',s_model:'Modelo ECMWF (Open-Meteo)',s_reports:'Reportes de usuarios',act:'activa',ina:'sin datos recientes',ago:'hace {m} min',stn:'{a} de {b} estaciones',rep3:'{n} en las últimas 3 h',summ_rain:'Lluvia esperada hacia las {t}',summ_up:', hasta {v} mm',summ_none:'Sin lluvia prevista en las próximas 24 h',summ_gust:' Ráfagas de hasta {v} km/h previstas.',alb:'Alerta: viento de {k} km/h en {n}',noalb:'Sin alertas activas en esta zona',now:'Ahora',t_wind:'Viento',t_gust:'ráfagas {v} km/h',t_sun:'Sol',sunrise:'Amanecer',sunset:'Atardecer',t_feels:'Sensación térmica',f_same:'Similar a la temperatura real.',f_warm:'Se siente más cálida que la temperatura real.',f_cold:'Se siente más fría que la temperatura real.',t_uv:'Índice UV',uv0:'Bajo',uv1:'Moderado',uv2:'Alto',uv3:'Muy alto',uv4:'Extremo',t_pre:'Precipitación',p_last:'últimas 24 h',p_next:'Próximas 24 h: {v} mm',t_vis:'Visibilidad',v0:'Vista perfectamente despejada.',v1:'Buena visibilidad.',v2:'Visibilidad reducida por bruma.',v3:'Mala visibilidad.',t_pres:'Presión',plow:'Baja',phigh:'Alta',t_hum:'Humedad',dew:'El punto de rocío es {v}° ahora.',t_days:'Próximos 16 días',today:'Hoy',tg_t:'Alertas y clima en Telegram',tg_b:'Avisos oficiales de la DMH, alertas de viento y el pronóstico del día, directo en tu teléfono.',tg_go:'Abrir el canal'},
+ i4:'Los pronósticos propios todavía no se publican: primero se verifican en silencio durante meses.',st:'Estado de las fuentes de datos',upd:'Modelo actualizado',srct:'Fuentes de datos',s_dmh:'DMH · estaciones de Paraguay',s_aviation:'Aviación (METAR)',s_smn:'SMN Argentina · estaciones',s_goes_glm:'GOES · rayos (GLM)',s_goes_abi:'GOES · satélite (ABI)',s_model:'Modelo ECMWF (Open-Meteo)',s_reports:'Reportes de usuarios',act:'activa',ina:'sin datos recientes',ago:'hace {m} min',stn:'{a} de {b} estaciones',rep3:'{n} en las últimas 3 h',summ_rain:'Lluvia esperada hacia las {t}',summ_up:', hasta {v} mm',summ_none:'Sin lluvia prevista en las próximas 24 h',summ_gust:' Ráfagas de hasta {v} km/h previstas.',alb:'Alerta: viento de {k} km/h en {n}',noalb:'Sin alertas activas en esta zona',now:'Ahora',t_wind:'Viento',t_gust:'ráfagas {v} km/h',t_sun:'Sol',sunrise:'Amanecer',sunset:'Atardecer',t_feels:'Sensación térmica',f_same:'Similar a la temperatura real.',f_warm:'Se siente más cálida que la temperatura real.',f_cold:'Se siente más fría que la temperatura real.',t_uv:'Índice UV',uv0:'Bajo',uv1:'Moderado',uv2:'Alto',uv3:'Muy alto',uv4:'Extremo',t_pre:'Precipitación',p_last:'últimas 24 h',p_next:'Próximas 24 h: {v} mm',t_vis:'Visibilidad',v0:'Vista perfectamente despejada.',v1:'Buena visibilidad.',v2:'Visibilidad reducida por bruma.',v3:'Mala visibilidad.',t_pres:'Presión',plow:'Baja',phigh:'Alta',t_hum:'Humedad',dew:'El punto de rocío es {v}° ahora.',t_days:'Próximos 16 días',today:'Hoy',wrec:'Viento fuerte reciente',albr:'Viento fuerte reciente: hasta {k} km/h en {n}',h_act:'Activas ahora',h_rec:'Recientes (últimas 4 horas)',h_arc:'Historial',tg_t:'Alertas y clima en Telegram',tg_b:'Avisos oficiales de la DMH, alertas de viento y el pronóstico del día, directo en tu teléfono.',tg_go:'Abrir el canal'},
 en:{l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',noal:'No alerts',dmh:'DMH warning',wal:'Strong wind',alerts:'Alerts',info:'About',myloc:'My location',near:'Near',h24:'Next 24 hours',d7:'7 days',d16:'16 days',more:'Extended forecast',less:'Hide',hum:'Humidity',wind:'Wind',gust:'Gusts',feels:'Feels like',prob:'Rain chance',srcst:'Station {n} · {m} min ago',srcmo:'Model (no station nearby)',month:'Beyond 16 days there is no reliable forecast, only climatology.',load:'Loading…',err:'Could not load the forecast.',nogrid:'Model layers are not available yet.',
  c_clear:'Clear',c_part:'Partly cloudy',c_cloud:'Cloudy',c_fog:'Fog',c_dri:'Drizzle',c_rain:'Rain',c_show:'Showers',c_snow:'Snow',c_storm:'Thunderstorm',
  sent:'Thanks, report sent',geo:'Turn on location to send a report',wait:'Wait a minute before another report',serr:'Could not send',
@@ -187,7 +188,7 @@ en:{l_cloud:'Clouds',l_rain:'Rain',l_gust:'Gusts',report:'What do you see?',noal
  i1:'Clima Paraguay is a non-profit project: a weather map and storm alerts for Paraguay.',
  i2:'Red alerts are shown only for observed data (DMH stations). The model forecast never raises a red alert.',
  i3:'Cloud, rain and gust layers: ECMWF IFS model via Open-Meteo (CC BY 4.0). Map: OpenFreeMap and OpenStreetMap. Observations: Dirección de Meteorología e Hidrología (DMH).',
- i4:'Our own forecasts are not published yet: they are verified silently for months first.',st:'Data source status',upd:'Model updated',srct:'Data sources',s_dmh:'DMH · Paraguay stations',s_aviation:'Aviation (METAR)',s_smn:'SMN Argentina · stations',s_goes_glm:'GOES · lightning (GLM)',s_goes_abi:'GOES · satellite (ABI)',s_model:'ECMWF model (Open-Meteo)',s_reports:'User reports',act:'active',ina:'no recent data',ago:'{m} min ago',stn:'{a} of {b} stations',rep3:'{n} in the last 3 h',summ_rain:'Rain expected around {t}',summ_up:', up to {v} mm',summ_none:'No rain expected in the next 24 hours',summ_gust:' Gusts up to {v} km/h expected.',alb:'Alert: wind {k} km/h at {n}',noalb:'No active alerts in this area',now:'Now',t_wind:'Wind',t_gust:'gusts {v} km/h',t_sun:'Sun',sunrise:'Sunrise',sunset:'Sunset',t_feels:'Feels like',f_same:'Similar to the actual temperature.',f_warm:'Feels warmer than the actual temperature.',f_cold:'Feels cooler than the actual temperature.',t_uv:'UV index',uv0:'Low',uv1:'Moderate',uv2:'High',uv3:'Very high',uv4:'Extreme',t_pre:'Precipitation',p_last:'in the last 24 h',p_next:'Expected next 24 h: {v} mm',t_vis:'Visibility',v0:'Perfectly clear view.',v1:'Clear view.',v2:'Reduced visibility, hazy.',v3:'Poor visibility.',t_pres:'Pressure',plow:'Low',phigh:'High',t_hum:'Humidity',dew:'The dew point is {v}° right now.',t_days:'Next 16 days',today:'Today',tg_t:'Alerts and weather on Telegram',tg_b:'Official DMH warnings, wind alerts and the daily forecast, straight to your phone.',tg_go:'Open the channel'}};
+ i4:'Our own forecasts are not published yet: they are verified silently for months first.',st:'Data source status',upd:'Model updated',srct:'Data sources',s_dmh:'DMH · Paraguay stations',s_aviation:'Aviation (METAR)',s_smn:'SMN Argentina · stations',s_goes_glm:'GOES · lightning (GLM)',s_goes_abi:'GOES · satellite (ABI)',s_model:'ECMWF model (Open-Meteo)',s_reports:'User reports',act:'active',ina:'no recent data',ago:'{m} min ago',stn:'{a} of {b} stations',rep3:'{n} in the last 3 h',summ_rain:'Rain expected around {t}',summ_up:', up to {v} mm',summ_none:'No rain expected in the next 24 hours',summ_gust:' Gusts up to {v} km/h expected.',alb:'Alert: wind {k} km/h at {n}',noalb:'No active alerts in this area',now:'Now',t_wind:'Wind',t_gust:'gusts {v} km/h',t_sun:'Sun',sunrise:'Sunrise',sunset:'Sunset',t_feels:'Feels like',f_same:'Similar to the actual temperature.',f_warm:'Feels warmer than the actual temperature.',f_cold:'Feels cooler than the actual temperature.',t_uv:'UV index',uv0:'Low',uv1:'Moderate',uv2:'High',uv3:'Very high',uv4:'Extreme',t_pre:'Precipitation',p_last:'in the last 24 h',p_next:'Expected next 24 h: {v} mm',t_vis:'Visibility',v0:'Perfectly clear view.',v1:'Clear view.',v2:'Reduced visibility, hazy.',v3:'Poor visibility.',t_pres:'Pressure',plow:'Low',phigh:'High',t_hum:'Humidity',dew:'The dew point is {v}° right now.',t_days:'Next 16 days',today:'Today',wrec:'Recent strong wind',albr:'Recent strong wind: up to {k} km/h at {n}',h_act:'Active now',h_rec:'Recent (last 4 hours)',h_arc:'History',tg_t:'Alerts and weather on Telegram',tg_b:'Official DMH warnings, wind alerts and the daily forecast, straight to your phone.',tg_go:'Open the channel'}};
 var lang=(function(){try{var s=localStorage.getItem('cp_lang');if(s==='es'||s==='en')return s}catch(e){}return /^es/i.test(navigator.language||'')?'es':'en'})();
 function T(k,r){var s=(D[lang][k]!==undefined?D[lang][k]:k);if(r){for(var x in r)s=s.replace('{'+x+'}',r[x])}return s}
 var CITIES=[['Asunción',-25.2637,-57.5759],['Ciudad del Este',-25.5097,-54.6111],['Encarnación',-27.3306,-55.8667],['Pedro Juan Caballero',-22.5472,-55.7333],['Concepción',-23.4064,-57.4344],['Villarrica',-25.75,-56.4333],['Coronel Oviedo',-25.45,-56.44],['Caacupé',-25.3856,-57.1428],['San Lorenzo',-25.34,-57.5083],['Luque',-25.2667,-57.4833],['Pilar',-26.8667,-58.3],['Salto del Guairá',-24.05,-54.3],['Caazapá',-26.2,-56.3667],['San Juan Bautista',-26.6667,-57.15],['Paraguarí',-25.6167,-57.15],['San Pedro',-24.0833,-57.0833],['Villa Hayes',-25.0975,-57.5236],['Filadelfia',-22.35,-60.0333],['Mariscal Estigarribia',-22.0167,-60.6167],['Fuerte Olimpo',-21.0417,-57.8667],['Bahía Negra',-20.2333,-58.1667],['Formosa',-26.1775,-58.1781],['Resistencia',-27.4606,-58.9839],['Corrientes',-27.4692,-58.8306],['Posadas',-27.3671,-55.8961],['Puerto Iguazú',-25.5991,-54.5736]];
@@ -218,15 +219,17 @@ function ic(code,day){
 }
 function kic(k){
  var s;
- if(k==='rain_light')s=cld('#a9b8cd','translate(0 -3)')+drops(2,'#4fb8ff',37);
- else if(k==='rain_heavy')s=cld('#7b8aa3','translate(0 -6)')+drops(3,'#4fb8ff',32)+'<g stroke="#4fb8ff" stroke-width="3" stroke-linecap="round"><path d="M17 41l-2.2 5M26 41l-2.2 5M35 41l-2.2 5"/></g>';
+ if(k==='rain_light')s=umb('#4fb8ff');
+ else if(k==='rain_heavy')s=umb('#2f7fd6')+'<g stroke="#4fb8ff" stroke-width="3" stroke-linecap="round"><path d="M33 32l-2 6M40 32l-2 6"/></g>';
+ else if(k==='rain_old')s=cld('#7b8aa3','translate(0 -6)')+drops(3,'#4fb8ff',32)+'<g stroke="#4fb8ff" stroke-width="3" stroke-linecap="round"><path d="M17 41l-2.2 5M26 41l-2.2 5M35 41l-2.2 5"/></g>';
  else if(k==='hail')s=cld('#7b8aa3','translate(0 -5)')+'<g fill="#fff"><circle cx="15" cy="38" r="3"/><circle cx="24" cy="43" r="3"/><circle cx="33" cy="38" r="3"/></g>';
  else if(k==='storm')s=cld('#6f7e96','translate(0 -4)')+bolt();
  else if(k==='wind')s='<g fill="none" stroke="#a9d4ff" stroke-width="3" stroke-linecap="round"><path d="M6 17h22a5 5 0 1 0-5-5"/><path d="M6 25h30a5 5 0 1 1-5 5"/><path d="M6 33h16"/></g>';
  else if(k==='flood')s='<g fill="none" stroke="#4fb8ff" stroke-width="3.2" stroke-linecap="round"><path d="M5 16q4.75-5 9.5 0t9.5 0 9.5 0 9.5 0"/><path d="M5 25q4.75-5 9.5 0t9.5 0 9.5 0 9.5 0"/><path d="M5 34q4.75-5 9.5 0t9.5 0 9.5 0 9.5 0"/></g>';
- else s=sunG(24,24,8.5,1.2);
+ else s='<path d="M24 5c5 7 8 15 7 23H17c-1-8 2-16 7-23z" fill="#a9d4ff"/><path d="M24 28v12a3.5 3.5 0 0 0 7 0" fill="none" stroke="#e8eef7" stroke-width="3" stroke-linecap="round"/><path d="M24 5v23" stroke="#6fa8dc" stroke-width="1.5"/>';
  return SV(s);
 }
+function umb(col){return '<path d="M4 26a20 20 0 0 1 40 0z" fill="'+col+'"/><path d="M24 26v12a4 4 0 0 1-8 0" fill="none" stroke="#e8eef7" stroke-width="3" stroke-linecap="round"/><path d="M24 6V3" stroke="#e8eef7" stroke-width="3" stroke-linecap="round"/>'}
 function condTxt(c){return T('c_'+wk(c))}
 
 /* ---------- state ---------- */
@@ -360,9 +363,29 @@ function loadAvisos(){
   renderChip();if(F)renderCard();if(sheetK==='alerts')openSheet('alerts');
  }).catch(function(){})
 }
+var ALG=null;
+function fmtL(u){return new Date(u).toLocaleString(lang==='es'?'es-PY':'en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
+function windAl(){return ALG?ALG.wind.filter(function(w){return w.status!=='archived'}):null}
+function paintAl(){var ws=windAl()||[];if(!ALG&&map.getSource('al'))map.getSource('al').setData({type:'FeatureCollection',features:ws.map(function(w){return {type:'Feature',geometry:{type:'Point',coordinates:[w.lon,w.lat]},properties:{st:w.status}}})});
+ var n=ws.filter(function(w){return w.status==='active'}).length;$('bd').textContent=ws.length;$('bd').className='bd'+(n?' on':'')}
+function loadAlerts(){fetch('/alerts.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){ALG=j;paintAl();renderChip();if(F)renderCard();if(sheetK==='alerts')openSheet('alerts')}).catch(function(){})}
+function alertsHtml(){
+ var o='',L=[];
+ if(ALG){ALG.wind.forEach(function(w){L.push({s:w.status,t:w.last_utc,h:'<b>'+w.peak_kmh+' km/h</b> · '+esc(w.name||w.city)+'<br><span class="mu2">'+fmtL(w.start_utc)+' - '+fmtL(w.last_utc)+'</span>'})});
+  ALG.dmh.forEach(function(a){L.push({s:a.status,t:a.emision_utc,h:'<b>DMH</b> · '+esc(a.fenomeno)+'<br><span class="mu2">'+esc(a.deps_text)+' · '+esc(a.fecha+' '+a.hora)+'</span>'})})}
+ else{S.forEach(function(s){if(s.w!=null&&s.w*3.6>=50&&(s.age==null||s.age<=90))L.push({s:'active',t:'',h:'<b>'+Math.round(s.w*3.6)+' km/h</b> · '+esc(s.nombre)})})}
+ if(!L.some(function(x){return x.s==='active'}))o+='<p>'+T('noalc')+'</p>';
+ [['active','h_act'],['recent','h_rec'],['archived','h_arc']].forEach(function(g){var xs=L.filter(function(x){return x.s===g[0]}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,40);if(!xs.length)return;o+='<div class="sec">'+T(g[1])+'</div>';xs.forEach(function(x){o+='<div class="al '+g[0]+'">'+x.h+'</div>'})});
+ return o+'<div class="al"><p style="margin:0">'+T('off')+' <a href="https://www.meteorologia.gov.py/" target="_blank" rel="noopener">meteorologia.gov.py</a></p></div>';
+}
 function computeAlert(){
+ var ws=windAl();
+ if(ws){var on=null;ws.forEach(function(w){if(hav(sel.lat,sel.lon,w.lat,w.lon)>=100)return;var r=w.status==='recent';if(!on||(on.r&&!r)||(on.r===r&&w.peak_kmh>on.k))on={k:w.peak_kmh,n:w.name||w.city,r:r}});return on}
+ return computeAlertOld();
+}
+function computeAlertOld(){
  var on=null;S.forEach(function(s){if(s.w==null)return;if(s.age!=null&&s.age>90)return;var kmh=s.w*3.6;if(kmh>=50&&hav(sel.lat,sel.lon,s.lat,s.lon)<100){if(!on||kmh>on.k)on={k:kmh,n:s.nombre}}});return on}
-function renderChip(){var a=computeAlert(),dm=dmhHere();$('chip').className='chip'+(a||dm?' on':'');$('chipt').textContent=dm?T('dmh'):(a?T('wal')+' '+Math.round(a.k)+' km/h':T('noal'))}
+function renderChip(){var a=computeAlert(),dm=dmhHere();$('chip').className='chip'+(a||dm?' on':'')+(a&&a.r&&!dm?' rec':'');$('chipt').textContent=dm?T('dmh'):(a?T(a.r?'wrec':'wal')+' '+Math.round(a.k)+' km/h':T('noal'))}
 function hLabel(s){return s.slice(11,13)}
 function arrowSvg(dir,sz,col){return '<svg viewBox="0 0 10 10" width="'+sz+'" height="'+sz+'" style="transform:rotate('+Math.round((dir+180)%360)+'deg);flex:none"><path d="M5 .8L8.6 9.2L5 7.2L1.4 9.2z" fill="'+col+'"/></svg>'}
 function compass(dir,spd){
@@ -406,10 +429,10 @@ function renderCard(){
  var o='<div class="now">'+ic(c.weather_code,c.is_day)+'<div><div class="big">'+Math.round(temp)+'°</div><div class="cond">'+condTxt(c.weather_code)+'</div></div><div style="margin-left:auto;text-align:right"><div class="sub">'+T('prob')+'</div><div style="font:700 22px Bricolage Grotesque;color:var(--ac)">'+(pr==null?'–':pr+'%')+'</div></div></div>';
  o+='<div class="sm">'+esc(sm)+'</div><div class="src">'+esc(src)+'</div>';
  var al=computeAlert(),dm=dmhHere();
- o+='<div class="xo"><div class="bn'+(al||dm?' on':'')+'">'+(dm?'&#9888; '+T('dmh')+': '+esc(dm.fenomeno):(al?'&#9888; '+T('alb',{k:Math.round(al.k),n:esc(al.n)}):T('noalb')))+'</div>';
+ o+='<div class="bn'+(al||dm?' on':'')+(al&&al.r&&!dm?' rec':'')+'">'+(dm?'&#9888; '+T('dmh')+': '+esc(dm.fenomeno):(al?'&#9888; '+T(al.r?'albr':'alb',{k:Math.round(al.k),n:esc(al.n)}):T('noalb')))+'</div>';
  o+='<div class="hs">';
  for(var k2=i0;k2<i0+24&&k2<nh;k2++){var pp=h.precipitation_probability[k2],mm=h.precipitation[k2]||0;o+='<div class="hh"><div class="tt">'+(k2===i0?T('now'):h.time[k2].slice(11,13))+'</div>'+ic(h.weather_code[k2],h.is_day[k2])+'<div class="tt">'+Math.round(h.temperature_2m[k2])+'°</div><div class="pp">'+(pp>0?pp+'%':'')+'</div><div class="bar"><i style="height:'+Math.min(26,Math.round(mm*8))+'px"></i></div><div class="mm">'+(mm>=.1?mm.toFixed(1):'')+'</div><div class="wd">'+arrowSvg(h.wind_direction_10m[k2]||0,9,'#8c9cb2')+Math.round(h.wind_speed_10m[k2]||0)+'</div></div>'}
- o+='</div><div class="sec">'+T('t_days')+'</div>';
+ o+='</div><div class="xo"><div class="sec">'+T('t_days')+'</div>';
  var mn=1e9,mx=-1e9;for(var d0=dT;d0<dl.time.length;d0++){mn=Math.min(mn,dl.temperature_2m_min[d0]);mx=Math.max(mx,dl.temperature_2m_max[d0])}
  var l=lang==='es'?'es-PY':'en-GB';
  for(var d=dT;d<dl.time.length;d++){var lo=dl.temperature_2m_min[d],hi=dl.temperature_2m_max[d],a1=(lo-mn)/(mx-mn||1)*100,b1=(hi-mn)/(mx-mn||1)*100;var nm=d===dT?T('today'):new Intl.DateTimeFormat(l,{weekday:'short',day:'numeric'}).format(new Date(dl.time[d]+'T12:00:00'));
@@ -466,7 +489,7 @@ function loadStations(){
   if(map.getSource('st'))map.getSource('st').setData({type:'FeatureCollection',features:fs});
   var al=S.filter(function(s){return s.w!=null&&s.w*3.6>=50&&(s.age==null||s.age<=90)});
   if(map.getSource('al'))map.getSource('al').setData({type:'FeatureCollection',features:al.map(function(s){return {type:'Feature',geometry:{type:'Point',coordinates:[s.lon,s.lat]},properties:{}}})});
-  $('bd').textContent=al.length;$('bd').className='bd'+(al.length?' on':'');
+  if(!ALG){$('bd').textContent=al.length;$('bd').className='bd'+(al.length?' on':'')}
   renderChip();if(F)renderCard();if(sheetK==='alerts')openSheet('alerts');
  }).catch(function(){})
 }
@@ -477,10 +500,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clear
 var KINDS=[['rain_light'],['rain_heavy'],['hail'],['storm'],['wind'],['flood'],['dry']];
 function openSheet(k){
  sheetK=k;var b=$('shb');
- if(k==='alerts'){$('sht').textContent=T('alerts');var al=S.filter(function(s){return s.w!=null&&s.w*3.6>=50&&(s.age==null||s.age<=90)}).sort(function(a,b){return b.w-a.w});
-  var o=tgBox()+'<p>'+(al.length?T('alc'):T('noalc'))+'</p>';al.forEach(function(s){o+='<div class="al"><b>'+Math.round(s.w*3.6)+' km/h</b> · '+esc(s.nombre)+'</div>'});
-  AV.forEach(function(a){o+='<div class="al"><b>DMH</b> · '+esc(a.fenomeno)+'<br><span style="color:var(--mu)">'+esc(a.deps_text)+' · '+esc(a.fecha+' '+a.hora)+'</span></div>'});
-  o+='<div class="al"><p style="margin:0">'+T('off')+' <a href="https://www.meteorologia.gov.py/" target="_blank" rel="noopener">meteorologia.gov.py</a></p></div>';b.innerHTML=o}
+ if(k==='alerts'){$('sht').textContent=T('alerts');b.innerHTML=tgBox()+alertsHtml()}
  else if(k==='info'){$('sht').textContent=T('info');var o='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:30px;display:block"><svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="d"><path d="M12 1C12 1 3 12 3 19a9 9 0 0 0 18 0C21 12 12 1 12 1z"/></clipPath></defs><g clip-path="url(#d)"><rect width="24" height="13" fill="#d52b1e"/><rect y="13" width="24" height="8" fill="#fff"/><rect y="21" width="24" height="9" fill="#0038a8"/></g><polygon points="12,13.8 12.76,15.95 15.04,16 13.24,17.4 13.88,19.6 12,18.3 10.12,19.6 10.76,17.4 8.96,16 11.24,15.95" fill="#f5c400" stroke="#a67c00" stroke-width=".25"/></svg></span><div style="font:700 20px Bricolage Grotesque">Clima <span style="font-weight:500;color:var(--mu)">Paraguay</span></div></div><p>'+T('i1')+'</p><p>'+T('i2')+'</p><p>'+T('i4')+'</p>'+tgBox()+'<div class="sec">'+T('srct')+'</div><div id="srcs" class="sub">…</div><p style="margin-top:12px">'+T('i3')+'</p><p><a href="/estado.html">'+T('st')+'</a></p>';b.innerHTML=o;fillSources()}
  else{$('sht').textContent=T('reptitle');var o='<p>'+T('repp')+'</p><div class="rk">';KINDS.forEach(function(x){o+='<button data-k="'+x[0]+'"><span>'+kic(x[0])+'</span>'+T('rk_'+x[0])+'</button>'});b.innerHTML=o+'</div>'}
  $('sheet').className='glass open';
@@ -508,11 +528,10 @@ var RP=[];
 function loadReports(){fetch('/api/reports').then(function(r){return r.json()}).then(function(j){RP=j.reports||[];renderReports()}).catch(function(){})}
 function renderReports(){
  rmk.forEach(function(m){m.remove()});rmk=[];
- var z=map.getZoom(),cell=Math.max(.04,.35/Math.pow(2,Math.max(0,z-5)));
- var em={rain_light:'&#9748;',rain_heavy:'&#9748;',hail:'&#129482;',storm:'&#9928;',wind:'&#128168;',flood:'&#127754;',dry:'&#9728;'};
+ var z=map.getZoom(),cell=Math.max(.008,.16/Math.pow(2,Math.max(0,z-5))),sc=Math.max(.3,Math.min(1,(z-4)/4));
  var now=Date.now()/1000,cells={};
  RP.forEach(function(r){var key=Math.floor(r.lat/cell)+':'+Math.floor(r.lon/cell);var c=cells[key];if(!c){c=cells[key]={n:0,top:r}}c.n++;if(r.t>c.top.t)c.top=r});
- Object.keys(cells).forEach(function(k){var c=cells[k],r=c.top,e=document.createElement('div');e.className='rm'+(r.k==='rain_heavy'?' hv':'');e.style.opacity=Math.max(.45,1-((now-r.t)/60)/240);e.innerHTML=kic(r.k)+(c.n>1?'<b>'+c.n+'</b>':'');e.title=T('rk_'+r.k)+' · '+Math.round((now-r.t)/60)+' min';rmk.push(new maplibregl.Marker({element:e}).setLngLat([r.lon,r.lat]).addTo(map))});
+ Object.keys(cells).forEach(function(k){var c=cells[k],r=c.top,e=document.createElement('div');e.className='rw';e.style.opacity=Math.max(.45,1-((now-r.t)/60)/240);e.innerHTML='<div class="rm'+(r.k==='rain_heavy'?' hv':'')+(r.k==='dry'?' dr0':'')+'" style="transform:scale('+sc.toFixed(2)+')">'+kic(r.k)+(c.n>1?'<b>'+c.n+'</b>':'')+'</div>';e.title=T('rk_'+r.k)+' · '+Math.round((now-r.t)/60)+' min';rmk.push(new maplibregl.Marker({element:e}).setLngLat([r.lon,r.lat]).addTo(map))});
 }
 
 /* ---------- i18n apply ---------- */
@@ -539,7 +558,7 @@ map.on('load',function(){
   map.addLayer({id:'wx-bolt',type:'symbol',source:'wxb',layout:{'icon-image':'bolt','icon-size':['get','sz'],'icon-allow-overlap':true,'icon-ignore-placement':true}});
   addPy(firstSym);addVec(firstSym);
   if(G){$('sl').max=G.times.length-1;setT(0);setLayer('cloud')}else{toast(T('nogrid'))}
-  map.on('zoomend',renderReports);loadStations();loadAvisos();loadReports();setInterval(loadStations,300000);setInterval(loadAvisos,300000);setInterval(loadReports,60000);
+  map.on('zoomend',renderReports);loadAlerts();setInterval(loadAlerts,120000);loadStations();loadAvisos();loadReports();setInterval(loadStations,300000);setInterval(loadAvisos,300000);setInterval(loadReports,60000);
  });
  selectPoint(sel.lat,sel.lon,'city','Asunción',false);
 });
@@ -560,7 +579,7 @@ function addVec(before){
  map.addSource('av',{type:'geojson',data:{type:'FeatureCollection',features:AVF}});
  map.addLayer({id:'av-fill',type:'fill',source:'av',paint:{'fill-color':'#ffa43a','fill-opacity':.2}},before);
  map.addLayer({id:'av-line',type:'line',source:'av',paint:{'line-color':'#ffb454','line-width':2,'line-opacity':.9,'line-dasharray':[2,1.5]}},before);
- map.addLayer({id:'al-area',type:'circle',source:'al',paint:{'circle-radius':['interpolate',['exponential',2],['zoom'],3,3,12,720],'circle-color':'rgba(255,90,95,.16)','circle-stroke-color':'#ff5a5f','circle-stroke-width':1.5}});
+ map.addLayer({id:'al-area',type:'circle',source:'al',paint:{'circle-radius':['interpolate',['exponential',2],['zoom'],3,3,12,720],'circle-color':['case',['==',['get','st'],'recent'],'rgba(255,164,58,.12)','rgba(255,90,95,.16)'],'circle-stroke-color':['case',['==',['get','st'],'recent'],'#ffa43a','#ff5a5f'],'circle-stroke-width':1.5}});
  var pz=function(a,b){return ['interpolate',['linear'],['zoom'],4,a,8,b]};
  map.addLayer({id:'st-pulse',type:'circle',source:'st',filter:['==',['get','act'],true],paint:{'circle-radius':pz(3,5.5),'circle-radius-transition':{duration:0},'circle-opacity':0,'circle-stroke-color':'#3ddc97','circle-stroke-width':1.5,'circle-stroke-opacity':.7,'circle-stroke-opacity-transition':{duration:0}}});
  var pulseUp=false;function pulse(){
@@ -571,7 +590,7 @@ function addVec(before){
  setInterval(pulse,2400);
  map.addLayer({id:'st-dot',type:'circle',source:'st',paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,['case',['get','act'],3,2],8,['case',['get','act'],5.5,3.5]],'circle-color':['case',['get','act'],'#3ddc97','#5b667a'],'circle-stroke-color':'rgba(0,0,0,.6)','circle-stroke-width':1}});
  map.addLayer({id:'st-lab',type:'symbol',source:'st',minzoom:6.2,filter:['==',['get','act'],true],layout:{'text-field':['get','tl'],'text-font':['Noto Sans Bold'],'text-size':11,'text-offset':[0,-1.1],'text-allow-overlap':false},paint:{'text-color':'#fff','text-halo-color':'rgba(0,0,0,.85)','text-halo-width':1.4}});
- map.addLayer({id:'al-dot',type:'circle',source:'al',paint:{'circle-radius':7,'circle-color':'#ff5a5f','circle-stroke-color':'#fff','circle-stroke-width':2}});
+ map.addLayer({id:'al-dot',type:'circle',source:'al',paint:{'circle-radius':7,'circle-color':['case',['==',['get','st'],'recent'],'#ffa43a','#ff5a5f'],'circle-stroke-color':'#fff','circle-stroke-width':2}});
  map.addLayer({id:'me-halo',type:'circle',source:'me',paint:{'circle-radius':14,'circle-color':'rgba(92,200,255,.18)','circle-stroke-color':'#5cc8ff','circle-stroke-width':1.5}});
  map.addLayer({id:'me-dot',type:'circle',source:'me',paint:{'circle-radius':4,'circle-color':'#5cc8ff'}});
  map.on('click',function(e){
