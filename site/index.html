@@ -721,8 +721,14 @@ function mkText(m){var a=[T('rk_'+m.type+'_'+m.st)];
  if(m.st==='out'){a.push(m.conf?T('mk_n',{n:m.n}):T('mk_unc'));if(m.ok>0)a.push(T('mk_part',{k:m.ok}));a.push(T('mk_since',{h:hhmm(m.t0)}));if(m.t1>m.t0+60)a.push(T('mk_last',{h:hhmm(m.t1)}))}
  else{a.push(T('mk_okc',{n:m.ok}));a.push(hhmm(m.t1))}
  return a.join(' · ')}
-function loadReports(){fetch('/api/reports').then(function(r){return r.json()}).then(function(j){RP=j.reports||[];MKS=j.marks||[];IS=j.issues||[];FL=j.floods||[];renderReports();if(sheetK==='feed')openSheet('feed')}).catch(function(){})}
+function loadReports(){fetch('/api/reports').then(function(r){return r.json()}).then(function(j){RP=j.reports||[];MKS=j.marks||[];IS=j.issues||[];FL=j.floods||[];flgUpd();renderReports();if(sheetK==='feed')openSheet('feed')}).catch(function(){})}
 function zc(z){return z<5.5?1.5:z<7?.6:z<8?.3:z<9?.15:z<10?.07:z<11?.035:z<12?.016:z<13?.008:.0025}
+function flgUpd(){try{if(!map||!map.getStyle())return;var now=Date.now()/1000,f=[];
+ FL.forEach(function(x){var a=now-x.t;if(a<10800)f.push({type:'Feature',properties:{a:Math.max(0,1-a/10800)},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})});
+ var d={type:'FeatureCollection',features:f};
+ if(map.getSource('flg')){map.getSource('flg').setData(d);return}
+ map.addSource('flg',{type:'geojson',data:d});
+ map.addLayer({id:'flg-glow',type:'circle',source:'flg',minzoom:9,paint:{'circle-color':'#3d8bff','circle-radius':['interpolate',['exponential',2],['zoom'],9,6,13,34,17,150],'circle-blur':.9,'circle-opacity':['*',['get','a'],.55]}})}catch(e){}}
 function feedItems(){var L=[];
  if(FTAB!=='flood')IS.forEach(function(i){L.push({k:i.k,t:i.t1,lat:i.lat,lon:i.lon,c:i.c,ph:i.ph,n:i.n,is:i})});
  if(FTAB!=='iss')FL.forEach(function(f){L.push({k:'flood',t:f.t,lat:f.lat,lon:f.lon,c:'',ph:false,n:1})});
