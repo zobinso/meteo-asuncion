@@ -129,7 +129,8 @@ input[type=range]{width:100%;accent-color:var(--river);height:28px}
   <div class="seg" role="group" aria-label="Capa del mapa" id="seg">
     <button data-v="cloud_cover" aria-pressed="true">Nubes</button>
     <button data-v="precipitation" aria-pressed="false">Lluvia</button>
-    <button data-v="wind_speed_10m" aria-pressed="false">Viento</button>
+    <button data-v="wind_gusts_10m" aria-pressed="false">Ráfagas</button>
+    <button data-v="cape" aria-pressed="false">Tormentas</button>
   </div>
   <button class="play" id="play" aria-label="Reproducir pronóstico"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg></button>
   <input type="range" id="step" min="0" max="0" value="0" aria-label="Hora del pronóstico">
@@ -148,7 +149,8 @@ input[type=range]{width:100%;accent-color:var(--river);height:28px}
   <p class="lead">Las cifras de “ahora” vienen de estaciones reales. Las nubes, la lluvia y el viento del mapa son de un modelo global, y no un aviso oficial.</p>
   <h3>Estado de las fuentes</h3>
   <ul id="src"></ul>
-  <h3>Capa del mapa</h3>
+  <h3>Capas del mapa</h3>
+  <p>Nubes, lluvia y ráfagas son del modelo. “Tormentas” muestra la energía disponible para tormentas (CAPE): más color significa atmósfera más inestable, pero no es un aviso de tormenta.</p>
   <p id="model">Modelo ECMWF IFS, cargando…</p>
   <h3>Oficial</h3>
   <p>Los avisos de tormenta los emite la <a href="https://www.meteorologia.gov.py/" rel="noopener">Dirección de Meteorología e Hidrología (DMH)</a>. Ante una tormenta, siga siempre a la DMH y a la Secretaría de Emergencia Nacional.</p>
@@ -191,10 +193,7 @@ sel.addEventListener("change",function(){var c=CITIES[+sel.value];if(!c)return;s
 var map = new maplibregl.Map({
   container:"map",
   center:[-58.5,-23.3], zoom:4.3, minZoom:3.5, maxZoom:10, attributionControl:{compact:true},
-  style:{version:8,sources:{
-    base:{type:"raster",tiles:["https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png","https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png"],tileSize:256,attribution:"© OpenStreetMap, © CARTO"},
-    labels:{type:"raster",tiles:["https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}@2x.png","https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}@2x.png"],tileSize:256}
-  },layers:[{id:"base",type:"raster",source:"base",paint:{"raster-saturation":-.35,"raster-contrast":-.05}},{id:"labels",type:"raster",source:"labels"}]}
+  style:"https://tiles.openfreemap.org/styles/positron"
 });
 maplibregl.addProtocol("om", OM.omProtocol);
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
@@ -235,7 +234,8 @@ function paintLayer(){
   if(map.getLayer("wx"))map.removeLayer("wx");
   if(map.getSource("wx"))map.removeSource("wx");
   map.addSource("wx",{type:"raster",url:u,tileSize:256});
-  map.addLayer({id:"wx",type:"raster",source:"wx",paint:{"raster-opacity":.78,"raster-fade-duration":0}},"labels");
+  var sym=(map.getStyle().layers.filter(function(l){return l.type==="symbol"})[0]||{}).id;
+  map.addLayer({id:"wx",type:"raster",source:"wx",paint:{"raster-opacity":.85,"raster-fade-duration":0}},sym);
   $("tlabel").textContent=fmtT(state.times[state.idx],true);
 }
 function initLayers(){
@@ -319,7 +319,7 @@ function renderHours(){
     var h=FC[k*2]; if(!h)break;
     var d=document.createElement("div");d.className="hour"+(h.g>=60?" gust":"");
     var bar=Math.min(34,Math.round(h.p*9)+3);
-    d.innerHTML='<b>'+Math.round(h.t)+'°</b><i class="'+(h.p>=0.1?"":"dry")+'" style="height:'+bar+'px"></i><span>'+fmtT(h.ts).slice(0,2)+'</span><em>'+(h.g>=40?Math.round(h.g)+" km/h":"&nbsp;")+'</em>';
+    d.innerHTML='<b>'+Math.round(h.t)+'°</b><i class="'+(h.p>=0.1?"":"dry")+'" style="height:'+bar+'px"></i><span>'+fmtT(h.ts).slice(0,2)+'</span><em>'+(h.g>=50?Math.round(h.g):"&nbsp;")+'</em>';
     d.title=Math.round(h.t)+" °C, lluvia "+h.p.toFixed(1)+" mm, ráfagas "+Math.round(h.g)+" km/h (modelo)";
     el.appendChild(d);
   }
