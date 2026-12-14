@@ -154,6 +154,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ft{display:flex;gap:6px;margin:0 0 6px}.ft button{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-weight:600;font-size:13px}.ft button.on{background:var(--ac);color:#05111b}
 .fd{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.fd .ii svg{width:30px;height:30px;display:block}.fd b{font-size:14px}.fd .im{margin:2px 0;font-size:12px}.fd .ic{margin:2px 0;font-size:13px;word-break:break-word}
 .phb{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.08);font-weight:600;cursor:pointer;margin-bottom:8px}.phb input{display:none}#othi{width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+#drops{position:absolute;left:0;top:0;pointer-events:none}
 .gbt{display:flex;gap:8px}.gbt button{flex:1;padding:11px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:600}.gbt button:first-child{background:var(--ac);color:#05111b}}.hh.sv .pr,.hh.sv .tb.sm,.hh.sv .wl{font-size:10.5px;white-space:nowrap}.hh .pr{font-size:12px;color:var(--mu);font-weight:600}.hh .pr.on{color:#62c3ff}
 .hh .wk{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center}.hh .wk b{font-size:17px;font-weight:600}.hh .wk span{font-size:10.5px;color:var(--mu)}.hh .wk svg{width:30px;height:30px}.hh .wl{font-size:11px;font-weight:600;margin-top:2px}.hh .wc{display:block;margin-top:6px}
 #cbody .dr{grid-template-columns:62px 46px 34px 1fr 34px;padding:7px 0}#cbody .dr svg{width:28px;height:28px}
@@ -397,18 +398,39 @@ function render(t){
  var fv=(layer==='rain'&&t<.6)?'visible':'none';if(fv!==FLV&&map.getLayer('fl-bolt')){FLV=fv;map.setLayoutProperty('fl-bolt','visibility',fv)}
  var cv=(CLD&&layer==='rain'&&t<.6&&map.getLayer('cld-img'))?'sat':'mod';if(cv!==CLV){CLV=cv;if(map.getLayer('cld-img'))map.setLayoutProperty('cld-img','visibility',cv==='sat'?'visible':'none');['wx-fill','wx-line'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',cv==='sat'?'none':'visible')})}
  var A=G[layer][i],B=G[layer][j];for(k=0;k<len;k++)CUR[k]=A[k]*(1-w)+B[k]*w;
- fineFrom(CUR,VF);frkUpd();
+ fineFrom(CUR,VF);frkUpd();dropsPrep(t);
  var L=LAYS[layer],feats=[];
  L.lv.forEach(function(lv,q){var mp=polys(VF,lv);if(mp.length)feats.push({type:'Feature',properties:{c:L.c[q],fo:L.fo[q],lc:L.lc[q],lw:L.lw[q]},geometry:{type:'MultiPolygon',coordinates:mp}})});
  map.getSource('wxv').setData({type:'FeatureCollection',features:feats});
  var R1=G.rain[i],R2=G.rain[j],C1=G.cape?G.cape[i]:null,C2=G.cape?G.cape[j]:null,G1=G.gust[i],G2=G.gust[j],nx=GRID.nx,bolts=[];
  for(k=0;k<len;k++){var r=R1[k]*(1-w)+R2[k]*w,e=C1?(C1[k]*(1-w)+C2[k]*w)/40:(G1[k]*(1-w)+G2[k]*w)/90;var sv=Math.min(r/(C1?3:10),e)*100;SFc[k]=sv;
-  if(sv>=100){var row=Math.floor(k/nx),col=k%nx;if(row%2===0&&col%2===0&&VM[(row*VUP)*VX+col*VUP]>=.5)bolts.push({type:'Feature',properties:{sz:+(.38+.25*Math.min(1.2,sv/250)).toFixed(2)},geometry:{type:'Point',coordinates:[GRID.lon0+col*GRID.step,GRID.lat0-row*GRID.step]}})}}
+  if(sv>=100&&(!C1||(e>=7.5&&r>=4))){var row=Math.floor(k/nx),col=k%nx;if(row%2===0&&col%2===0&&VM[(row*VUP)*VX+col*VUP]>=.5)bolts.push({type:'Feature',properties:{sz:+(.38+.25*Math.min(1.2,sv/250)).toFixed(2)},geometry:{type:'Point',coordinates:[GRID.lon0+col*GRID.step,GRID.lat0-row*GRID.step]}})}}
  if(playing&&(++PC%4))return;
  fineFrom(SFc,VF);var sp=polys(VF,100);
  map.getSource('wxs').setData(sp.length?{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:sp}}:EMPTY);
  map.getSource('wxb').setData({type:'FeatureCollection',features:bolts});updateArrow();
 }
+var DR={cv:null,cx:null,cells:[],ds:[],on:false,raf:0,last:0,W:0,H:0,dpr:1,bv:null},DRM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function dropsInit(){if(DR.cv)return;var c=document.createElement('canvas');c.id='drops';map.getCanvasContainer().appendChild(c);DR.cv=c;DR.cx=c.getContext('2d')}
+function dropsPrep(t){var on=(layer==='rain'&&t>=.6&&!DRM&&!!VM);
+ if(map.getLayer('wx-bolt')&&DR.bv!==on){DR.bv=on;map.setLayoutProperty('wx-bolt','visibility',on?'visible':'none')}
+ if(!on){if(DR.on){DR.on=false;if(DR.cx)DR.cx.clearRect(0,0,DR.W,DR.H)}return}
+ var c=[],s=GRID.step/VUP,x,y,v;for(y=0;y<VY;y+=2)for(x=0;x<VX;x+=2){v=VF[y*VX+x];if(v>=14)c.push(GRID.lon0+x*s,GRID.lat0-y*s)}
+ DR.cells=c;if(!DR.on){DR.on=true;dropsInit();DR.last=performance.now()}
+ if(!DR.raf)DR.raf=requestAnimationFrame(dropsLoop)}
+function dropsLoop(ts){DR.raf=0;if(!DR.on)return;var cv=DR.cv,cx=DR.cx,ct=map.getCanvasContainer(),dpr=Math.min(2,window.devicePixelRatio||1),W=ct.clientWidth,H=ct.clientHeight;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px'}
+ DR.W=cv.width;DR.H=cv.height;var dt=Math.min(.05,(ts-DR.last)/1000||.016);DR.last=ts;
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ var nc=DR.cells.length/2;if(nc){var N=Math.min(450,Math.round(nc*1.3)),ds=DR.ds,s=GRID.step/VUP*1.6,i,d,p;
+  while(ds.length<N)ds.push({p:Math.random(),c:-1,jx:0,jy:0,sp:.8+Math.random()*.7});ds.length=N;
+  cx.lineWidth=1.4;cx.lineCap='round';
+  for(i=0;i<N;i++){d=ds[i];d.p+=dt*d.sp*1.5;
+   if(d.c<0||d.c>=nc||d.p>=1){d.p=d.c<0?d.p:0;d.c=Math.floor(Math.random()*nc);d.jx=(Math.random()-.5)*s;d.jy=(Math.random()-.5)*s}
+   p=map.project([DR.cells[d.c*2]+d.jx,DR.cells[d.c*2+1]+d.jy]);if(p.x<-20||p.y<-30||p.x>W+20||p.y>H+20)continue;
+   var a=Math.sin(Math.PI*d.p)*.85,y0=p.y+d.p*26-13;
+   cx.strokeStyle='rgba(205,225,255,'+a.toFixed(2)+')';cx.beginPath();cx.moveTo(p.x+1.5,y0);cx.lineTo(p.x-1.5,y0+8);cx.stroke()}}
+ DR.raf=requestAnimationFrame(dropsLoop)}
 var mode='now',ARR=null;
 function setMode(m){mode=m;var b=document.querySelectorAll('#mode button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-m')===m?'a':'';
  $('tlr').className=m==='fc'?'tl':'tl hid';if(playing)togglePlay();
