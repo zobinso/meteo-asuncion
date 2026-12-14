@@ -9,47 +9,67 @@
 :root{--bg:#f4f6f9;--card:#fff;--tx:#161616;--mu:#5d6670;--ac:#0f62fe;--bd:#dde1e6;--g:#198038;--y:#b28600;--r:#da1e28;--n:#8d8d8d}
 @media(prefers-color-scheme:dark){:root{--bg:#121619;--card:#1c2126;--tx:#f2f4f8;--mu:#a2a9b0;--ac:#78a9ff;--bd:#343a3f;--g:#42be65;--y:#f1c21b;--r:#fa4d56;--n:#6f6f6f}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header,main,footer{max-width:880px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:8px 0 2px}.mu{color:var(--mu)}.sm{font-size:.85rem}
+header,main,footer{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}h2{font-size:1.05rem;margin:22px 0 6px}.mu{color:var(--mu)}.sm{font-size:.85rem}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:12px 0}
 .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--n)}.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}
-.row b{display:block}.row span{color:var(--mu);font-size:.85rem}.row .t{margin-left:auto;text-align:right;white-space:nowrap}
+.row b{display:block}.row span{color:var(--mu);font-size:.85rem}.row .t{margin-left:auto;text-align:right}
 #sum{font-weight:600}a{color:var(--ac)}
+.lg{float:right;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--mu);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.n{text-align:right}.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--n)}
 </style>
 </head>
 <body>
-<header><h1>Estado del sistema</h1><p class="mu">Fuentes de datos de Clima Paraguay, en vivo. <a href="/">Volver al inicio</a></p></header>
+<header><button class="lg" id="lg">EN</button><h1 data-i="h1"></h1><p class="mu"><span data-i="sub"></span> <a href="/" data-i="back"></a></p></header>
 <main>
-<section class="card"><div id="sum">Cargando…</div></section>
+<section class="card"><div id="sum">…</div></section>
 <section class="card" id="list"></section>
-<p class="sm mu">Verde: dato reciente. Amarillo: con retraso. Rojo: sin datos o con error. Gris: aún sin información. La página se actualiza sola cada minuto.</p>
-<p class="sm mu">Registro público de pronósticos: <a href="/log_head.json">huella actual</a> · <a href="/forecast_log.jsonl">registro completo</a>.</p>
+<h2 data-i="stt"></h2>
+<section class="card"><div class="tw"><table id="tb"></table></div></section>
+<p class="sm mu" data-i="legend"></p>
+<p class="sm mu"><span data-i="log"></span> <a href="/log_head.json" data-i="head"></a> · <a href="/forecast_log.jsonl" data-i="full"></a>.</p>
 </main>
 <script>
 (function(){
-var S=[
-["dmh","Estaciones de la DMH (Paraguay)","Observaciones meteorológicas oficiales",25,60],
-["aviation","Aeropuertos (METAR)","Asunción, Ciudad del Este, Formosa, Resistencia, Posadas y otros",25,60],
-["smn","Estaciones del SMN (Argentina)","Datos horarios del norte argentino",120,240],
-["radar","Radares de Argentina","Uso interno, sus imágenes no se publican",25,60],
-["goes_glm","Rayos (satélite GOES)","Detección de descargas eléctricas",25,60],
-["goes_abi","Imágenes infrarrojas (satélite GOES)","Temperatura de las nubes",25,60]];
-function ago(ms){var m=Math.round(ms/60000);if(m<1)return 'hace menos de 1 min';if(m<90)return 'hace '+m+' min';var h=Math.floor(m/60);return 'hace '+h+' h '+(m%60)+' min'}
-function lt(s){var d=new Date(s);return d.toLocaleString('es-PY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
-function row(c,t,sub,right,rsub){return '<div class="row"><div class="dot '+c+'"></div><div><b>'+t+'</b><span>'+sub+'</span></div><div class="t"><b>'+right+'</b><span>'+rsub+'</span></div></div>'}
-function load(){Promise.all([fetch('/status.json?t='+Date.now()).then(function(r){return r.json()}),fetch('/stations_live.json?t='+Date.now()).then(function(r){return r.json()})]).then(function(a){
-var st=a[0].sources||{},sl=a[1],now=Date.now(),h='',bad=0,warn=0;
-S.forEach(function(s){var v=st[s[0]],c='n',r='sin datos',rs='';
-if(v&&v.last_ok_utc){var age=now-new Date(v.last_ok_utc).getTime();rs=lt(v.last_ok_utc)+' (hora de Paraguay)';r=ago(age);
-if(v.ok===false||age>s[4]*60000){c='r';bad++}else if(age>s[3]*60000){c='y';warn++}else c='g'}else{c='n';warn++}
-h+=row(c,s[1],s[2]+(v&&v.note?' · '+v.note:''),r,rs)});
+var D={es:{h1:'Estado del sistema',sub:'Fuentes de datos de Clima Paraguay, en vivo.',back:'Volver al inicio',stt:'Todas las estaciones de la DMH',legend:'Verde: dato reciente. Amarillo: con retraso. Rojo: sin datos o con error. Gris: aún sin información. La página se actualiza sola cada minuto.',log:'Registro público de pronósticos:',head:'huella actual',full:'registro completo',ok:'Todo funciona con normalidad',warn:'Funciona con algunos retrasos',bad:'Hay fuentes con problemas',err:'No se pudo leer el estado.',nodata:'sin datos',par:'(hora de Paraguay)',upd:'actualizado',of:'de',idle:'sin transmitir ahora',live:'Estaciones de la DMH en vivo',
+ c_st:'Estación',c_city:'Ciudad',c_stat:'Estado',c_last:'Último dato',c_t:'Temp. °C',c_h:'Hum. %',c_p:'Presión hPa',c_w:'Viento km/h',c_id:'Código',on:'Activa',off:'Sin señal',stale:'Con retraso',
+ src:{dmh:['Estaciones de la DMH (Paraguay)','Observaciones meteorológicas oficiales'],aviation:['Aeropuertos (METAR)','Asunción, Ciudad del Este, Formosa, Resistencia, Posadas y otros'],smn:['Estaciones del SMN (Argentina)','Datos horarios, solo como fuente interna'],radar:['Radares de Argentina','Uso interno, sus imágenes no se publican'],goes_glm:['Rayos (satélite GOES)','Detección de descargas eléctricas'],goes_abi:['Imágenes infrarrojas (satélite GOES)','Temperatura de las nubes']},
+ n1:'Estaciones activas: {a} de {b}',n2:'Cuadros nuevos: {a}, errores de red: {b}'},
+en:{h1:'System status',sub:'Live status of the Clima Paraguay data sources.',back:'Back to the map',stt:'All DMH stations',legend:'Green: fresh data. Yellow: delayed. Red: no data or error. Grey: no information yet. The page refreshes itself every minute.',log:'Public forecast log:',head:'current fingerprint',full:'full log',ok:'Everything is running normally',warn:'Running with some delays',bad:'Some sources have problems',err:'Could not read the status.',nodata:'no data',par:'(Paraguay time)',upd:'updated',of:'of',idle:'not transmitting now',live:'DMH stations online',
+ c_st:'Station',c_city:'City',c_stat:'Status',c_last:'Last reading',c_t:'Temp. °C',c_h:'Hum. %',c_p:'Pressure hPa',c_w:'Wind km/h',c_id:'Code',on:'Active',off:'No signal',stale:'Delayed',
+ src:{dmh:['DMH stations (Paraguay)','Official weather observations'],aviation:['Airports (METAR)','Asunción, Ciudad del Este, Formosa, Resistencia, Posadas and others'],smn:['SMN stations (Argentina)','Hourly data, internal source only'],radar:['Argentine radars','Internal use, images are not published'],goes_glm:['Lightning (GOES satellite)','Electrical discharge detection'],goes_abi:['Infrared imagery (GOES satellite)','Cloud-top temperature']},
+ n1:'Active stations: {a} of {b}',n2:'New frames: {a}, network errors: {b}'}};
+var LIM={dmh:[25,60],aviation:[25,60],smn:[120,240],radar:[25,60],goes_glm:[25,60],goes_abi:[25,60]},ORDER=['dmh','aviation','smn','radar','goes_glm','goes_abi'];
+var lang=(function(){try{var s=localStorage.getItem('cp_lang');if(s==='es'||s==='en')return s}catch(e){}return (navigator.language||'es').slice(0,2)==='en'?'en':'es'})();
+function T(k){return D[lang][k]}
+function ago(ms){var m=Math.round(ms/60000);if(m<1)return lang==='es'?'hace menos de 1 min':'less than 1 min ago';if(m<90)return lang==='es'?'hace '+m+' min':m+' min ago';var h=Math.floor(m/60);return lang==='es'?'hace '+h+' h '+(m%60)+' min':h+' h '+(m%60)+' min ago'}
+function lt(s,short){var d=new Date(s);if(isNaN(d))return '–';return d.toLocaleString(lang==='es'?'es-PY':'en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function note(n){if(!n)return '';var m=/(\d+)\D+(\d+)/.exec(n);if(/станц/.test(n)&&m)return T('n1').replace('{a}',m[1]).replace('{b}',m[2]);if(/кадр/.test(n)&&m)return T('n2').replace('{a}',m[1]).replace('{b}',m[2]);return /[Ѐ-ӿ]/.test(n)?'':n}
+function row(c,t,sub,right,rsub){return '<div class="row"><div class="dot '+c+'"></div><div><b>'+esc(t)+'</b><span>'+esc(sub)+'</span></div><div class="t"><b>'+esc(right)+'</b><span>'+esc(rsub)+'</span></div></div>'}
+var cache=null;
+function apply(){var e=document.querySelectorAll('[data-i]');for(var i=0;i<e.length;i++)e[i].textContent=T(e[i].getAttribute('data-i'));document.documentElement.lang=lang;document.getElementById('lg').textContent=lang==='es'?'EN':'ES';if(cache)render(cache)}
+function render(a){var st=a[0].sources||{},sl=a[1],nw=a[2].stations||[],now=Date.now(),h='',bad=0,warn=0;
+ORDER.forEach(function(k){var v=st[k],c='n',r=T('nodata'),rs='',s=T('src')[k],lim=LIM[k];
+if(v&&v.last_ok_utc){var age=now-new Date(v.last_ok_utc).getTime();rs=lt(v.last_ok_utc)+' '+T('par');r=ago(age);
+if(v.ok===false||age>lim[1]*60000){c='r';bad++}else if(age>lim[0]*60000){c='y';warn++}else c='g'}else{c='n';warn++}
+var nt=note(v&&v.note);h+=row(c,s[0],s[1]+(nt?' · '+nt:''),r,rs)});
 var live=sl.live.length,tot=live+sl.dead.length,c=live>=40?'g':live>=25?'y':'r';if(c==='r')bad++;else if(c==='y')warn++;
-h+=row(c,'Estaciones de la DMH en vivo',tot-live+' sin transmitir ahora',live+' de '+tot,'actualizado '+lt(sl.updated_utc));
+h+=row(c,T('live'),(tot-live)+' '+T('idle'),live+' '+T('of')+' '+tot,T('upd')+' '+lt(sl.updated_utc));
 document.getElementById('list').innerHTML=h;
-document.getElementById('sum').innerHTML=bad?'<span style="color:var(--r)">● Hay fuentes con problemas</span>':warn?'<span style="color:var(--y)">● Funciona con algunos retrasos</span>':'<span style="color:var(--g)">● Todo funciona con normalidad</span>'
-}).catch(function(){document.getElementById('sum').textContent='No se pudo leer el estado.'})}
-load();setInterval(load,60000);
+document.getElementById('sum').innerHTML=bad?'<span style="color:var(--r)">● '+T('bad')+'</span>':warn?'<span style="color:var(--y)">● '+T('warn')+'</span>':'<span style="color:var(--g)">● '+T('ok')+'</span>';
+var by={};nw.forEach(function(s){by[s.id]=s});var liveSet={};sl.live.forEach(function(i){liveSet[i]=1});
+var ids=sl.live.concat(sl.dead);var rows=ids.map(function(id){var s=by[id]||{id:id,nombre:'',ciudad:''};var age=s.utc?(now-new Date(s.utc.replace(/(\+\d\d)(\d\d)$/,'$1:$2')).getTime()):null;return {s:s,live:!!liveSet[id],age:age}});
+rows.sort(function(x,y){return (y.live-x.live)||String(x.s.ciudad).localeCompare(String(y.s.ciudad))});
+var th='<tr><th>'+T('c_stat')+'</th><th>'+T('c_st')+'</th><th>'+T('c_city')+'</th><th>'+T('c_last')+'</th><th class="n">'+T('c_t')+'</th><th class="n">'+T('c_h')+'</th><th class="n">'+T('c_p')+'</th><th class="n">'+T('c_w')+'</th><th>'+T('c_id')+'</th></tr>';
+var f=function(x,d){return x==null?'–':(+x).toFixed(d)};
+document.getElementById('tb').innerHTML=th+rows.map(function(r){var s=r.s,cl=r.live?'g':(r.age!=null&&r.age<86400000?'y':'r'),tx=r.live?T('on'):(cl==='y'?T('stale'):T('off'));
+return '<tr><td><span class="chip '+cl+'"></span>'+tx+'</td><td>'+esc(s.nombre)+'</td><td>'+esc(s.ciudad)+'</td><td>'+(s.utc?lt(s.utc.replace(/(\+\d\d)(\d\d)$/,'$1:$2')):'–')+'</td><td class="n">'+f(s.t,1)+'</td><td class="n">'+f(s.h,0)+'</td><td class="n">'+f(s.p,1)+'</td><td class="n">'+(s.w==null?'–':f(s.w*3.6,0))+'</td><td class="mu">'+esc(s.id)+'</td></tr>'}).join('')}
+function load(){Promise.all([fetch('/status.json?t='+Date.now()).then(function(r){return r.json()}),fetch('/stations_live.json?t='+Date.now()).then(function(r){return r.json()}),fetch('/now.json?t='+Date.now()).then(function(r){return r.json()})]).then(function(a){cache=a;render(a)}).catch(function(){document.getElementById('sum').textContent=T('err')})}
+document.getElementById('lg').onclick=function(){lang=lang==='es'?'en':'es';try{localStorage.setItem('cp_lang',lang)}catch(e){}apply()};
+apply();load();setInterval(load,60000);
 })();
 </script>
 </body>
