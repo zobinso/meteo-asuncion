@@ -1,7 +1,5 @@
 #!/bin/bash
-# v10: point Telegram feed at the public channel, verify bot rights
-if ! grep -q '^TG_CHANNEL=' /etc/meteo/env; then echo 'TG_CHANNEL=@climaparaguay' >> /etc/meteo/env; fi
-grep -c '^TG_CHANNEL=' /etc/meteo/env | sed 's/^/TG_CHANNEL lines: /'
+# v11: can the bot publish to the channel? (sendChatAction posts nothing visible)
 python3 - <<'PY'
 import json,urllib.request,urllib.parse
 env={}
@@ -17,12 +15,8 @@ def call(m,**kw):
     except Exception as e:
         try: return json.loads(e.read().decode())
         except Exception: return {'ok':False}
-me=call('getMe')['result']
-m=call('getChatMember',chat_id='@climaparaguay',user_id=me['id'])
-r=m.get('result',{})
-print('bot status:',r.get('status'),'can_post:',r.get('can_post_messages'),'ok:',m.get('ok'),m.get('description'))
+r=call('sendChatAction',chat_id='@climaparaguay',action='typing')
+print('channel action:',r.get('ok'),r.get('description'))
+a=call('getChatAdministrators',chat_id='@climaparaguay')
+print('admins call:',a.get('ok'),a.get('description'))
 PY
-rm -f /tmp/repo.sha
-echo "--- archive intact"
-du -sh /var/meteo/archive
-ls /var/meteo/archive
