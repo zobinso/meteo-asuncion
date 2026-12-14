@@ -304,7 +304,7 @@ function render(t){
  L.lv.forEach(function(lv,q){var mp=polys(VF,lv);if(mp.length)feats.push({type:'Feature',properties:{c:L.c[q],fo:L.fo[q],lc:L.lc[q],lw:L.lw[q]},geometry:{type:'MultiPolygon',coordinates:mp}})});
  map.getSource('wxv').setData({type:'FeatureCollection',features:feats});
  var R1=G.rain[i],R2=G.rain[j],C1=G.cape?G.cape[i]:null,C2=G.cape?G.cape[j]:null,G1=G.gust[i],G2=G.gust[j],nx=GRID.nx,bolts=[];
- for(k=0;k<len;k++){var r=R1[k]*(1-w)+R2[k]*w,e=C1?(C1[k]*(1-w)+C2[k]*w)/40:(G1[k]*(1-w)+G2[k]*w)/50;var sv=Math.min(r/3,e)*100;SFc[k]=sv;
+ for(k=0;k<len;k++){var r=R1[k]*(1-w)+R2[k]*w,e=C1?(C1[k]*(1-w)+C2[k]*w)/40:(G1[k]*(1-w)+G2[k]*w)/90;var sv=Math.min(r/(C1?3:10),e)*100;SFc[k]=sv;
   if(sv>=100){var row=Math.floor(k/nx),col=k%nx;if(VM[(row*VUP)*VX+col*VUP]>=.5)bolts.push({type:'Feature',properties:{sz:+(.38+.25*Math.min(1.2,sv/250)).toFixed(2)},geometry:{type:'Point',coordinates:[GRID.lon0+col*GRID.step,GRID.lat0-row*GRID.step]}})}}
  fineFrom(SFc,VF);var sp=polys(VF,100);
  map.getSource('wxs').setData(sp.length?{type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:sp}}:EMPTY);
