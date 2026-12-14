@@ -415,7 +415,7 @@ function sunArc(c,sr,ss){
  var d=P(f),full='M8 46Q50 -20 92 46';
  return '<svg class="sunsv" viewBox="0 0 100 52"><path d="'+full+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="2 3"/><line x1="2" y1="46" x2="98" y2="46" stroke="rgba(255,255,255,.28)" stroke-width="1"/>'+(day?'<polyline points="'+pts.join(' ')+'" fill="none" stroke="#ffc83d" stroke-width="2.6" stroke-linecap="round"/>':'')+'<circle cx="'+d[0].toFixed(1)+'" cy="'+d[1].toFixed(1)+'" r="'+(day?4.6:3.6)+'" fill="'+(day?'#ffc83d':'#8c9cb2')+'" stroke="#0b1018" stroke-width="1.6"/></svg>';
 }
-var TG_URL='';
+var TG_URL='https://t.me/climaparaguay';
 function tgBox(){if(!TG_URL)return '';return '<a class="tgb" href="'+TG_URL+'" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4L3 11l6 2.2L11 20l3-4.2 4.6 3.4z"/><path d="M9 13.2L21 4"/></svg><span><b>'+T('tg_t')+'</b><br>'+T('tg_b')+'</span><i>'+T('tg_go')+'</i></a>'}
 function tile(t,body,ct){return '<div class="tl2"><div class="th">'+t+'</div>'+body+(ct?'<div class="ct">'+ct+'</div>':'')+'</div>'}
 function renderCard(){
