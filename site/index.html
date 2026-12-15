@@ -345,6 +345,11 @@ function umb(col){return '<path d="M4 26a20 20 0 0 1 40 0z" fill="'+col+'"/><pat
 function condTxt(c){return T('c_'+wk(c))}
 
 /* ---------- state ---------- */
+/* ?beta=1: new things only for the test mode; without the parameter the site works exactly as before. */
+var BETA=/[?&]beta=1(&|$)/.test(location.search);
+if(BETA){var bm=document.createElement('meta');bm.name='robots';bm.content='noindex,nofollow';document.head.appendChild(bm);document.title='[beta] '+document.title}
+/* ONE unit rule for the model grid (grid.json): rain is stored as integer tenths of mm/h (rain_scale=0.1), cape as J/kg divided by 10 (cape_scale=10), gust in km/h, cloud in %. Rain is converted to real mm/h once, here, when the grid is loaded; contours, legend, storm cells and drops then all work in mm/h. */
+function gridUnits(g){var s=g.rain_scale||.1;if(g.rain&&!g.rain_mmh){g.rain=g.rain.map(function(fr){return fr.map(function(v){return v*s})});g.rain_mmh=1}}
 var FLV='',map,G=null,layer='rain',Tt=0,playing=false,sel={lat:-25.2637,lon:-57.5759,kind:'city',name:'Asunción'},F=null,S=[],rmk=[],cardFail=false;
 var GRID={lat0:-16.5,lon0:-64,step:.5,ny:29,nx:25};
 var luts={},PYR=null,AV=[],AVF=[],DEPS=null;
@@ -966,7 +971,7 @@ map.on('load',function(){
  var firstSym=null;map.getStyle().layers.some(function(l){if(l.type==='symbol'){firstSym=l.id;return true}return false});
  var gridP=fetch('/grid.json?t='+Math.floor(Date.now()/600000)).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
  gridP.then(function(g){
-  if(g){G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
+  if(g){if(BETA)gridUnits(g);G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
   initVec();map.addSource('wxv',{type:'geojson',data:EMPTY});map.addSource('wxs',{type:'geojson',data:EMPTY});map.addSource('wxb',{type:'geojson',data:EMPTY});addBolt();
   map.addLayer({id:'wx-fill',type:'fill',source:'wxv',paint:{'fill-color':['get','c'],'fill-opacity':['get','fo']}},firstSym||undefined);
   map.addLayer({id:'wx-sfill',type:'fill',source:'wxs',paint:{'fill-color':'#9db7ff','fill-opacity':0}},firstSym||undefined);
