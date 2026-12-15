@@ -572,6 +572,10 @@ function pcUpd(){try{if(!map||!map.getStyle())return;var rain=pcRain(),f=PC.map(
 function nowStorm(){var n=0,bd=1e9;FLR.forEach(function(x){if(x[3]>30)return;var d=hav(sel.lat,sel.lon,x[0],x[1]);if(d<=20){n+=Math.max(1,x[2]||1);if(d<bd)bd=d}});return n?{n:n,d:Math.round(bd)}:null}
 function loadFlashes(){fetch('/flashes.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){FLR=j.flashes||[];cnUpdate();if(F)renderCard();var f=(j.flashes||[]).filter(function(x){return x[3]<=40&&x[2]>=5}).map(function(x){return {type:'Feature',properties:{a:x[3],sz:+(.5+.1*Math.min(4,Math.log2(x[2]))).toFixed(2)},geometry:{type:'Point',coordinates:[x[1],x[0]]}}});if(map.getSource('fl'))map.getSource('fl').setData({type:'FeatureCollection',features:f})}).catch(function(){})}
 function refresh(){if(pendR)return;pendR=true;requestAnimationFrame(function(){pendR=false;render(Tt)})}
+/* stale grid guard: the grid is refreshed every ~6 h, so its first frames can be hours old. Drop frames older than the current hour at load (slot 0 = this hour), and label model frames with the issue time when the grid is older than 3 h. */
+function gridTrim(g){try{var k=Math.floor((Date.now()-Date.parse(g.times[0]))/3600000);if(k>0&&k<g.times.length-12){['times','cloud','rain','gust','cape'].forEach(function(key){if(g[key])g[key]=g[key].slice(k)});g.trimmed=k}}catch(e){}}
+function gridIssue(){if(!G||!G.updated)return '';try{return new Intl.DateTimeFormat('en-GB',{timeZone:'America/Asuncion',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(G.updated))}catch(e){return ''}}
+function gridOld(){return !!(G&&G.updated&&Date.now()-Date.parse(G.updated)>3*3600000)}
 function buildTicks(){var n=G.times.length,h='',f;try{f=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Asuncion',hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return}
  for(var i=0;i<n;i++){var s=f.format(new Date(G.times[i])),hh=s.slice(0,2),mm=s.slice(3,5);if(mm!=='00')continue;var x=(i/(n-1)*100).toFixed(2),m=(+hh)%6===0;h+='<i'+(m?' class="m"':'')+' style="left:'+x+'%"></i>'+(m?'<b style="left:'+x+'%">'+hh+'</b>':'')}
  $('tks').innerHTML=h}
@@ -597,7 +601,7 @@ function legR(sat){
  $('lgb').style.background=sat?'linear-gradient(90deg,rgba(110,150,235,.25),#2a42a6,#121f82)':'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)';
  $('lg0').textContent=sat?(es?'Nubes · satélite':'Clouds · satellite'):(es?'Modelo · 4':'Model · 4');
  $('lg1').textContent=sat?(es?'No indica lluvia exacta':'Not an exact rain map'):'55+ mm/h';$('lg1').style.whiteSpace='nowrap';
- legNote(SQ&&CNHAS&&sat?(es?'Tormenta activa · rayos últimos 10 min':'Active thunderstorm · lightning last 10 min'):'');
+ legNote(SQ&&CNHAS&&sat?(es?'Tormenta activa · rayos últimos 10 min':'Active thunderstorm · lightning last 10 min'):(!sat&&gridOld()?(es?'Pronóstico de ':'Forecast of ')+gridIssue():''));
 }
 /* 2-mini (?beta=1): "active thunderstorm now" outline from GLM lightning of the last CN.age minutes.
    Observations only: drawn on the Rain tab "now" frame, never on forecast frames. Map and city card use the same field (cnInfo).
@@ -1181,7 +1185,7 @@ map.on('load',function(){
  var firstSym=null;map.getStyle().layers.some(function(l){if(l.type==='symbol'){firstSym=l.id;return true}return false});
  var gridP=fetch('/grid.json?t='+Math.floor(Date.now()/600000)).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
  gridP.then(function(g){
-  if(g){gridUnits(g);G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
+  if(g){gridUnits(g);gridTrim(g);G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
   initVec();map.addSource('wxv',{type:'geojson',data:EMPTY});map.addSource('wxs',{type:'geojson',data:EMPTY});map.addSource('wxb',{type:'geojson',data:EMPTY});addBolt();
   map.addLayer({id:'wx-fill',type:'fill',source:'wxv',paint:{'fill-color':['get','c'],'fill-opacity':['get','fo']}},firstSym||undefined);
   map.addLayer({id:'wx-sfill',type:'fill',source:'wxs',paint:{'fill-color':'#9db7ff','fill-opacity':0}},firstSym||undefined);
