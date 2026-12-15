@@ -615,7 +615,7 @@ function cnCore(){var c=[],all=[];(FLR||[]).forEach(function(x){if(x[3]<=CN.age)
  return c}
 function cnBuild(core){CNSEG=[];CNCORE=core;CNHAS=false;if(!core.length)return;
  var la0=1e9,la1=-1e9,lo0=1e9,lo1=-1e9;core.forEach(function(p){la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1])});
- var pad=.4,st=CN.step;la0-=pad;la1+=pad;lo0-=pad;lo1+=pad;
+ var pad=.4,st=CN.step;la0-=pad;la1+=pad;lo0-=pad;lo1+=pad;st=Math.max(st,Math.sqrt((la1-la0)*(lo1-lo0)/100000));
  var ny=Math.ceil((la1-la0)/st)+1,nx=Math.ceil((lo1-lo0)/st)+1;if(nx*ny>120000)return;
  var F=new Float32Array(nx*ny),K=111.2,sg=CN.sig,rr=Math.ceil(2.6*sg/(K*st));
  core.forEach(function(p){var j0=Math.round((p[0]-la0)/st),i0=Math.round((p[1]-lo0)/st),cl=Math.cos(p[0]*Math.PI/180),rx=Math.ceil(2.6*sg/(K*st*cl));
