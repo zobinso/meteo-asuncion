@@ -971,7 +971,7 @@ map.on('load',function(){
  var firstSym=null;map.getStyle().layers.some(function(l){if(l.type==='symbol'){firstSym=l.id;return true}return false});
  var gridP=fetch('/grid.json?t='+Math.floor(Date.now()/600000)).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
  gridP.then(function(g){
-  if(g){if(BETA)gridUnits(g);G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
+  if(g){gridUnits(g);G=g;GRID={lat0:g.lat0,lon0:g.lon0,step:g.step,ny:g.ny,nx:g.nx}}
   initVec();map.addSource('wxv',{type:'geojson',data:EMPTY});map.addSource('wxs',{type:'geojson',data:EMPTY});map.addSource('wxb',{type:'geojson',data:EMPTY});addBolt();
   map.addLayer({id:'wx-fill',type:'fill',source:'wxv',paint:{'fill-color':['get','c'],'fill-opacity':['get','fo']}},firstSym||undefined);
   map.addLayer({id:'wx-sfill',type:'fill',source:'wxs',paint:{'fill-color':'#9db7ff','fill-opacity':0}},firstSym||undefined);
