@@ -441,7 +441,7 @@ function render(t){
  sqVis(t);if(!G||!VM||!map.getSource('wxv'))return;var n=G.times.length;t=Math.max(0,Math.min(n-1,t));
  var i=Math.floor(t),w=t-i,j=Math.min(i+1,n-1),len=CUR.length,k;
  var fv=(layer==='rain'&&t<.6)?'visible':'none';if(fv!==FLV&&map.getLayer('fl-bolt')){FLV=fv;map.setLayoutProperty('fl-bolt','visibility',fv)}
- var cv=(CLD&&t<.6)?(layer==='rain'&&map.getLayer('cld-img')?'sat':(layer==='cloud'&&map.getLayer('sat-img')?'sat2':'mod')):'mod';if(cv!==CLV){CLV=cv;if(layer==='cloud')legC(cv==='sat2');if(map.getLayer('cld-img'))map.setLayoutProperty('cld-img','visibility',cv==='sat'?'visible':'none');if(map.getLayer('sat-img'))map.setLayoutProperty('sat-img','visibility',cv==='sat2'?'visible':'none');['wx-fill','wx-line'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',cv==='mod'?'visible':'none')})}
+ var cv=(CLD&&t<.6)?(layer==='rain'&&map.getLayer('cld-img')?'sat':(layer==='cloud'&&map.getLayer('sat-img')?'sat2':'mod')):'mod';if(cv!==CLV){CLV=cv;if(layer==='cloud')legC(cv==='sat2');if(layer==='rain')legR(cv==='sat');if(map.getLayer('cld-img'))map.setLayoutProperty('cld-img','visibility',cv==='sat'?'visible':'none');if(map.getLayer('sat-img'))map.setLayoutProperty('sat-img','visibility',cv==='sat2'?'visible':'none');['wx-fill','wx-line'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',cv==='mod'?'visible':'none')})}
  var A=G[layer][i],B=G[layer][j];for(k=0;k<len;k++)CUR[k]=A[k]*(1-w)+B[k]*w;
  fineFrom(CUR,VF);frkUpd();dropsPrep(t);
  var L=LAYS[layer],feats=[];
@@ -583,6 +583,20 @@ var last=0,lastR=0,RC=40,PC=0;
 function tick(ts){if(!playing)return;var dt=Math.min(.2,(ts-last)/1000);last=ts;var n=G.times.length;var t=Tt+dt*1.4;if(t>n-1)t=0;Tt=t;$('sl').value=t;$('tm').textContent=fmtT(t);if(ts-lastR>=RC){lastR=ts;var q0=performance.now();render(t);RC=Math.min(100,Math.max(16,(performance.now()-q0)*1.4))}requestAnimationFrame(tick)}
 var PLAYI='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',PAUI='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 function togglePlay(){if(!G)return;playing=!playing;$('pl').innerHTML=playing?PAUI:PLAYI;if(playing){last=performance.now();requestAnimationFrame(tick)}else refresh()}
+/* 3-0: honest legend on the Rain tab. Now frame shows the GOES cloud picture (cld-img), not modelled rain; forecast frames show model rain. */
+function legNote(s){
+ var n=$('lgn');
+ if(!n){n=document.createElement('div');n.id='lgn';n.style.cssText='font-size:11px;color:var(--mu);margin:3px 2px 0;line-height:1.3';var lg=$('lgb').parentNode;lg.parentNode.insertBefore(n,lg.nextSibling)}
+ n.textContent=s;n.style.display=s?'block':'none';
+}
+function legR(sat){
+ if(layer!=='rain')return;
+ var es=lang==='es';
+ $('lgb').style.background=sat?'linear-gradient(90deg,rgba(110,150,235,.25),#2a42a6,#121f82)':'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)';
+ $('lg0').textContent=sat?(es?'Nubes de tormenta · satélite':'Storm clouds · satellite'):'4';
+ $('lg1').textContent=sat?'':'55+ mm/h';
+ legNote(sat?(es?'No indica lluvia exacta':'Not an exact rain map'):(es?'Pronóstico · modelo':'Forecast · model'));
+}
 function legC(on){$('lgb').style.background=on?'linear-gradient(90deg,#1a2a46,#34507a,#5c80b0,#96bad6,#cee2ee,#ecdaaa,#e8a678,#d67082,#b8508a)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';$('lg0').textContent=on?(lang==='es'?'Nubes bajas':'Low cloud'):'0%';$('lg1').textContent=on?(lang==='es'?'Cimas de tormenta':'Storm tops'):'100%'}
 /* 2-B step 2 (?beta=1): dots with the strongest recent wind per station (DMH: largest 10-min mean wind in the last 30 min, DMH has no gust field; METAR: real gust when reported). >=50 km/h is emphasised. Stations older than 30 min are not shown. */
 var GPD=[];
@@ -734,7 +748,7 @@ function setLayer(l){
  layer=l;CLV='';var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
  var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#78c8ff','#f000c8',W2B?'0':'20','100 km/h']}[l];
  $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)':l==='gust'?'linear-gradient(90deg,#78c8ff,#5adc96,#ffdc00,#ff9600,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
- $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});if(W2B)gpUpdate(null);sqUpdate();wnSync();refresh();
+ $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});if(W2B)gpUpdate(null);sqUpdate();wnSync();if(l!=='rain')legNote('');refresh();
 }
 
 /* ---------- weather card ---------- */
