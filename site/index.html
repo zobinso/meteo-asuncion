@@ -679,7 +679,7 @@ function sqUpdate(){
   sqVis(null);
  }catch(e){}
 }
-var SW=SQ,WND=null,WS={on:(window.innerWidth>=900&&!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)),cv:null,cx:null,ps:[],raf:0,last:0,btn:null};
+var SW=SQ,WND=null,WS={on:(window.innerWidth>480&&!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)),cv:null,cx:null,ps:[],raf:0,last:0,btn:null};
 function wnLoad(){fetch('/wind.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){WND=j;wnSync()}).catch(function(){})}
 if(SW){wnLoad();setInterval(wnLoad,600000)}
 function wnAt(lon,lat,tms){
