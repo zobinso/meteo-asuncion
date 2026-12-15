@@ -371,6 +371,8 @@ var LAYS={
  rain:{lv:[4,8,14,22,35,55],lc:['#4a68c4','#3e5cc0','#3450b4','#2c44a6','#253a96','#1d2f86'],c:['#2a42a6','#2235a8','#1a2790','#131c75','#0f1763','#0a0f4a'],fo:[.9,.9,.9,.9,.9,.9],lw:[.9,.4,.4,.4,.4,.4]},
  gust:{lv:[40,55,70,90],lc:['#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.2,.26,.32,.38],lw:[.9,1.1,1.3,1.6]}
 };
+/* 2-B step 1 (?beta=1): weak solid fill of the whole gust field from 15 km/h under the existing 40/55/70/90 contours. Levels 15 and 25 have no outline and low opacity; colours follow the legend gradient. */
+if(BETA){LAYS.gust={lv:[15,25,40,55,70,90],lc:['#78c8ff','#5adc96','#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#78c8ff','#5adc96','#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.10,.12,.2,.26,.32,.38],lw:[0,0,.9,1.1,1.3,1.6]}}
 function initVec(){
  var u=VUP,nx=GRID.nx,ny=GRID.ny;VX=(nx-1)*u+1;VY=(ny-1)*u+1;
  VI=new Int32Array(VX*VY);VFX=new Float32Array(VX*VY);VFY=new Float32Array(VX*VY);
@@ -582,7 +584,7 @@ function togglePlay(){if(!G)return;playing=!playing;$('pl').innerHTML=playing?PA
 function legC(on){$('lgb').style.background=on?'linear-gradient(90deg,#1a2a46,#34507a,#5c80b0,#96bad6,#cee2ee,#ecdaaa,#e8a678,#d67082,#b8508a)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';$('lg0').textContent=on?(lang==='es'?'Nubes bajas':'Low cloud'):'0%';$('lg1').textContent=on?(lang==='es'?'Cimas de tormenta':'Storm tops'):'100%'}
 function setLayer(l){
  layer=l;CLV='';var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
- var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#78c8ff','#f000c8','20','100 km/h']}[l];
+ var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#78c8ff','#f000c8',BETA?'0':'20','100 km/h']}[l];
  $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)':l==='gust'?'linear-gradient(90deg,#78c8ff,#5adc96,#ffdc00,#ff9600,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
  $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});refresh();
 }
