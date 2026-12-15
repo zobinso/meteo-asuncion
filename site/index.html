@@ -595,9 +595,9 @@ function legR(sat){
  if(layer!=='rain')return;
  var es=lang==='es';
  $('lgb').style.background=sat?'linear-gradient(90deg,rgba(110,150,235,.25),#2a42a6,#121f82)':'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)';
- $('lg0').textContent=sat?(es?'Nubes de tormenta · satélite':'Storm clouds · satellite'):'4';
- $('lg1').textContent=sat?'':'55+ mm/h';
- legNote(sat?(es?'No indica lluvia exacta':'Not an exact rain map'):(es?'Pronóstico · modelo':'Forecast · model'));
+ $('lg0').textContent=sat?(es?'Nubes · satélite':'Clouds · satellite'):(es?'Modelo · 4':'Model · 4');
+ $('lg1').textContent=sat?(es?'No indica lluvia exacta':'Not an exact rain map'):'55+ mm/h';$('lg1').style.whiteSpace='nowrap';
+ legNote('');
 }
 function legC(on){$('lgb').style.background=on?'linear-gradient(90deg,#1a2a46,#34507a,#5c80b0,#96bad6,#cee2ee,#ecdaaa,#e8a678,#d67082,#b8508a)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';$('lg0').textContent=on?(lang==='es'?'Nubes bajas':'Low cloud'):'0%';$('lg1').textContent=on?(lang==='es'?'Cimas de tormenta':'Storm tops'):'100%'}
 /* 2-B step 2 (?beta=1): dots with the strongest recent wind per station (DMH: largest 10-min mean wind in the last 30 min, DMH has no gust field; METAR: real gust when reported). >=50 km/h is emphasised. Stations older than 30 min are not shown. */
