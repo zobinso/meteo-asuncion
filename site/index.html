@@ -691,7 +691,7 @@ function renderCard(){
  var dT=Math.max(0,dl.time.indexOf(c.time.slice(0,10)));
  var CN=curNow(),ob=CN.e,OBS=ob.src!=='model',RN=CN.rain||{on:null};
  var temp=ob.t,hum=ob.h,wnd=ob.w,wdir=ob.wd,gst=Math.max(ob.g||0,wnd||0);
- var ST=nowStorm(),NF=ST?null:nearFl(),WET=ST?true:(OBS?RN.on===true:(h.precipitation[i0]||0)>=.3),DRY=!ST&&!NF&&!WET&&OBS;
+ var ST=nowStorm(),NF=ST?null:nearFl(),WET=ST?true:(OBS?RN.on===true:(h.precipitation[i0]||0)>=.3),DRY=!ST&&!WET&&OBS;
  var wc0=ST?95:ob.code,ccx=ob.cloud==null?50:ob.cloud;if(!ST&&(wc0>=95||(DRY&&wc0>=51)))wc0=ccode(ccx);if(!ST&&WET&&OBS&&wc0<51)wc0=(RN.lv>=3?65:61);
  var dTm=temp-c.temperature_2m,mnu=+c.time.slice(14,16);
  var adjT=function(k){if(k===i0)return temp;var f=Math.max(0,1-((k-i0)-mnu/60)/6);return h.temperature_2m[k]+dTm*f};
