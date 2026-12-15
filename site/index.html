@@ -692,7 +692,7 @@ function renderCard(){
  var CN=curNow(),ob=CN.e,OBS=ob.src!=='model',RN=CN.rain||{on:null};
  var temp=ob.t,hum=ob.h,wnd=ob.w,wdir=ob.wd,gst=Math.max(ob.g||0,wnd||0);
  var ST=nowStorm(),NF=ST?null:nearFl(),ROBS=OBS&&(RN.src==='station'||RN.src==='metar')&&RN.on!=null,STD=!!ST&&ROBS&&RN.on===false,WET=STD?false:(ST?true:(ROBS?RN.on===true:(h.precipitation[i0]||0)>=.3)),DRY=!WET&&ROBS;
- var wc0=ST?95:ob.code,ccx=ob.cloud==null?50:ob.cloud;if(!ST&&(wc0>=95||(DRY&&wc0>=51)))wc0=ccode(ccx);if(!ST&&WET&&ROBS&&wc0<51)wc0=(RN.lv>=3?65:61);
+ var wc0=ST?95:ob.code,ccx=ob.cloud==null?50:ob.cloud;if(!ST&&(wc0>=95||(!WET&&wc0>=51)))wc0=ccode(ccx);if(!ST&&WET&&ROBS&&wc0<51)wc0=(RN.lv>=3?65:61);
  var dTm=temp-c.temperature_2m,mnu=+c.time.slice(14,16);
  var adjT=function(k){if(k===i0)return temp;var f=Math.max(0,1-((k-i0)-mnu/60)/6);return h.temperature_2m[k]+dTm*f};
  var dewM=(c.relative_humidity_2m!=null?dewJ(c.temperature_2m,c.relative_humidity_2m):null),dDw=(ob.dew!=null&&dewM!=null)?ob.dew-dewM:0;
@@ -703,7 +703,7 @@ function renderCard(){
  if(ob.est&&ob.est.length)src+=T('estp',{p:ob.est.map(function(k){return T('e_'+k)}).join(', ')});
  if(OBS&&!ROBS&&!STD)src+=T(ST?'srcrl':'srcrm');
  // rain: one sentence instead of a bare percentage
- var qs=i0+((WET||DRY)?1:0),rk12=-1,rsum=0,rlv=0,rl1,rl2,rcol='';
+ var qs=i0+1,rk12=-1,rsum=0,rlv=0,rl1,rl2,rcol='';
  for(var q=qs;q<=Math.min(nh-1,i0+12);q++){var mq=h.precipitation[q]||0;if(rk12<0){if(mq>=.3||effP(h.precipitation_probability[q],mq)>=50)rk12=q}if(rk12>=0){rsum+=mq;rlv=Math.max(rlv,rainLv(mq,h.weather_code[q]))}}
  if(WET){var lvn=ST?3:(ROBS?(RN.lv||1):Math.max(1,rainLv(h.precipitation[i0]||0,c.weather_code)));rl1=T('rn_now');rl2=ST?T('rn_storm'):T('rn_l'+lvn);rcol=lvn>=4?'#ff5a5f':lvn>=3?'#ffa43a':''}
  else{rl1=T('rn_dry');if(STD){rl2=T('rn_stormd',{d:ST.d});rcol='#ffa43a'}else if(rk12>=0){rl2=T('rn_from',{t:h.time[rk12].slice(11,16)})+(rsum>=.3?T('rn_upto',{v:rsum>=10?Math.round(rsum):rsum.toFixed(1).replace(/\.0$/,'')}):'');rcol=rlv>=4?'#ff5a5f':rlv>=3?'#ffa43a':''}else rl2=T('rn_none')}
@@ -724,7 +724,7 @@ function renderCard(){
  var HV=0,EV=[];for(var e0=0;e0<dl.time.length;e0++){if(dl.sunrise[e0])EV.push([dl.sunrise[e0],1]);if(dl.sunset[e0])EV.push([dl.sunset[e0],0])}
  var WN=[],WS=[],WG=[],WM=1;for(var k3=i0;k3<i0+24&&k3<nh;k3++){WS.push(h.wind_speed_10m[k3]||0);WG.push(h.wind_gusts_10m[k3]||0);WM=Math.max(WM,h.wind_gusts_10m[k3]||0)}WM=Math.max(WM,20);if(OBS&&wnd!=null&&WS.length){WS[0]=wnd;WG[0]=Math.max(WG[0],WS[0]);if(al&&!al.r)WG[0]=Math.max(WG[0],al.k);WM=Math.max(WM,WG[0])}
  var CH=58,yv=function(v){return (CH-3-v/WM*(CH-10)).toFixed(1)};
- for(var k2=i0;k2<i0+(MODE==='v'?0:24)&&k2<nh;k2++){var j=k2-i0,pp=h.precipitation_probability[k2]||0,mm=h.precipitation[k2]||0,wcx=h.weather_code[k2];if(k2===i0&&ST&&!STD){pp=100;mm=Math.max(mm,2);wcx=95}else if(k2===i0&&(wcx>=95||(DRY&&wcx>=51)||STD))wcx=wc0;var lv=rainLv(mm,wcx),ep=effP(pp,mm);if(k2===i0&&DRY)ep=Math.min(ep,10);if(lv>=3)HV=1;
+ for(var k2=i0;k2<i0+(MODE==='v'?0:24)&&k2<nh;k2++){var j=k2-i0,pp=h.precipitation_probability[k2]||0,mm=h.precipitation[k2]||0,wcx=h.weather_code[k2];if(k2===i0&&ST&&!STD){pp=100;mm=Math.max(mm,2);wcx=95}else if(k2===i0&&(wcx>=95||(!WET&&wcx>=51)||STD))wcx=wc0;var lv=rainLv(mm,wcx),ep=effP(pp,mm);if(k2===i0&&!WET)ep=Math.min(ep,10);if(lv>=3)HV=1;
   var cell='<div class="hh" data-rh="'+Math.round(adjH(k2))+'" data-ap="'+Math.round(adjF(k2))+'"><div class="tt">'+(k2===i0?T('now'):h.time[k2].slice(11,13))+'</div>';
   if(MODE==='r'){cell+='<div class="col"><i style="height:'+Math.min(100,Math.round(mm/4*100))+'%"></i></div><div class="pr'+(ep>0?' on':'')+'">'+(ep>0?ICD.replace('width="21" height="21"','width="10" height="12"')+' ':'')+ep+'%</div>'}
   else if(MODE==='w'){var a0=WS[Math.max(0,j-1)],a1=WS[j],a2=WS[Math.min(WS.length-1,j+1)],g0=WG[Math.max(0,j-1)],g1=WG[j],g2=WG[Math.min(WG.length-1,j+1)];
