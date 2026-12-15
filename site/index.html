@@ -350,6 +350,8 @@ var BETA=/[?&]beta=1(&|$)/.test(location.search);
 if(BETA){var bm=document.createElement('meta');bm.name='robots';bm.content='noindex,nofollow';document.head.appendChild(bm);document.title='[beta] '+document.title}
 /* ONE unit rule for the model grid (grid.json): rain is stored as integer tenths of mm/h (rain_scale=0.1), cape as J/kg divided by 10 (cape_scale=10), gust in km/h, cloud in %. Rain is converted to real mm/h once, here, when the grid is loaded; contours, legend, storm cells and drops then all work in mm/h. */
 function gridUnits(g){var s=g.rain_scale||.1;if(g.rain&&!g.rain_mmh){g.rain=g.rain.map(function(fr){return fr.map(function(v){return v*s})});g.rain_mmh=1}}
+/* 2-B steps 1-2 (gust background, station wind dots) are on for everyone. To roll back: set W2B=false (or revert the commit). Steps 3-4 are not part of this flag. */
+var W2B=true;
 var FLV='',map,G=null,layer='rain',Tt=0,playing=false,sel={lat:-25.2637,lon:-57.5759,kind:'city',name:'Asunción'},F=null,S=[],rmk=[],cardFail=false;
 var GRID={lat0:-16.5,lon0:-64,step:.5,ny:29,nx:25};
 var luts={},PYR=null,AV=[],AVF=[],DEPS=null;
@@ -372,7 +374,7 @@ var LAYS={
  gust:{lv:[40,55,70,90],lc:['#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.2,.26,.32,.38],lw:[.9,1.1,1.3,1.6]}
 };
 /* 2-B step 1 (?beta=1): weak solid fill of the whole gust field from 15 km/h under the existing 40/55/70/90 contours. Levels 15 and 25 have no outline and low opacity; colours follow the legend gradient. */
-if(BETA){LAYS.gust={lv:[15,25,40,55,70,90],lc:['#78c8ff','#5adc96','#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#78c8ff','#5adc96','#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.10,.12,.2,.26,.32,.38],lw:[0,0,.9,1.1,1.3,1.6]}}
+if(W2B){LAYS.gust={lv:[15,25,40,55,70,90],lc:['#78c8ff','#5adc96','#ffe27a','#ffb867','#ff7a7a','#f08cf0'],c:['#78c8ff','#5adc96','#ffd34d','#ff9a2e','#ff4d4d','#e63ce6'],fo:[.10,.12,.2,.26,.32,.38],lw:[0,0,.9,1.1,1.3,1.6]}}
 function initVec(){
  var u=VUP,nx=GRID.nx,ny=GRID.ny;VX=(nx-1)*u+1;VY=(ny-1)*u+1;
  VI=new Int32Array(VX*VY);VFX=new Float32Array(VX*VY);VFY=new Float32Array(VX*VY);
@@ -585,7 +587,7 @@ function legC(on){$('lgb').style.background=on?'linear-gradient(90deg,#1a2a46,#3
 /* 2-B step 2 (?beta=1): dots with the strongest recent wind per station (DMH: largest 10-min mean wind in the last 30 min, DMH has no gust field; METAR: real gust when reported). >=50 km/h is emphasised. Stations older than 30 min are not shown. */
 var GPD=[];
 function gpEnsure(){
- if(!BETA||!map)return false;
+ if(!W2B||!map)return false;
  try{
   if(map.getSource('gp'))return true;
   if(!map.getStyle())return false;
@@ -621,9 +623,9 @@ function gpTap(f){
 }
 function setLayer(l){
  layer=l;CLV='';var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
- var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#78c8ff','#f000c8',BETA?'0':'20','100 km/h']}[l];
+ var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#78c8ff','#f000c8',W2B?'0':'20','100 km/h']}[l];
  $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)':l==='gust'?'linear-gradient(90deg,#78c8ff,#5adc96,#ffdc00,#ff9600,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
- $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});if(BETA)gpUpdate(null);refresh();
+ $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});if(W2B)gpUpdate(null);refresh();
 }
 
 /* ---------- weather card ---------- */
@@ -843,7 +845,7 @@ function parseT(u){if(u==null)return null;if(typeof u==='number')return u>1e12?u
 var CURA=null;
 function loadStations(){
  fetch('/current.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-  CURA=j.points?j:null;if(BETA)gpUpdate(j.gusts||[]);
+  CURA=j.points?j:null;if(W2B)gpUpdate(j.gusts||[]);
   var a=Array.isArray(j)?j:(j.stations||j.estaciones||j.data||Object.values(j).find(Array.isArray)||[]);
   var now=Date.now();
   var SALL=a.filter(function(s){return s&&s.lat!=null&&s.lon!=null}).map(function(s){var t=parseT(s.utc);return {ok:s.ok!==false,id:s.id,nombre:s.nombre||s.ciudad||s.id,lat:+s.lat,lon:+s.lon,t:s.t==null?null:+s.t,h:s.h==null?null:+s.h,w:s.w==null?null:+s.w,age:t==null?null:(now-t)/60000}});
