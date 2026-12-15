@@ -616,8 +616,8 @@ function gpTap(f){
  var D8=es?['N','NE','E','SE','S','SO','O','NO']:['N','NE','E','SE','S','SW','W','NW'];
  var a=[p.n,p.k==='metar'?(es?'METAR (aeropuerto)':'METAR (airport)'):(es?'Estación DMH':'DMH station'),(es?'Medido a las ':'Measured at ')+tm];
  if(p.k==='metar'){a.push(+p.g>=0?(es?'Ráfaga: ':'Gust: ')+Math.round(p.g)+' km/h':(es?'Viento: ':'Wind: ')+Math.round(p.v)+' km/h'+(es?' (sin ráfaga en el reporte)':' (no gust in the report)'))}
- else a.push((es?'Máx. en 30 min: ':'30-min max: ')+Math.round(p.v)+' km/h'+(es?' (viento medio de 10 min; la DMH no informa ráfagas)':' (10-min mean wind; DMH reports no gusts)'));
- if(+p.w>=0&&(p.k==='dmh'||+p.g>=0))a.push((es?'Viento medio: ':'Mean wind: ')+Math.round(p.w)+' km/h');
+ else a.push((es?'Viento medio 10 min (máx. de los últimos 30 min): ':'10-min mean wind (max of the last 30 min): ')+Math.round(p.v)+' km/h');
+ if(+p.w>=0&&(p.k==='dmh'||+p.g>=0))a.push((p.k==='dmh'?(es?'Último viento medio 10 min: ':'Latest 10-min mean wind: '):(es?'Viento medio: ':'Mean wind: '))+Math.round(p.w)+' km/h');
  if(+p.wd>=0)a.push((es?'Dirección: ':'Direction: ')+D8[Math.round(p.wd/45)%8]+' ('+Math.round(p.wd)+'°)');
  mpop(c[0],c[1],a.join(' · '));
 }
