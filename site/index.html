@@ -746,7 +746,7 @@ function setLayer(l){
  layer=l;CLV='';var bs=document.querySelectorAll('#tabs button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-l')===l?'a':'';
  var g={cloud:['rgba(255,255,255,0)','#dfe8f5','0%','100%'],rain:['#2a42a6','#0a0f4a','4','55+ mm/h'],gust:['#78c8ff','#f000c8',W2B?'0':'20','100 km/h']}[l];
  $('lgb').style.background=l==='rain'?'linear-gradient(90deg,#3b5fa6,#3150ae,#2845ba,#2038c2,#192bab,#121f82)':l==='gust'?'linear-gradient(90deg,#78c8ff,#5adc96,#ffdc00,#ff9600,#ff2828,#f000c8)':'linear-gradient(90deg,rgba(255,255,255,.05),#dfe8f5)';
- $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});if(W2B)gpUpdate(null);wnSync();if(l!=='rain')legNote('');if(NRB){NRV=!NRV;try{nrSync()}catch(e){}}refresh();
+ $('lg0').textContent=g[2];$('lg1').textContent=g[3];$('lgs').style.visibility='visible';var lgk=$('lgs').children;lgk[0].style.display=lgk[2].style.display=l==='rain'?'':'none';$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl');['wx-sfill','wx-sline','fl-bolt'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',l==='rain'?'visible':'none')});if(W2B)gpUpdate(null);wnSync();if(l!=='rain')legNote('');if(NRB){NRV=!nrOn();try{nrSync()}catch(e){}}refresh();
 }
 
 /* ---------- weather card ---------- */
