@@ -1184,6 +1184,7 @@ function applyLang(){
  document.documentElement.lang=lang;$('lb').textContent=lang==='es'?'EN':'ES';try{if(B3){a11y();var ht=$('rfht');if(ht)ht.textContent=T('rf_hint')}}catch(e){}
  var e=document.querySelectorAll('[data-i]');for(var i=0;i<e.length;i++)e[i].textContent=T(e[i].getAttribute('data-i'));
  buildMenu();renderCard();$('tm').textContent=fmtT(Tt);if(sheetK)openSheet(sheetK);
+ try{$('lgst').textContent=T('l_storm');$('lgso').textContent=T('l_dmh');$('lgsf').textContent=T('l_fl')}catch(e){}
 }
 
 /* ---------- init ---------- */
