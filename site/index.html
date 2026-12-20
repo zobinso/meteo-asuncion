@@ -848,7 +848,7 @@ var ALG=null;var MODE='t';try{MODE=localStorage.getItem('cp_mode')||'t'}catch(e)
 function fmtL(u){return new Date(u).toLocaleString(lang==='es'?'es-PY':'en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Asuncion'})}
 function windAl(){return ALG?ALG.wind.filter(function(w){return w.status!=='archived'}):null}
 function paintAl(){var ws=windAl()||[];if(!ALG&&map.getSource('al'))map.getSource('al').setData({type:'FeatureCollection',features:ws.map(function(w){return {type:'Feature',geometry:{type:'Point',coordinates:[w.lon,w.lat]},properties:{st:w.status}}})});
- var n=ws.filter(function(w){return w.status==='active'}).length;$('bd').textContent=ws.length;$('bd').className='bd'+(n?' on':'')}
+ var n=ws.filter(function(w){return w.status==='active'}).length;if(ALG&&ALG.dmh)n+=ALG.dmh.filter(function(a){return a.status==='active'}).length;$('bd').textContent=n;$('bd').className='bd'+(n?' on':'')}
 function loadAlerts(){fetch('/alerts.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){ALG=j;paintAl();renderChip();if(F)renderCard();if(sheetK==='alerts')openSheet('alerts')}).catch(function(){})}
 function alertsHtml(){
  var o='',L=[];
@@ -1280,7 +1280,7 @@ function posB3(){var r=$('rf');if(!r)return;var y=(parseFloat(r.style.bottom)||1
  if(h&&h.classList.contains('on')){h.style.bottom=y+'px';y+=h.offsetHeight+8}
  if(n&&n.classList.contains('on'))n.style.bottom=y+'px'}
 function rfhClose(){stg('cp_rfh','1');$('rfh').classList.remove('on');posB3()}
-function showHint(){if(stg('cp_rfh')!=='1'&&!$('rfh').classList.contains('on')&&!$('bd').classList.contains('on')){$('rfh').classList.add('on');setTimeout(rfhClose,12000)}posB3()}
+function showHint(){if(stg('cp_rfh')!=='1'&&!$('rfh').classList.contains('on')){$('rfh').classList.add('on');setTimeout(rfhClose,12000)}posB3()}
 if(B3){
  $('rfhx').onclick=rfhClose;$('rf').addEventListener('click',rfhClose);
  window.addEventListener('resize',function(){posB3()});
@@ -1296,8 +1296,8 @@ if(B3){
 }
 applyLang();
 if(B3){
- /* language follows the browser (en -> English; es, pt, gn -> Spanish; anything else -> English); no language banner. The report hint waits 2.5 s for the alerts to load and is not shown while an alert is active (red badge) */
- setTimeout(showHint,2500);
+ /* language follows the browser (en -> English; es, pt, gn -> Spanish; anything else -> English); no language banner; the report hint always shows */
+ showHint();
  posB3();
 }
 })();
