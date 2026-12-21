@@ -1275,10 +1275,17 @@ $('shr').onclick=function(){var url='https://climaparaguay.org'+(sel&&sel.kind==
 $('fa').onclick=function(){openSheet('alerts')};$('chip').onclick=function(){if(dmhHere())openSheet('alerts')};$('fi').onclick=function(){openSheet('info')};$('ff').onclick=function(){openSheet('feed')};$('rf').onclick=function(){openSheet('rep')};
 function placeRf(){var t=$('tb');if(!t)return;var bt=parseFloat(getComputedStyle(t).bottom)||12;$('rf').style.bottom=(t.offsetHeight+bt+12)+'px';try{posB3()}catch(e){}}placeRf();window.addEventListener('resize',placeRf);if(window.ResizeObserver)new ResizeObserver(placeRf).observe($('tb'));$('shx').onclick=closeSheet;
 $('shb').onclick=function(e){var b=e.target.closest('button[data-k]');if(b)askSend(b.getAttribute('data-k'))};
-$('tabs').onclick=function(e){var b=e.target.closest('button');if(b)setLayer(b.getAttribute('data-l'))};
+function setExp(v){exp=!!v;$('card').classList.toggle('ex',exp)}
+function isMob(){return window.matchMedia&&window.matchMedia('(max-width:520px)').matches}
+$('tabs').onclick=function(e){var b=e.target.closest('button');if(b){setLayer(b.getAttribute('data-l'));if(isMob())setExp(true)}};
+(function(){var c=$('card'),y0=null;
+ c.addEventListener('touchstart',function(e){y0=(!exp&&isMob()&&e.touches.length===1)?e.touches[0].clientY:null},{passive:true});
+ c.addEventListener('touchmove',function(e){if(y0===null)return;if(y0-e.touches[0].clientY>18){y0=null;setExp(true)}},{passive:true});
+ c.addEventListener('touchend',function(){y0=null},{passive:true});
+ c.addEventListener('wheel',function(e){if(!exp&&isMob()&&e.deltaY>4)setExp(true)},{passive:true})})();
 $('pl').onclick=togglePlay;
 $('sl').oninput=function(){if(playing)togglePlay();setT(parseFloat(this.value))};
-$('xb').onclick=function(){exp=!exp;$('card').classList.toggle('ex',exp)};
+$('xb').onclick=function(){setExp(!exp)};
 /* 3-B (beta): labels, tooltips, first-visit hint, English offer */
 function stg(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
 function tipSet(e,s){e.setAttribute('aria-label',s);e.setAttribute('data-tip',s);e.title=s}
