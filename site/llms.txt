@@ -91,6 +91,7 @@
 - [alerts.json](https://climaparaguay.org/alerts.json) — alertas de tormenta calculadas (viento, rayos GLM, lluvia)
 - [Sala de prensa](https://climaparaguay.org/prensa/) / [Press room](https://climaparaguay.org/en/prensa/)
 - [Constructor de widgets embebibles (vista previa en vivo + código)](https://climaparaguay.org/widgets/) / [Embeddable widget builder](https://climaparaguay.org/en/widgets/)
+- [Qué hacer ante la crecida del río (guía oficial: SEN, DMH, Municipalidad, umbrales 4,5/5,5/8,0 m, estado de rutas MOPC)](https://climaparaguay.org/que-hacer/) / [What to do during the flood (official guidance: SEN, DMH, Municipality, thresholds, road status MOPC)](https://climaparaguay.org/en/que-hacer/)
 
 ## Más / More
 - [Mapa embebible (iframe)](https://climaparaguay.org/embed/?city=asuncion&layer=sat) — /en/embed/
