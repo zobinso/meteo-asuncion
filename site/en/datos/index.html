@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Clima Paraguay open data — live JSON/CSV, CC BY 4.0</title>
+<meta name="description" content="All our public data as JSON/CSV with open CORS: Paraguay river level (31 DMH gauges), observed weather, grid and city forecast, warnings, satellite flood extent. CC BY 4.0 with attribution.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1018">
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="https://climaparaguay.org/en/datos/">
+<link rel="alternate" hreflang="es" href="https://climaparaguay.org/datos/">
+<link rel="alternate" hreflang="en" href="https://climaparaguay.org/en/datos/">
+<link rel="alternate" hreflang="x-default" href="https://climaparaguay.org/datos/">
+<link rel="alternate" type="text/markdown" href="/llms.txt" hreflang="x-default">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clima Paraguay"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Clima Paraguay open data — CC BY 4.0">
+<meta property="og:description" content="Live JSON/CSV with open CORS: Paraguay river (DMH), observed weather, forecast, warnings, Sentinel-1 flood.">
+<meta property="og:url" content="https://climaparaguay.org/en/datos/">
+<meta property="og:image" content="https://climaparaguay.org/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Clima Paraguay open data","description":"Public JSON/CSV endpoints with open CORS, CC BY 4.0 license.","url":"https://climaparaguay.org/en/datos/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Clima Paraguay","url":"https://climaparaguay.org/"}}</script>
+<style>
+body{margin:0;background:#0b1018;color:#e8eef7;font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+a{color:#5cc8ff}code{background:#0e1520;border:1px solid #223047;border-radius:6px;padding:1px 6px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid #223047;padding:8px 10px;text-align:left;font-size:13.5px;vertical-align:top}
+th{color:#8c9ab0;font-weight:600}
+.card{background:#121a28;border:1px solid #223047;border-radius:12px;padding:16px;margin:14px 0}
+header.br{display:flex;align-items:center;gap:10px;padding:10px 0}header.br .sp{flex:1}
+.mu{color:#8c9ab0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="br"><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit"><svg width="30" height="18" viewBox="0 0 50 30"><rect width="50" height="10" fill="#d52b1e"/><rect y="10" width="50" height="10" fill="#fff"/><rect y="20" width="50" height="10" fill="#0038a8"/><circle cx="25" cy="15" r="4.6" fill="#fff" stroke="#8a7a30" stroke-width="1.1"/><circle cx="25" cy="15" r="1.7" fill="#f5c400"/></svg><b>Clima Paraguay</b></a><span class="sp"></span><a href="/datos/">ES</a></header>
+<h1>Open data</h1>
+<p>Everything you see on the site comes from our own server and is public: <b>JSON/CSV with open CORS</b> (<code>Access-Control-Allow-Origin: *</code>), meant for media, researchers and apps. License <b>CC BY 4.0</b>: use them free of charge citing "Clima Paraguay" with a link to <a href="https://climaparaguay.org">climaparaguay.org</a>. Primary source for river and warnings: <a href="https://www.meteorologia.gov.py/">DMH</a>. See also: <a href="/prensa/">press room</a> · <a href="/widgets/">widgets</a> · <a href="/embed/">embeddable map</a> · <a href="/llms.txt">llms.txt</a>.</p>
+
+<div class="card"><b>Endpoints table</b>
+<table>
+<tr><th>File</th><th>Contents</th><th>Refresh</th></tr>
+<tr><td><a href="/river.json"><code>/river.json</code></a></td><td>Paraguay river level at 31 DMH gauges: level, delta, record, daily series, thresholds</td><td>~75 min</td></tr>
+<tr><td><a href="/rio-paraguay/niveles.csv"><code>/rio-paraguay/niveles.csv</code></a></td><td>All stations as CSV (for spreadsheets)</td><td>10 min</td></tr>
+<tr><td><a href="/now.json"><code>/now.json</code></a></td><td>Current weather observation per station (DMH + METAR airports): temp, humidity, wind</td><td>2–5 min</td></tr>
+<tr><td><a href="/grid.json"><code>/grid.json</code></a></td><td>Forecast per cell (0.5°) and hour: rain, clouds, wind, CAPE (ECMWF via Open-Meteo)</td><td>~4–6 h</td></tr>
+<tr><td><a href="/fc/asuncion.json"><code>/fc/&lt;ciudad&gt;.json</code></a></td><td>Full forecast per city (current + hourly + daily, 16 days). Index: <a href="/fc/index.json"><code>/fc/index.json</code></a></td><td>30 min</td></tr>
+<tr><td><a href="/avisos.json"><code>/avisos.json</code></a></td><td>Current official DMH warnings</td><td>5 min</td></tr>
+<tr><td><a href="/alerts.json"><code>/alerts.json</code></a></td><td>Computed storm alerts (wind, GLM lightning, rain)</td><td>5 min</td></tr>
+<tr><td><a href="/flood_gfm.json"><code>/flood_gfm.json</code></a> + <code>/flood_gfm.png</code></td><td>Water detected by Sentinel-1 satellite (Copernicus GFM): date, pixels, bounds</td><td>30 min</td></tr>
+<tr><td><a href="/flood_scen.json"><code>/flood_scen.json</code></a> + <code>/flood_scen_*.png</code></td><td>Flood scenarios for Greater Asunción by river level (SRTM bathtub model calibrated with GFM)</td><td>1 h</td></tr>
+<tr><td><a href="/flood_zones.json"><code>/flood_zones.json</code></a></td><td>Flood-prone neighborhood polygons (OpenStreetMap, ODbL)</td><td>estático</td></tr>
+<tr><td><a href="/flashes.json"><code>/flashes.json</code></a></td><td>GLM lightning strikes (30 min)</td><td>1 min</td></tr>
+<tr><td><a href="/wind.json"><code>/wind.json</code></a></td><td>Wind field (every 3 h)</td><td>~6 h</td></tr>
+</table></div>
+
+<div class="card"><b>Example</b>
+<pre style="overflow:auto">curl -s https://climaparaguay.org/river.json | python3 -m json.tool | head
+# current level in Asunción:
+curl -s https://climaparaguay.org/river.json | jq '.asuncion.level'</pre>
+<p class="mu">Also for AI agents: <a href="/.well-known/agent-card.json">MCP agent card</a> en <code>/mcp</code> (tools: river level, lightning) y <a href="/llms.txt">llms.txt</a>.</p></div>
+
+<div class="card"><b>Rules</b>
+<ul>
+<li>River data and warnings come from <b>DMH</b> (Dirección de Meteorología e Hidrología); the model forecast is <b>ECMWF vía Open-Meteo</b>; the satellite water is <b>Copernicus EMS — Global Flood Monitoring</b>.</li>
+<li>Use with attribution: "Source: Clima Paraguay (climaparaguay.org), data DMH/Copernicus/ECMWF".</li>
+<li>Do not republish forecasts as "official": only what DMH / SEN / Municipality says is official.</li>
+<li>If you use the data regularly, write to us on <a href="https://t.me/climaparaguay">Telegram</a> — we like to know what they are used for.</li>
+</ul></div>
+</div>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){})}</script>
+</body>
+</html>

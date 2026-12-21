@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Embeddable map of Clima Paraguay</title>
+<meta name="description" content="Live map of Paraguay for embedding: pick a city and a layer (satellite, clouds, detected water, river). Ready-to-copy iframe.">
+<link rel="canonical" href="https://climaparaguay.org/en/embed/">
+<link rel="alternate" hreflang="es" href="https://climaparaguay.org/embed/">
+<link rel="alternate" hreflang="en" href="https://climaparaguay.org/en/embed/">
+<link rel="alternate" hreflang="x-default" href="https://climaparaguay.org/embed/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+<style>
+html,body{margin:0;height:100%;background:#0b1018;overflow:hidden}
+#map{position:absolute;inset:0}
+.bar{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(11,16,24,.82);color:#c7d3e6;font:12px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid #223047}
+.bar a{color:#5cc8ff;text-decoration:none;font-weight:600}
+.lg{position:absolute;top:8px;left:8px;z-index:2;display:flex;gap:6px}
+.lg button{background:rgba(11,16,24,.85);color:#c7d3e6;border:1px solid #223047;border-radius:8px;padding:5px 9px;font:12px -apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.lg button.on{background:#1d3a5f;color:#fff;border-color:#4aa3ff}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="lg">
+<button data-l="sat">🛰 Satellite</button><button data-l="cloud">☁ Clouds</button><button data-l="gfm">🌊 Water (GFM)</button><button data-l="river">🏞 River</button>
+</div>
+<div class="bar"><a href="https://climaparaguay.org/" target="_blank" rel="noopener">Clima Paraguay</a> · live data <span id="up"></span></div>
+<script src="/vendor/maplibre/maplibre-gl.js"></script>
+<script>
+var q = new URLSearchParams(location.search);
+var city = q.get('city') || 'asuncion';
+var layer = q.get('layer') || 'sat';
+var map = new maplibregl.Map({container:'map', style:'https://tiles.openfreemap.org/styles/dark', center:[-57.6,-25.28], zoom:5.2, attributionControl:{compact:true}});
+var OV = {sat:['/sat.png','/cloud.json'], cloud:['/cloud.png','/cloud.json'], gfm:['/flood_gfm.png','/flood_gfm.json']};
+function addOv(key){
+  var o = OV[key]; if(!o) return;
+  fetch(o[1]).then(function(r){return r.json()}).then(function(j){
+    var b=j.bounds, co=[[b[0],b[3]],[b[2],b[3]],[b[2],b[1]],[b[0],b[1]]];
+    var url=o[0]+'?t='+encodeURIComponent(j.t||j.updated_utc||j.updated||'');
+    if(map.getSource('ov')) map.getSource('ov').updateImage({url:url,coordinates:co});
+    else { map.addSource('ov',{type:'image',url:url,coordinates:co}); map.addLayer({id:'ov-img',type:'raster',source:'ov',paint:{'raster-opacity':key==='gfm'?.85:.8}}); }
+  }).catch(function(){});
+}
+map.on('load', function(){
+  addOv(layer);
+  function loadRiver(){
+    fetch('/river.json').then(function(r){return r.json()}).then(function(rj){
+      var fs=[];
+      // estaciones con nivel: usar puntos.json para coords de ciudades con río
+      fetch('/puntos.json').then(function(r2){return r2.json()}).then(function(pj){
+        var pts=pj.puntos||[]; var byName={};
+        (rj.stations||[]).forEach(function(s){ byName[s.name.toLowerCase()] = s; });
+        pts.forEach(function(p){
+          var st = byName[(p.n||'').toLowerCase()];
+          if(st && st.level!=null) fs.push({type:'Feature',properties:{n:p.n+' · '+st.level.toFixed(2).replace('.',',')+' m', lv:st.level},geometry:{type:'Point',coordinates:[p.lon,p.lat]}});
+        });
+        if(map.getSource('rv')) map.getSource('rv').setData({type:'FeatureCollection',features:fs});
+        else { map.addSource('rv',{type:'geojson',data:{type:'FeatureCollection',features:fs}});
+          map.addLayer({id:'rv-dot',type:'circle',source:'rv',paint:{'circle-radius':6,'circle-color':['case',['>=',['get','lv'],8],'#ff5a5f',['>=',['get','lv'],5.5],'#ffa43a','#4aa3ff'],'circle-stroke-color':'#0b1018','circle-stroke-width':1.5}});
+          map.addLayer({id:'rv-lbl',type:'symbol',source:'rv',minzoom:6,layout:{'text-field':['get','n'],'text-size':11,'text-offset':[0,1.3]},paint:{'text-color':'#e8eef7','text-halo-color':'rgba(0,0,0,.9)','text-halo-width':1.4}});
+        }
+      });
+    });
+  }
+  if(layer==='river') loadRiver();
+  fetch('/now.json').then(function(r){return r.json()}).then(function(j){
+    var fs=(j.stations||[]).filter(function(s){return s.t!=null}).map(function(s){return {type:'Feature',properties:{n:s.nombre||s.ciudad, t:Math.round(s.t)},geometry:{type:'Point',coordinates:[s.lon,s.lat]}}});
+    map.addSource('st',{type:'geojson',data:{type:'FeatureCollection',features:fs}});
+    map.addLayer({id:'st-dot',type:'circle',source:'st',minzoom:5,paint:{'circle-radius':3.5,'circle-color':'#3ecf8e','circle-stroke-color':'#0b1018','circle-stroke-width':1}});
+    map.addLayer({id:'st-lbl',type:'symbol',source:'st',minzoom:7,layout:{'text-field':['concat',['get','t'],'° · ',['get','n']],'text-size':10,'text-offset':[0,1.2]},paint:{'text-color':'#c7d3e6','text-halo-color':'rgba(0,0,0,.9)','text-halo-width':1.2}});
+    document.getElementById('up').textContent = '· ' + (j.updated_utc||'').slice(11,16) + ' UTC';
+  }).catch(function(){});
+  fetch('/fc/index.json').then(function(r){return r.json()}).then(function(j){
+    var c=(j.cities||[]).filter(function(c){return c.slug===city})[0];
+    if(c) map.flyTo({center:[c.lon,c.lat], zoom: q.get('zoom')?+q.get('zoom'):8.5, speed:1.2});
+  }).catch(function(){});
+});
+document.querySelectorAll('.lg button').forEach(function(b){
+  if(b.getAttribute('data-l')===layer) b.classList.add('on');
+  b.onclick=function(){ document.querySelectorAll('.lg button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); var l=b.getAttribute('data-l'); if(map.getLayer('ov-img')) map.removeLayer('ov-img'); if(map.getSource('ov')) map.removeSource('ov'); if(map.getLayer('rv-dot')){map.removeLayer('rv-dot');map.removeLayer('rv-lbl');map.removeSource('rv')} addOv(l); if(l==='river') loadRiver(); };
+});
+</script>
+</body>
+</html>

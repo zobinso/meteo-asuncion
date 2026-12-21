@@ -91,3 +91,8 @@
 - [alerts.json](https://climaparaguay.org/alerts.json) — alertas de tormenta calculadas (viento, rayos GLM, lluvia)
 - [Sala de prensa](https://climaparaguay.org/prensa/) / [Press room](https://climaparaguay.org/en/prensa/)
 - [Constructor de widgets embebibles (vista previa en vivo + código)](https://climaparaguay.org/widgets/) / [Embeddable widget builder](https://climaparaguay.org/en/widgets/)
+
+## Más / More
+- [Mapa embebible (iframe)](https://climaparaguay.org/embed/?city=asuncion&layer=sat) — /en/embed/
+- [Datos abiertos (tabla de endpoints, CC BY 4.0)](https://climaparaguay.org/datos/) — /en/datos/
+- RSS: [feed.xml](https://climaparaguay.org/feed.xml) (alertas + río) · [rio.xml](https://climaparaguay.org/rio.xml) (nivel del río) · [news.xml](https://climaparaguay.org/news.xml) (Google News)
