@@ -995,10 +995,12 @@ function renderCard(){
 }
 var exp=false;
 function fogOff(f){try{var cc=function(code,cl){return (code===45||code===48)?ccode(cl==null?50:cl):code},h=f.hourly,d=f.daily;if(f.current)f.current.weather_code=cc(f.current.weather_code,f.current.cloud_cover);if(h&&h.weather_code)for(var i=0;i<h.weather_code.length;i++)if(h.weather_code[i]===45||h.weather_code[i]===48)h.weather_code[i]=(h.is_day&&h.is_day[i]===0)?3:2;if(d&&d.weather_code)for(var k=0;k<d.weather_code.length;k++)if(d.weather_code[k]===45||d.weather_code[k]===48)d.weather_code[k]=2}catch(e){}}
+/* the server caches forecasts for ~2 h: re-seat «current» on the real clock so the hour strip starts at the actual hour */
+function freshCur(j){try{var c=j.current,h=j.hourly;if(!c||!h)return;var n=new Date(Date.now()+(j.utc_offset_seconds==null?-10800:j.utc_offset_seconds)*1000),iso=n.toISOString().slice(0,16);if(Date.parse(iso+':00Z')-Date.parse(c.time+':00Z')<=20*6e4)return;var i=h.time.indexOf(iso.slice(0,13)+':00');if(i<0)return;['temperature_2m','apparent_temperature','weather_code','is_day','wind_speed_10m','wind_direction_10m','wind_gusts_10m'].forEach(function(k){if(h[k]&&h[k][i]!=null)c[k]=h[k][i]});c.time=iso.slice(0,14)+('0'+Math.floor(+iso.slice(14,16)/15)*15).slice(-2)}catch(e){}}
 function loadForecast(){
  F=null;cardFail=false;renderCard();var my=sel;
  var u='/api/forecast?lat='+my.lat.toFixed(3)+'&lon='+my.lon.toFixed(3);
- fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(my!==sel)return;F=j;fogOff(F);renderCard()}).catch(function(){if(my!==sel)return;cardFail=true;renderCard()});
+ fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(my!==sel)return;F=j;freshCur(F);fogOff(F);renderCard()}).catch(function(){if(my!==sel)return;cardFail=true;renderCard()});
 }
 var meSrc;
 function selectPoint(lat,lon,kind,name,fly){
