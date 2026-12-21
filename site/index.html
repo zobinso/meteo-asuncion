@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tg{display:inline-flex;background:rgba(255,255,255,.07);border-radius:99px;padding:2px}
 .tg button{padding:4px 11px;border-radius:99px;font-size:12px;color:var(--mu)}
 .tg button.a{background:rgba(255,255,255,.16);color:var(--tx)}
+.rsw .dr{display:grid;grid-template-columns:56px 1fr 46px 44px;gap:6px}
 .dr{display:grid;grid-template-columns:54px 24px 36px 32px 1fr 32px;align-items:center;gap:6px;padding:4px 0;font-size:12.5px;border-top:1px solid var(--line)}
 .dr svg{width:22px;height:22px}
 .dr .pp{color:var(--ac);font-size:11.5px}
@@ -104,7 +105,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #sl{accent-color:var(--ac);min-width:0;width:100%;display:block}.sw{flex:1;min-width:0}#tks{position:relative;height:17px;margin:-1px 8px 0;pointer-events:none}#tks i{position:absolute;top:0;width:1px;height:4px;background:rgba(255,255,255,.28)}#tks i.m{height:7px;background:rgba(255,255,255,.6)}#tks b{position:absolute;top:8px;transform:translateX(-50%);font:600 9px 'Instrument Sans',sans-serif;color:var(--mu)}#tks b.nw{color:var(--ac);font-weight:700}
 #tm{font-size:12.5px;min-width:0;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .lg{position:relative;display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px;color:var(--mu)}
-#lgn{position:absolute;top:100%;right:0;margin-top:2px;max-width:78%;background:rgba(11,16,24,.92);border:1px solid var(--line);border-radius:6px;padding:2px 8px;z-index:5}
+#lgn{position:absolute;top:100%;right:0;margin-top:2px;max-width:78%;background:rgba(11,16,24,.92);border:1px solid var(--line);border-radius:6px;padding:2px 8px;z-index:5;pointer-events:none}
 .lg i{flex:1;height:6px;border-radius:3px;display:block}
 #rf{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px);height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;gap:8px;font-weight:600;background:var(--ac);color:#05111b;border:0;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #sheet{position:fixed;z-index:8;top:0;right:0;bottom:0;width:min(400px,100vw);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-radius:18px 0 0 18px}
@@ -927,7 +928,7 @@ function renderCard(){
  var sm='';if(rk>i0+12){var up=0;for(var q=rk;q<Math.min(nh,rk+6);q++)up+=h.precipitation[q]||0;sm=T('summ_rain',{t:h.time[rk].slice(11,16)})+(up>=.1?T('summ_up',{v:up.toFixed(1)}):'')+'.'}
  var sm2='';if(hvk>=0)sm2=T('summ_hv',{t:h.time[hvk].slice(11,16),v:hvm.toFixed(0)}).trim();if(ST)sm=(T(STD?'stormdry':'storm_now',{n:ST.n,d:ST.d})+' '+sm).trim();else if(NF)sm2=T('storm_near',{n:NF.n,d:NF.d,b:NF.b})+(sm2?' '+sm2:'');
  var gm=0;for(var g=i0;g<Math.min(nh,i0+24);g++)gm=Math.max(gm,h.wind_gusts_10m[g]||0);if(gm>=70)sm+=(sm?'':' ')+T('summ_gust',{v:Math.round(gm)});sm=sm.trim();
- var o='<div class="now">'+ic(wc0,c.is_day)+'<div><div class="big">'+Math.round(temp)+'°</div><div class="cond">'+condTxt(wc0)+'</div></div>'+(wnd!=null?'<div class="nw"><span>'+Math.round(wnd)+' <small>km/h</small>'+(wdir!=null?' <em>'+(lang==='es'?['N','NE','E','SE','S','SO','O','NO']:['N','NE','E','SE','S','SW','W','NW'])[Math.round(wdir/45)%8]+'</em>':'')+'</span></div>':'')+'<div style="margin-left:auto;text-align:right;max-width:44%"><div style="font:700 17px/1.1 Bricolage Grotesque;color:var(--ac)">'+esc(rl1)+'</div><div class="sub" style="font-size:11px;line-height:1.25;margin-top:3px'+(rcol?';color:'+rcol:'')+'">'+esc(rl2)+'</div></div></div>';
+ var o=(MODE==='v'?'<div class="rsw">'+riverStrip()+'</div>':'')+'<div class="now">'+ic(wc0,c.is_day)+'<div><div class="big">'+Math.round(temp)+'°</div><div class="cond">'+condTxt(wc0)+'</div></div>'+(wnd!=null?'<div class="nw"><span>'+Math.round(wnd)+' <small>km/h</small>'+(wdir!=null?' <em>'+(lang==='es'?['N','NE','E','SE','S','SO','O','NO']:['N','NE','E','SE','S','SW','W','NW'])[Math.round(wdir/45)%8]+'</em>':'')+'</span></div>':'')+'<div style="margin-left:auto;text-align:right;max-width:44%"><div style="font:700 17px/1.1 Bricolage Grotesque;color:var(--ac)">'+esc(rl1)+'</div><div class="sub" style="font-size:11px;line-height:1.25;margin-top:3px'+(rcol?';color:'+rcol:'')+'">'+esc(rl2)+'</div></div></div>';
  o+=(sm?'<div class="sm">'+esc(sm)+'</div>':'')+(sm2?'<div class="sm sm2">'+esc(sm2)+'</div>':'');
  var al=computeAlert(),dm=dmhHere();
  var adv=advTx(al,dm),advIn=adv&&(dm||al)?'<details class="adv"><summary>'+T('adv_more')+'</summary>'+adv+'</details>':'';var mwn=null;TWF=false;if(!al&&!dm){mwn=trackWarn();TWF=!!mwn;if(!mwn)mwn=modelWarn()}o+='<div class="bn'+(al||dm||mwn?' on':'')+(al&&al.r&&!dm||mwn?' rec':'')+'">'+(dm?'&#9888; '+T('dmh')+': '+esc(dm.fenomeno)+(dm.hasta_utc?' &middot; '+T('al_until',{t:fmtL(dm.hasta_utc)}):''):(al?'&#9888; '+T(al.r?'albr':'alb',{k:Math.round(al.k),n:esc(al.n)}):(mwn?'&#9888; '+T(TWF?'twb':'mwb',{m:mwn}):T('noalb'))))+advIn+'</div>';
@@ -950,7 +951,7 @@ function renderCard(){
   o+=cell+'</div>';
   EV.forEach(function(ev){if(ev[0].slice(0,13)===h.time[k2].slice(0,13)){var lb=T(ev[1]?'sunrise':'sunset');o+='<div class="hh sv"><div class="tt">'+ev[0].slice(11,16)+'</div>'+(MODE==='r'?'<div class="col nb">'+sunEvt(ev[1])+'</div><div class="pr">'+lb+'</div>':MODE==='w'?'<div class="wk">'+sunEvt(ev[1])+'</div><div class="wl">'+lb+'</div>':sunEvt(ev[1])+'<div class="pp">&nbsp;</div><div class="tb sm">'+lb+'</div>')+'</div>'}});
  }
- o+=(MODE==='v'?'':'</div>')+(HV&&MODE==='t'?'<div class="lg"><i class="l3"></i>'+T('lg_hv')+'</div>':'')+(MODE==='v'?(riverStrip()+riverHtml()+gfmNote()):'')+'<div class="xo">'+(MODE==='v'?'':'<div class="sec">'+T('t_days')+'</div>');
+ o+=(MODE==='v'?'':'</div>')+(HV&&MODE==='t'?'<div class="lg"><i class="l3"></i>'+T('lg_hv')+'</div>':'')+(MODE==='v'?(riverHtml()+gfmNote()):'')+'<div class="xo">'+(MODE==='v'?'':'<div class="sec">'+T('t_days')+'</div>');
  var TX=dl.temperature_2m_max[dT];if(CN.omax!=null&&CN.omaxd===dl.time[dT]&&CN.omax>TX)TX=CN.omax;
  var d0o=dmhT(dT,dl.time[dT]);if(d0o)TX=d0o.hi;
  var mn=1e9,mx=-1e9;for(var d0=dT;d0<dl.time.length;d0++){var ov=dmhT(d0,dl.time[d0]),lo0=ov?ov.lo:dl.temperature_2m_min[d0],hi0=ov?ov.hi:(d0===dT?TX:dl.temperature_2m_max[d0]);mn=Math.min(mn,lo0);mx=Math.max(mx,hi0)}
