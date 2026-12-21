@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Clima Paraguay widgets — online builder | Clima Paraguay</title>
+<meta name="description" content="Embeddable widgets for your site: pick a city, what to show (Paraguay river, temperature, rain, wind, forecast, DMH warnings) and a format; copy the code. Live preview.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1018">
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="https://climaparaguay.org/en/widgets/">
+<link rel="alternate" hreflang="es" href="https://climaparaguay.org/widgets/">
+<link rel="alternate" hreflang="en" href="https://climaparaguay.org/en/widgets/">
+<link rel="alternate" hreflang="x-default" href="https://climaparaguay.org/widgets/">
+<link rel="alternate" type="text/markdown" href="/llms.txt" hreflang="x-default">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clima Paraguay"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Clima Paraguay widgets — online builder">
+<meta property="og:description" content="Ready-made widgets for media: Paraguay river level, weather by city, DMH warnings. Pick city, data and format; copy the code.">
+<meta property="og:url" content="https://climaparaguay.org/en/widgets/">
+<meta property="og:image" content="https://climaparaguay.org/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Clima Paraguay — mapa del tiempo y nivel del río Paraguay">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Clima Paraguay widgets — online builder"><meta name="twitter:description" content="Ready-made widgets: Paraguay river, weather by city, DMH warnings."><meta name="twitter:image" content="https://climaparaguay.org/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Clima Paraguay widgets — online builder","description":"Embeddable widgets: Paraguay river level, weather by city, DMH warnings; live preview and copyable code.","url":"https://climaparaguay.org/en/widgets/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Clima Paraguay","url":"https://climaparaguay.org/"}}</script>
+<style>
+body{margin:0;background:#0b1018;color:#e8eef7;font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+a{color:#5cc8ff}
+h1{font-size:24px;margin:8px 0 4px}
+.mu{color:#8c9ab0;font-size:13px}
+.card{background:#121a28;border:1px solid #223047;border-radius:12px;padding:16px;margin:14px 0}
+label{display:inline-flex;gap:6px;align-items:center;background:#0e1520;border:1px solid #223047;border-radius:8px;padding:7px 10px;margin:4px 6px 4px 0;cursor:pointer;font-size:13.5px}
+input[type=checkbox]{accent-color:#4aa3ff}
+select{background:#0e1520;color:#e8eef7;border:1px solid #223047;border-radius:8px;padding:8px;font:inherit}
+.fmt{display:inline-block;border:1px solid #223047;border-radius:10px;padding:8px 12px;margin:4px 8px 4px 0;cursor:pointer;background:#0e1520}
+.fmt.on{border-color:#4aa3ff;background:#15243a}
+.fmt small{color:#8c9ab0;display:block}
+#pv{background:#0a0f16;border:1px dashed #2a3a52;border-radius:12px;padding:18px;margin:10px 0;min-height:120px;display:flex;align-items:flex-start;justify-content:center}
+textarea{width:100%;box-sizing:border-box;background:#0a0f16;color:#c7d3e6;border:1px solid #223047;border-radius:10px;padding:10px;font:12.5px/1.5 ui-monospace,Menlo,monospace;min-height:96px}
+button{cursor:pointer;background:#1d3a5f;color:#fff;border:1px solid #4aa3ff;border-radius:8px;padding:8px 14px;font:inherit}
+header.br{display:flex;align-items:center;gap:10px;padding:10px 0}
+header.br .sp{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="br"><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit"><svg width="30" height="18" viewBox="0 0 50 30"><rect width="50" height="10" fill="#d52b1e"/><rect y="10" width="50" height="10" fill="#fff"/><rect y="20" width="50" height="10" fill="#0038a8"/><circle cx="25" cy="15" r="4.6" fill="#fff" stroke="#8a7a30" stroke-width="1.1"/><circle cx="25" cy="15" r="1.7" fill="#f5c400"/></svg><b>Clima Paraguay</b></a><span class="sp"></span><a href="/widgets/">ES</a></header>
+<h1>Widgets for your site</h1>
+<p class="mu">Live data from our own server (DMH, Open-Meteo/ECMWF). Pick a <b>city</b>, <b>what to show</b> and the <b>format</b>: the preview updates instantly and the code copies with one click. Free, with link attribution. <a href="/en/prensa/">Press room</a> · <a href="/en/">Map</a> · <a href="/en/paraguay-river/">Paraguay River</a></p>
+
+<div class="card">
+<b>1 · City</b><br>
+<select id="city"></select>
+</div>
+
+<div class="card">
+<b>2 · What to show</b><br>
+<label><input type="checkbox" class="it" value="rio" checked> Paraguay River (Asunción)</label>
+<label><input type="checkbox" class="it" value="temp" checked> Temperature now</label>
+<label><input type="checkbox" class="it" value="rain" checked> Rain (today's chance)</label>
+<label><input type="checkbox" class="it" value="wind"> Wind</label>
+<label><input type="checkbox" class="it" value="fc3"> 3-day forecast</label>
+<label><input type="checkbox" class="it" value="alerts"> DMH warnings</label>
+</div>
+
+<div class="card">
+<b>3 · Format</b><br>
+<span class="fmt on" data-f="box">Box 300×250<small>standard for media</small></span>
+<span class="fmt" data-f="compact">Compact 320×100<small>top bar</small></span>
+<span class="fmt" data-f="wide">Wide 728×90<small>leaderboard</small></span>
+<span class="fmt" data-f="tall">Tall 300×600<small>sidebar</small></span>
+<span class="fmt" data-f="river">River 340×160<small>river level only</small></span>
+</div>
+
+<div class="card">
+<b>4 · Live preview</b>
+<div id="pv"></div>
+</div>
+
+<div class="card">
+<b>5 · Code to paste into your site</b> <button id="cp" style="float:right">Copy</button>
+<textarea id="code" readonly></textarea>
+<p class="mu">The widget refreshes itself every few minutes. Requires internet. If your site has a strict CSP, allow <code>https://climaparaguay.org</code> in <code>script-src</code> and <code>connect-src</code>.</p>
+</div>
+</div>
+<script>
+var FMT={box:[300,250,'rio,temp,rain,wind,fc3,alerts'],compact:[320,100,'temp,rain,wind'],wide:[728,90,'rio,temp,wind'],tall:[300,600,'fc3,temp,rain,alerts'],river:[340,160,'rio']};
+var fmt='box';
+function items(){var a=[];document.querySelectorAll('.it:checked').forEach(function(c){a.push(c.value)});return a.join(',')||'rio'}
+function code(){
+  var c=document.getElementById('city').value||'asuncion';
+  var f=FMT[fmt];
+  return '<div id="cp-widget"></div>\n<script src="https://climaparaguay.org/prensa/widget.js" data-target="cp-widget" data-lang="en" data-city="'+c+'" data-items="'+items()+'" data-w="'+f[0]+'" data-h="'+f[1]+'"><\/script>';
+}
+function preview(){
+  var pv=document.getElementById('pv');pv.innerHTML='';
+  var f=FMT[fmt],d=document.createElement('div');d.id='cpw'+Date.now();pv.appendChild(d);
+  var sc=document.createElement('script');
+  sc.src='https://climaparaguay.org/prensa/widget.js?t='+Date.now();
+  sc.setAttribute('data-target',d.id);sc.setAttribute('data-lang','es');
+  sc.setAttribute('data-city',document.getElementById('city').value||'asuncion');
+  sc.setAttribute('data-items',items());sc.setAttribute('data-w',f[0]);sc.setAttribute('data-h',f[1]);
+  document.body.appendChild(sc);
+  document.getElementById('code').value=code();
+}
+document.querySelectorAll('.fmt').forEach(function(el){el.onclick=function(){
+  document.querySelectorAll('.fmt').forEach(function(x){x.classList.remove('on')});el.classList.add('on');fmt=el.getAttribute('data-f');
+  var f=FMT[fmt];document.querySelectorAll('.it').forEach(function(c){c.checked=f[2].split(',').indexOf(c.value)>=0});preview();
+}});
+document.querySelectorAll('.it').forEach(function(c){c.onchange=preview});
+document.getElementById('city').onchange=preview;
+document.getElementById('cp').onclick=function(){var t=document.getElementById('code');t.select();try{document.execCommand('copy')}catch(e){}navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy'},1500)};
+fetch('/fc/index.json').then(function(r){return r.json()}).then(function(j){
+  var s=document.getElementById('city'),cs=(j.cities||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name,'es')});
+  cs.forEach(function(c){var o=document.createElement('option');o.value=c.slug;o.textContent=c.name;s.appendChild(o)});
+  s.value='asuncion';preview();
+}).catch(function(){var s=document.getElementById('city');var o=document.createElement('option');o.value='asuncion';o.textContent='Asunción';s.appendChild(o);preview()});
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){})}</script>
+</body>
+</html>
