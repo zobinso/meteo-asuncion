@@ -79,3 +79,13 @@
 ## Datos / Freshness
 - Las páginas se regeneran cada 10 minutos con datos de nuestro propio servidor. / Pages regenerate every 10 minutes from our own server's data.
 - Todo el contenido de estas páginas se genera en nuestro servidor (API propia /api/forecast); no dependemos de APIs externas en el navegador.
+
+## Datos en vivo (JSON puros, se actualizan solos) / Live raw data (JSON, self-updating)
+- [river.json](https://climaparaguay.org/river.json) — nivel del río Paraguay en 31 estaciones DMH (nivel actual, delta, récord, series diarias)
+- [now.json](https://climaparaguay.org/now.json) — observación meteorológica actual por estación (DMH + aeropuertos METAR)
+- [avisos.json](https://climaparaguay.org/avisos.json) — avisos oficiales vigentes de la DMH
+- [grid.json](https://climaparaguay.org/grid.json) — pronóstico por celda (0.5°) y hora: lluvia, nubes, viento, CAPE
+- [flood_gfm.json](https://climaparaguay.org/flood_gfm.json) — inundación detectada por satélite Sentinel-1 (Copernicus GFM): fecha, píxeles, bounds
+- [flood_zones.json](https://climaparaguay.org/flood_zones.json) — polígonos de barrios inundables del Gran Asunción (OpenStreetMap, ODbL)
+- [alerts.json](https://climaparaguay.org/alerts.json) — alertas de tormenta calculadas (viento, rayos GLM, lluvia)
+- [Sala de prensa y widget para medios](https://climaparaguay.org/prensa/) / [Press room](https://climaparaguay.org/en/prensa/)
