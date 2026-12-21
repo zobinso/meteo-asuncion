@@ -44,8 +44,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @keyframes pu{70%{box-shadow:0 0 0 8px rgba(255,90,95,0)}100%{box-shadow:0 0 0 0 rgba(255,90,95,0)}}
 #plm{display:none;position:fixed;left:8px;width:min(380px,calc(100vw - 16px));top:max(56px,calc(env(safe-area-inset-top) + 48px));z-index:30;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#121a27;border:1px solid var(--line);border-radius:14px;padding:4px}
 #plm.open{display:block}
-#plm input{display:block;position:sticky;top:0;width:100%;padding:10px 40px 10px 10px;margin:0 0 4px;border-radius:9px;border:1px solid var(--line);background:#0d141f;color:var(--tx);font:inherit;z-index:1}#plx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:9px;font-size:15px;line-height:1;color:var(--mu);z-index:2}#plm button{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:9px}
-#plm button:hover,#plm button:active{background:rgba(255,255,255,.08)}
+#plm input{display:block;position:sticky;top:0;width:100%;padding:10px 40px 10px 10px;margin:0 0 4px;border-radius:9px;border:1px solid var(--line);background:#0d141f;color:var(--tx);font:inherit;z-index:1}#plx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:9px;font-size:15px;line-height:1;color:var(--mu);z-index:2}#plm button,#plm a{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:9px;color:var(--tx);text-decoration:none}
+#plm button:hover,#plm button:active,#plm a:hover,#plm a:active{background:rgba(255,255,255,.08)}
 #cbody{overflow:auto;padding:0 14px 8px;scrollbar-width:thin}
 .now{display:flex;align-items:center;gap:12px}
 .now svg{width:64px;height:64px;flex:none}
@@ -281,6 +281,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 var D={
 es:{a_loc:'Mi ubicación',a_t:'Temperatura',a_r:'Lluvia',a_w:'Viento',a_v:'Río Paraguay',a_alerts:'Alertas',a_feed:'Reportes de vecinos',a_info:'Acerca de',a_lang:'Idioma',a_play:'Reproducir',a_pause:'Pausar',a_exp:'Expandir tarjeta',a_close:'Cerrar',a_time:'Hora del pronóstico',a_wind:'Animación de viento en el mapa',rf_hint:'Marcá lluvia, calles inundadas o cortes de luz — ayudás a tus vecinos',m_now:'Ahora',m_fc:'Pronóstico',l_storm:'Tormenta',l_dmh:'DMH',l_fl:'Rayos',l_cloud:'Nubes',l_rain:'Lluvia',l_gust:'Ráfagas',gust_meas:'Viento medido en estaciones (últimos 30 min)',gust_fc:'Ráfagas del modelo (pronóstico)',report:'¿Qué ves?',m_t:'Temp.',m_r:'Lluvia',m_w:'Viento',h_t:'Condiciones',hs_t:'Temperatura (°C)',h_r:'Precipitación',hs_r:'Intensidad · Probabilidad de lluvia',h_w:'Viento',hs_w:'Velocidad (km/h) · Ráfagas',sc_r:'Escala diaria: 0–{v} mm',sc_w:'Viento máx. y ráfaga (km/h)',noal:'Sin alertas',dmh:'Aviso DMH',wal:'Viento fuerte',alerts:'Alertas',info:'Información',myloc:'Mi ubicación',near:'Cerca de',h24:'Próximas 24 horas',d7:'7 días',d16:'16 días',more:'Pronóstico extendido',less:'Ocultar',hum:'Humedad',wind:'Viento',gust:'Ráfagas',feels:'Sensación',prob:'Prob. de lluvia',srcst:'Estación {n} (DMH){d}',srcmo:'Estimado por modelo (sin estación cercana)',srcme:'Estación {n} (aeropuerto){d}',srcmo2:'Estimado por modelo (la estación no reporta)',estp:' · {p}: modelo',rn_now:'Llueve ahora',rn_dry:'Sin lluvia',v_nm:'sin METAR cercano',rn_drym:'Sin lluvia',rn_nol:'Sin lluvia',srcsat:'satélite · hace {m} min',srclt:'rayos a {d} km',srcnd:'Sin datos recientes',rn_l1:'débil',rn_l2:'moderada',rn_l3:'fuerte',rn_l4:'muy fuerte',rn_storm:'tormenta eléctrica',rn_from:'lluvia desde ~{t}',rn_upto:', hasta {v} mm',rn_none:'Sin lluvia prevista en 12\u00a0h',rn_stormd:'tormenta a {d} km',cn_now:'Tormenta ahora',stormdry:'Tormenta eléctrica cerca: {n} descargas en los últimos 30 min, la más cercana a {d} km.',srcrm:' · lluvia: modelo',srcrl:' · lluvia: rayos',e_h:'humedad',e_w:'viento',e_wd:'dirección',month:'Más allá de 16 días no existe pronóstico confiable; solo hay climatología.',load:'Cargando…',err:'No se pudo cargar el pronóstico.',nogrid:'Capas del modelo aún no disponibles.',
  c_clear:'Despejado',c_part:'Parcialmente nublado',c_cloud:'Nublado',c_fog:'Niebla',c_mist:'Neblina',c_dri:'Llovizna',c_rain:'Lluvia',c_show:'Chubascos',c_snow:'Nieve',c_storm:'Tormenta',
@@ -1007,7 +1008,7 @@ function locate(){
 }
 function buildMenu(){
  var o='<button id="plx" aria-label="'+T('a_close')+'">&#10005;</button><input id="plq" type="search" autocomplete="off" placeholder="'+T('pl_q')+'"><button data-me="1"><b>&#9737; '+T('myloc')+'</b></button>';
- CITIES.forEach(function(c,i){o+='<button data-c="'+i+'">'+esc(c[0])+'</button>'});$('plm').innerHTML=o;
+ CITIES.forEach(function(c,i){o+='<a href="/clima/'+slug(c[0])+'/" data-c="'+i+'">'+esc(c[0])+'</a>'});$('plm').innerHTML=o;
 }
 
 /* ---------- stations ---------- */
@@ -1265,7 +1266,7 @@ $('plb').onclick=function(e){e.stopPropagation();var m=$('plm');if(m.parentNode!
 document.addEventListener('click',function(e){var m=$('plm');if(m.classList.contains('open')&&!m.contains(e.target))m.classList.remove('open')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=$('plm');if(m.classList.contains('open'))m.className=''}});
 $('plm').addEventListener('input',function(e){if(e.target.id!=='plq')return;var q=e.target.value.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');var m=$('plm').querySelectorAll('button[data-c]');for(var i=0;i<m.length;i++){var nm=m[i].textContent.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');m[i].style.display=(!q||nm.indexOf(q)>=0)?'':'none'}});
-$('plm').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='plx'){$('plm').className='';return}if(b.getAttribute('data-me')){$('plm').className='';locate()}else{var c=CITIES[+b.getAttribute('data-c')];selectPoint(c[1],c[2],'city',c[0],true)}};
+$('plm').onclick=function(e){var b=e.target.closest('a,button');if(!b)return;if(b.tagName==='A')e.preventDefault();if(b.id==='plx'){$('plm').className='';return}if(b.getAttribute('data-me')){$('plm').className='';locate()}else{var c=CITIES[+b.getAttribute('data-c')];selectPoint(c[1],c[2],'city',c[0],true)}};
 $('locb').onclick=locate;
 $('lb').onclick=function(){lang=lang==='es'?'en':'es';try{localStorage.setItem('cp_lang',lang)}catch(e){}applyLang()};
 $('fa').onclick=function(){openSheet('alerts')};$('chip').onclick=function(){if(dmhHere())openSheet('alerts')};$('fi').onclick=function(){openSheet('info')};$('ff').onclick=function(){openSheet('feed')};$('rf').onclick=function(){openSheet('rep')};
