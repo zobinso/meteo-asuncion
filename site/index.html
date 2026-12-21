@@ -366,11 +366,11 @@ var BETA=/[?&]beta=1(&|$)/.test(location.search);
 if(BETA){var bm=document.createElement('meta');bm.name='robots';bm.content='noindex,nofollow';document.head.appendChild(bm);document.title='[beta] '+document.title}
 /* ONE unit rule for the model grid (grid.json): rain is stored as integer tenths of mm/h (rain_scale=0.1), cape as J/kg divided by 10 (cape_scale=10), gust in km/h, cloud in %. Rain is converted to real mm/h once, here, when the grid is loaded; contours, legend, storm cells and drops then all work in mm/h. */
 function gridUnits(g){var s=g.rain_scale||.1;if(g.rain&&!g.rain_mmh){g.rain=g.rain.map(function(fr){return fr.map(function(v){return v*s})});g.rain_mmh=1}}
-/* 030: риск гроз по модели (CAPE*10=J/kg, rain=mm/h). Временные пороги по правилу 032; калибровка по GLM — отдельно (Grok). alto: CAPE>=2500 и дождь>=2 мм/ч в окне; moderado: CAPE>=1500 и дождь>=0.5 мм/ч. */
+/* 030: риск гроз по модели (CAPE*10=J/kg, rain=mm/h). Пороги по калибровке GLM 21.12 (reports/030-glm-calib.md, 562k ячейко-часов): alto (P>50%): rain>=5&&CAPE>=1500 или rain>=2&&CAPE>=3000; moderado (P 20-50%): rain>=2&&CAPE>=1000 или rain>=5&&CAPE>=500 или rain>=1&&CAPE>=2500. */
 var RISKW=null;
 function riskCalc(){try{if(!G||!G.cape||!G.rain)return;var nx=GRID.nx,ny=GRID.ny,n=G.times.length,now=Date.now(),i0=0;while(i0<n&&Date.parse(G.times[i0])<now-18e5)i0++;if(i0>=n)i0=Math.max(0,n-1);
  var W=[[i0,Math.min(n-1,i0+6)],[i0+6,Math.min(n-1,i0+12)],[i0+12,Math.min(n-1,i0+24)]];
- RISKW=W.map(function(w){var f=new Uint8Array(nx*ny);for(var k=0;k<nx*ny;k++){var alto=false,mod=false;for(var h=w[0];h<=w[1]&&h<n;h++){var r=(G.rain[h]||[])[k]||0,c=((G.cape[h]||[])[k]||0)*10;if(c>=2500&&r>=2)alto=true;else if(c>=1500&&r>=0.5)mod=true}if(alto)f[k]=2;else if(mod)f[k]=1}return f});
+ RISKW=W.map(function(w){var f=new Uint8Array(nx*ny);for(var k=0;k<nx*ny;k++){var alto=false,mod=false;for(var h=w[0];h<=w[1]&&h<n;h++){var r=(G.rain[h]||[])[k]||0,c=((G.cape[h]||[])[k]||0)*10;if((r>=5&&c>=1500)||(r>=2&&c>=3000))alto=true;else if((r>=2&&c>=1000)||(r>=5&&c>=500)||(r>=1&&c>=2500))mod=true}if(alto)f[k]=2;else if(mod)f[k]=1}return f});
  riskUpd()}catch(e){}}
 function riskUpd(){try{if(!RISKW||!map||!map.getSource('risk'))return;var feats=[];
  [[0.5,1],[1.5,2]].forEach(function(p){var mp=polys(RISKW[0],p[0]);mp.forEach(function(g){feats.push({type:'Feature',properties:{l:p[1]},geometry:{type:'MultiPolygon',coordinates:g}})})});
