@@ -1,6 +1,6 @@
 # Clima Paraguay
 
-> Mapa погоды и штормовых предупреждений для Парагвая: дождь сейчас по спутнику, прогноз на 16 дней, уровень реки Парагвай, официальные предупреждения DMH. Некоммерческий проект, данные только с нашего сервера. / Weather map and storm alerts for Paraguay: live rain from satellite, 16-day forecast, Paraguay River level, official DMH warnings. Non-profit.
+> Mapa del tiempo y alertas de tormenta para Paraguay: lluvia ahora por satélite, pronóstico a 16 días por ciudad, nivel del río Paraguay, avisos oficiales de la DMH. Proyecto sin fines de lucro; los datos se generan en nuestro propio servidor. / Weather map and storm alerts for Paraguay: live rain from satellite, 16-day city forecast, Paraguay River level, official DMH warnings. Non-profit; all data served from our own server.
 
 ## Principal / Main
 - [Mapa y alertas (ES)](https://climaparaguay.org/)
@@ -43,5 +43,39 @@
 - [Villarrica](https://climaparaguay.org/clima/villarrica/)
 - [Villeta](https://climaparaguay.org/clima/villeta/)
 
-## Datos
+## Cities in English (/en/weather/<city>/)
+- [Alberdi](https://climaparaguay.org/en/weather/alberdi/)
+- [Asunción](https://climaparaguay.org/en/weather/asuncion/)
+- [Ayolas](https://climaparaguay.org/en/weather/ayolas/)
+- [Bahía Negra](https://climaparaguay.org/en/weather/bahia-negra/)
+- [Caacupé](https://climaparaguay.org/en/weather/caacupe/)
+- [Caazapá](https://climaparaguay.org/en/weather/caazapa/)
+- [Ciudad del Este](https://climaparaguay.org/en/weather/ciudad-del-este/)
+- [Concepción](https://climaparaguay.org/en/weather/concepcion/)
+- [Coronel Oviedo](https://climaparaguay.org/en/weather/coronel-oviedo/)
+- [Corrientes (AR)](https://climaparaguay.org/en/weather/corrientes/)
+- [Encarnación](https://climaparaguay.org/en/weather/encarnacion/)
+- [Filadelfia](https://climaparaguay.org/en/weather/filadelfia/)
+- [Formosa (AR)](https://climaparaguay.org/en/weather/formosa/)
+- [Fuerte Olimpo](https://climaparaguay.org/en/weather/fuerte-olimpo/)
+- [Humaitá](https://climaparaguay.org/en/weather/humaita/)
+- [Luque](https://climaparaguay.org/en/weather/luque/)
+- [Mariscal Estigarribia](https://climaparaguay.org/en/weather/mariscal-estigarribia/)
+- [Paraguarí](https://climaparaguay.org/en/weather/paraguari/)
+- [Pedro Juan Caballero](https://climaparaguay.org/en/weather/pedro-juan-caballero/)
+- [Pilar](https://climaparaguay.org/en/weather/pilar/)
+- [Posadas (AR)](https://climaparaguay.org/en/weather/posadas/)
+- [Puerto Iguazú (AR)](https://climaparaguay.org/en/weather/puerto-iguazu/)
+- [Resistencia (AR)](https://climaparaguay.org/en/weather/resistencia/)
+- [Salto del Guairá](https://climaparaguay.org/en/weather/salto-del-guaira/)
+- [San Juan Bautista](https://climaparaguay.org/en/weather/san-juan-bautista/)
+- [San Lorenzo](https://climaparaguay.org/en/weather/san-lorenzo/)
+- [San Pedro](https://climaparaguay.org/en/weather/san-pedro/)
+- [Vallemi](https://climaparaguay.org/en/weather/vallemi/)
+- [Villa Hayes](https://climaparaguay.org/en/weather/villa-hayes/)
+- [Villarrica](https://climaparaguay.org/en/weather/villarrica/)
+- [Villeta](https://climaparaguay.org/en/weather/villeta/)
+
+## Datos / Freshness
+- Las páginas se regeneran cada 10 minutos con datos de nuestro propio servidor. / Pages regenerate every 10 minutes from our own server's data.
 - Todo el contenido de estas páginas se genera en nuestro servidor (API propia /api/forecast); no dependemos de APIs externas en el navegador.
