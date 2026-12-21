@@ -113,8 +113,8 @@ document.getElementById('cp').onclick=function(){var t=document.getElementById('
 fetch('/fc/index.json').then(function(r){return r.json()}).then(function(j){
   var s=document.getElementById('city'),cs=(j.cities||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name,'es')});
   cs.forEach(function(c){var o=document.createElement('option');o.value=c.slug;o.textContent=c.name;s.appendChild(o)});
-  s.value='asuncion';preview();
-}).catch(function(){var s=document.getElementById('city');var o=document.createElement('option');o.value='asuncion';o.textContent='Asunción';s.appendChild(o);preview()});
+  s.value='asuncion';var f0=FMT[fmt];document.querySelectorAll('.it').forEach(function(c){c.checked=f0[2].split(',').indexOf(c.value)>=0});preview();
+}).catch(function(){var s=document.getElementById('city');var o=document.createElement('option');o.value='asuncion';o.textContent='Asunción';s.appendChild(o);var f0=FMT[fmt];document.querySelectorAll('.it').forEach(function(c){c.checked=f0[2].split(',').indexOf(c.value)>=0});preview()});
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){})}</script>
 </body>
