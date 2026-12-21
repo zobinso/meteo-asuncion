@@ -56,7 +56,7 @@ header.br .sp{flex:1}
 <div class="card">
 <b>2 · What to show</b><br>
 <label><input type="checkbox" class="it" value="rio" checked> Paraguay River (Asunción)</label>
-<label><input type="checkbox" class="it" value="temp" checked> Temperature now</label>
+
 <label><input type="checkbox" class="it" value="rain" checked> Rain (today's chance)</label>
 <label><input type="checkbox" class="it" value="wind"> Wind</label>
 <label><input type="checkbox" class="it" value="fc3"> 3-day forecast</label>
@@ -84,9 +84,9 @@ header.br .sp{flex:1}
 </div>
 </div>
 <script>
-var FMT={box:[300,250,'rio,temp,rain,wind,fc3,alerts'],compact:[320,100,'temp,rain,wind'],wide:[728,90,'rio,temp,wind'],tall:[300,600,'fc3,temp,rain,alerts'],river:[340,160,'rio']};
+var FMT={box:[300,250,'rain,wind,alerts,rio,fc3'],compact:[320,100,'wind,rain'],wide:[728,90,'rain,wind,rio'],tall:[300,600,'fc3,rain,alerts'],river:[340,160,'rio']};
 var fmt='box';
-function items(){var a=[];document.querySelectorAll('.it:checked').forEach(function(c){a.push(c.value)});return a.join(',')||'rio'}
+function items(){var a=[];document.querySelectorAll('.it:checked').forEach(function(c){a.push(c.value)});return a.join(',')||'rain,wind,alerts,rio'}
 function code(){
   var c=document.getElementById('city').value||'asuncion';
   var f=FMT[fmt];

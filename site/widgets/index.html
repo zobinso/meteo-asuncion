@@ -55,8 +55,8 @@ header.br .sp{flex:1}
 
 <div class="card">
 <b>2 · Qué mostrar</b><br>
-<label><input type="checkbox" class="it" value="rio" checked> Río Paraguay (Asunción)</label>
-<label><input type="checkbox" class="it" value="temp" checked> Temperatura ahora</label>
+<label><input type="checkbox" class="it" value="rio" checked> Río (solo si la ciudad tiene nivel)</label>
+
 <label><input type="checkbox" class="it" value="rain" checked> Lluvia (probabilidad hoy)</label>
 <label><input type="checkbox" class="it" value="wind"> Viento</label>
 <label><input type="checkbox" class="it" value="fc3"> Pronóstico 3 días</label>
@@ -84,9 +84,9 @@ header.br .sp{flex:1}
 </div>
 </div>
 <script>
-var FMT={box:[300,250,'rio,temp,rain,wind,fc3,alerts'],compact:[320,100,'temp,rain,wind'],wide:[728,90,'rio,temp,wind'],tall:[300,600,'fc3,temp,rain,alerts'],river:[340,160,'rio']};
+var FMT={box:[300,250,'rain,wind,alerts,rio,fc3'],compact:[320,100,'wind,rain'],wide:[728,90,'rain,wind,rio'],tall:[300,600,'fc3,rain,alerts'],river:[340,160,'rio']};
 var fmt='box';
-function items(){var a=[];document.querySelectorAll('.it:checked').forEach(function(c){a.push(c.value)});return a.join(',')||'rio'}
+function items(){var a=[];document.querySelectorAll('.it:checked').forEach(function(c){a.push(c.value)});return a.join(',')||'rain,wind,alerts,rio'}
 function code(){
   var c=document.getElementById('city').value||'asuncion';
   var f=FMT[fmt];
