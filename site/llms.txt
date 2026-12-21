@@ -87,5 +87,6 @@
 - [grid.json](https://climaparaguay.org/grid.json) — pronóstico por celda (0.5°) y hora: lluvia, nubes, viento, CAPE
 - [flood_gfm.json](https://climaparaguay.org/flood_gfm.json) — inundación detectada por satélite Sentinel-1 (Copernicus GFM): fecha, píxeles, bounds
 - [flood_zones.json](https://climaparaguay.org/flood_zones.json) — polígonos de barrios inundables del Gran Asunción (OpenStreetMap, ODbL)
+- [flood_scen.json](https://climaparaguay.org/flood_scen.json) — escenarios de inundación del Gran Asunción por nivel del río (modelo bathtub SRTM calibrado con GFM): área km² y barrios por nivel
 - [alerts.json](https://climaparaguay.org/alerts.json) — alertas de tormenta calculadas (viento, rayos GLM, lluvia)
 - [Sala de prensa y widget para medios](https://climaparaguay.org/prensa/) / [Press room](https://climaparaguay.org/en/prensa/)
