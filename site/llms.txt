@@ -89,4 +89,5 @@
 - [flood_zones.json](https://climaparaguay.org/flood_zones.json) — polígonos de barrios inundables del Gran Asunción (OpenStreetMap, ODbL)
 - [flood_scen.json](https://climaparaguay.org/flood_scen.json) — escenarios de inundación del Gran Asunción por nivel del río (modelo bathtub SRTM calibrado con GFM): área km² y barrios por nivel
 - [alerts.json](https://climaparaguay.org/alerts.json) — alertas de tormenta calculadas (viento, rayos GLM, lluvia)
-- [Sala de prensa y widget para medios](https://climaparaguay.org/prensa/) / [Press room](https://climaparaguay.org/en/prensa/)
+- [Sala de prensa](https://climaparaguay.org/prensa/) / [Press room](https://climaparaguay.org/en/prensa/)
+- [Constructor de widgets embebibles (vista previa en vivo + código)](https://climaparaguay.org/widgets/) / [Embeddable widget builder](https://climaparaguay.org/en/widgets/)
