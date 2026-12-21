@@ -131,7 +131,8 @@
       body = '<div style="display:flex;gap:14px;align-items:center"><div style="flex:none">' + head + '<div style="margin-top:2px;font-size:12.5px">' + meta + '</div></div>' +
         '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-end">' + fcHtml + '<div>' + al + (rio ? ' · ' + rio : '') + '</div></div></div>' + src;
     } else if (layout === 'compact' || layout === 'river') {
-      body = '<div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0">' + head + '<div style="margin-top:2px;font-size:12.5px">' + meta + '</div><div style="margin-top:4px">' + al + (rio ? '<div style="margin-top:3px">' + rio + '</div>' : '') + '</div></div>' + tomorrow + '</div>' + src;
+      var inline2 = [meta, al, rio].filter(Boolean).join(' &nbsp;·&nbsp; ');
+      body = '<div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0">' + head + '<div style="margin-top:2px;font-size:12px">' + inline2 + '</div></div>' + tomorrow + '</div>' + (layout === 'river' ? src : '');
     } else if (layout === 'tall') {
       body = head + '<div style="margin-top:6px;font-size:13px">' + meta + '</div><div style="margin-top:4px">' + al + '</div>' + (rio ? '<div style="margin-top:4px">' + rio + '</div>' : '') + fcHtml + src;
     } else { /* box */
