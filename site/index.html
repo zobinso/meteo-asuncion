@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @keyframes pu{70%{box-shadow:0 0 0 8px rgba(255,90,95,0)}100%{box-shadow:0 0 0 0 rgba(255,90,95,0)}}
 #plm{display:none;position:fixed;left:8px;width:min(380px,calc(100vw - 16px));top:max(56px,calc(env(safe-area-inset-top) + 48px));z-index:30;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#121a27;border:1px solid var(--line);border-radius:14px;padding:4px}
 #plm.open{display:block}
-#plm input{display:block;position:sticky;top:0;width:100%;padding:10px 40px 10px 10px;margin:0 0 4px;border-radius:9px;border:1px solid var(--line);background:#0d141f;color:var(--tx);font:inherit;z-index:1}#plx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:9px;font-size:15px;line-height:1;color:var(--mu);z-index:2}#plm button,#plm a{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:9px;color:var(--tx);text-decoration:none}
+#plq::-webkit-search-cancel-button{display:none}#plm .plh{position:sticky;top:0;z-index:2;margin:0 0 4px}#plm input{display:block;width:100%;padding:10px 40px 10px 10px;margin:0;border-radius:9px;border:1px solid var(--line);background:#0d141f;color:var(--tx);font:inherit;z-index:1}#plm button#plx{position:absolute;top:4px;right:4px;width:32px;height:32px;padding:0;text-align:center;border-radius:9px;font-size:15px;line-height:1;color:var(--mu);z-index:3}#plm button,#plm a{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:9px;color:var(--tx);text-decoration:none}
 #plm button:hover,#plm button:active,#plm a:hover,#plm a:active{background:rgba(255,255,255,.08)}
 #cbody{overflow:auto;padding:0 14px 8px;scrollbar-width:thin}
 .now{display:flex;align-items:center;gap:12px}
@@ -1019,7 +1019,7 @@ function locate(){
  navigator.geolocation.getCurrentPosition(function(p){selectPoint(p.coords.latitude,p.coords.longitude,'me','',true)},function(e){geoHelp(e,locate)},{timeout:10000,maximumAge:60000});
 }
 function buildMenu(){
- var o='<button id="plx" aria-label="'+T('a_close')+'">&#10005;</button><input id="plq" type="search" autocomplete="off" placeholder="'+T('pl_q')+'"><button data-me="1"><b>&#9737; '+T('myloc')+'</b></button>';
+ var o='<div class="plh"><input id="plq" type="search" autocomplete="off" placeholder="'+T('pl_q')+'"><button id="plx" aria-label="'+T('a_close')+'">&#10005;</button></div><button data-me="1"><b>&#9737; '+T('myloc')+'</b></button>';
  CITIES.forEach(function(c,i){o+='<a href="/clima/'+slug(c[0])+'/" data-c="'+i+'">'+esc(c[0])+'</a>'});$('plm').innerHTML=o;
 }
 
