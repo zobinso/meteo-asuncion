@@ -59,7 +59,7 @@ header.br .sp{flex:1}
 
 <label><input type="checkbox" class="it" value="rain" checked> Lluvia (probabilidad hoy)</label>
 <label><input type="checkbox" class="it" value="wind"> Viento</label>
-<label><input type="checkbox" class="it" value="fc3"> Pronóstico 3 días</label>
+<label><input type="checkbox" class="it" value="fc"> Pronóstico (días según formato)</label>
 <label><input type="checkbox" class="it" value="alerts"> Avisos DMH</label>
 </div>
 
@@ -69,7 +69,7 @@ header.br .sp{flex:1}
 <span class="fmt" data-f="compact">Compacto 320×100<small>barra superior</small></span>
 <span class="fmt" data-f="wide">Ancho 728×90<small>leaderboard</small></span>
 <span class="fmt" data-f="tall">Alto 300×600<small>lateral</small></span>
-<span class="fmt" data-f="river">Río 340×160<small>solo nivel del río</small></span>
+<span class="fmt" data-f="river">Hoy+mañana 340×160<small>hoy a la izquierda, mañana a la derecha</small></span>
 </div>
 
 <div class="card">
@@ -84,13 +84,13 @@ header.br .sp{flex:1}
 </div>
 </div>
 <script>
-var FMT={box:[300,250,'rain,wind,alerts,rio,fc3'],compact:[320,100,'wind,rain'],wide:[728,90,'rain,wind,rio'],tall:[300,600,'fc3,rain,alerts'],river:[340,160,'rio']};
+var FMT={box:[300,250,'rain,wind,alerts,rio,fc','box',4],compact:[320,100,'rain,wind,alerts,rio,fc','compact',2],wide:[728,90,'rain,wind,alerts,rio,fc','wide',6],tall:[300,600,'rain,wind,alerts,rio,fc','tall',12],river:[340,160,'rain,wind,alerts,rio,fc','river',2]};
 var fmt='box';
 function items(){var a=[];document.querySelectorAll('.it:checked').forEach(function(c){a.push(c.value)});return a.join(',')||'rain,wind,alerts,rio'}
 function code(){
   var c=document.getElementById('city').value||'asuncion';
   var f=FMT[fmt];
-  return '<div id="cp-widget"></div>\n<script src="https://climaparaguay.org/prensa/widget.js" data-target="cp-widget" data-lang="es" data-city="'+c+'" data-items="'+items()+'" data-w="'+f[0]+'" data-h="'+f[1]+'"><\/script>';
+  return '<div id="cp-widget"></div>\n<script src="https://climaparaguay.org/prensa/widget.js" data-target="cp-widget" data-lang="es" data-city="'+c+'" data-items="'+items()+'" data-layout="'+f[3]+'" data-fc="'+f[4]+'" data-w="'+f[0]+'" data-h="'+f[1]+'"><\/script>';
 }
 function preview(){
   var pv=document.getElementById('pv');pv.innerHTML='';
@@ -99,7 +99,7 @@ function preview(){
   sc.src='https://climaparaguay.org/prensa/widget.js?t='+Date.now();
   sc.setAttribute('data-target',d.id);sc.setAttribute('data-lang','es');
   sc.setAttribute('data-city',document.getElementById('city').value||'asuncion');
-  sc.setAttribute('data-items',items());sc.setAttribute('data-w',f[0]);sc.setAttribute('data-h',f[1]);
+  sc.setAttribute('data-items',items());sc.setAttribute('data-layout',f[3]);sc.setAttribute('data-fc',f[4]);sc.setAttribute('data-w',f[0]);sc.setAttribute('data-h',f[1]);
   document.body.appendChild(sc);
   document.getElementById('code').value=code();
 }
