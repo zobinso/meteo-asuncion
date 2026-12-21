@@ -17,7 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://climaparaguay.org/#site","name":"Clima Paraguay","url":"https://climaparaguay.org/","inLanguage":["es","en"]},{"@type":"WebApplication","name":"Clima Paraguay","url":"https://climaparaguay.org/","applicationCategory":"WeatherApplication","operatingSystem":"Any","inLanguage":["es","en"],"isAccessibleForFree":true,"description":"Mapa del tiempo, pronóstico por ciudad y alertas de tormenta para Paraguay.","areaServed":{"@type":"Country","name":"Paraguay"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PYG"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <style>
 /* LAYOUT RULES (all sheets/panels, ES and EN):
  1. Sheet content lives in .sb (padding 4/16/24). Nothing sets its own side margins.
@@ -276,7 +276,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </div>
 <div id="sheet" class="glass"><div class="sh"><span id="sht"></span><button class="ib" id="shx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sb" id="shb"></div></div>
 <div id="toast"></div>
-<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="vendor/maplibre/maplibre-gl.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
